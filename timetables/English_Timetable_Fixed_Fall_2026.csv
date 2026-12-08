@@ -1,0 +1,123 @@
+department,semester,section,day_of_week,subject_name,teacher_name,room_no,start_time,end_time
+English,1,A,monday,ENV-101: Natural Sciences,Dr. Samiullah Khan,Old Library-2,11:30,13:30
+English,1,A,monday,ENG-101: Functional English,Sana Shehzadi,Old Library-2,13:30,14:30
+English,1,A,monday,MTH-109: Quantitative Reasoning-I,Mr. Ghulam Haidar,Old Library-2,14:30,15:30
+English,1,A,tuesday,ENG-103: Introduction to Literary Studies,Muhammad Farooq,OB9-120,08:30,09:30
+English,1,A,tuesday,IRS-102: Understanding of Holy Quran - I / Fehm-e-Quran - I,Dr. Muhammad Faisal,Old Library-2,10:30,11:30
+English,1,A,tuesday,ENG-104: Introduction to Linguistics,Muhammad Rizwan,OB9-119,11:30,12:30
+English,1,A,wednesday,MTH-109: Quantitative Reasoning-I,Mr. Ghulam Haidar,Old Library-2,11:30,12:30
+English,1,A,wednesday,ENG-103: Introduction to Literary Studies,Muhammad Farooq,OB9-125,13:30,14:30
+English,1,A,thursday,MTH-109: Quantitative Reasoning-I,Mr. Ghulam Haidar,Old Library-2,08:30,09:30
+English,1,A,thursday,ENG-104: Introduction to Linguistics,Muhammad Rizwan,OB9-119,10:30,11:30
+English,1,A,thursday,ENV-101: Natural Sciences,Dr. Samiullah Khan,Old Library-2,12:30,13:30
+English,1,A,thursday,ENG-101: Functional English,Sana Shehzadi,Old Library-2,13:30,14:30
+English,1,A,thursday,ENG-103: Introduction to Literary Studies,Muhammad Farooq,OB9-120,14:30,15:30
+English,1,A,friday,ENG-104: Introduction to Linguistics,Muhammad Rizwan,OB9-119,10:30,11:30
+English,1,A,friday,ENG-101: Functional English,Sana Shehzadi,Old Library-2,11:30,12:30
+English,1,A,friday,ENV-101: Natural Sciences,Dr. Samiullah Khan,Old Library-2,14:30,15:30
+English,2,A,monday,ENG-102: Expository Writing,Aamir Sohail,Admin block Hall # 326,09:30,10:30
+English,2,A,monday,ENG-104: Introduction to Linguistics,Muhammad Rizwan,OB9-119,10:30,11:30
+English,2,A,monday,MTH-109: Quantitative Reasoning-I,Ms. Aiman Bibi,Admin block Hall # 322,13:30,14:30
+English,2,A,monday,PKS-101: Ideology and Constitution of Pakistan,Mr. Salman Shah,Admin block Hall # 217,15:30,16:30
+English,2,A,tuesday,ENG-102: Expository Writing,Aamir Sohail,Admin block Hall # 217,09:30,10:30
+English,2,A,tuesday,ENG-104: Introduction to Linguistics,Muhammad Rizwan,OB9-119,10:30,11:30
+English,2,A,tuesday,HPS-101: Civics and Community Engagement,Ezza Rahim,Admin block Hall # 322,11:30,12:30
+English,2,A,tuesday,CSC-101: Applications of Information and Communication Technologies (ICT),Mr. Tariq Akbar Panni,Admin block Hall # 322,13:30,14:30
+English,2,A,tuesday,PKS-101: Ideology and Constitution of Pakistan,Mr. Salman Shah,Admin block Hall # 322,15:30,16:30
+English,2,A,wednesday,CSC-101: Applications of Information and Communication Technologies (ICT),Mr. Tariq Akbar Panni,Admin block Hall # 322,08:30,10:30
+English,2,A,wednesday,HPS-101: Civics and Community Engagement,Ezza Rahim,Admin block Hall # 322,10:30,11:30
+English,2,A,wednesday,MTH-109: Quantitative Reasoning-I,Ms. Aiman Bibi,Admin block Hall # 322,15:30,16:30
+English,2,A,thursday,MGT-127: Entrepreneurship,Maaz Uddin,Admin block Hall # 217,08:30,10:30
+English,2,A,thursday,ENG-102: Expository Writing,Aamir Sohail,Admin block Hall # 322,10:30,11:30
+English,2,A,thursday,MTH-109: Quantitative Reasoning-I,Ms. Aiman Bibi,Admin block Hall # 217,14:30,15:30
+English,2,A,thursday,CSC-101: Applications of Information and Communication Technologies (ICT),Mr. Tariq Akbar Panni,Admin block Hall # 322,15:30,16:30
+English,2,A,friday,ENG-104: Introduction to Linguistics,Muhammad Rizwan,OB9-119,09:30,10:30
+English,3,A,monday,ENG-205: Introduction to Textual Analysis,Rabia Gul,OB9-120,10:30,11:30
+English,3,A,monday,ENG-220: Introduction to Phonetics & Phonology,Muhammad Rizwan,OB9-119,11:30,12:30
+English,3,A,monday,PS-101: Pakistan Studies,Ezza Rahim,OB9-125 Eng,13:30,14:30
+English,3,A,monday,ENG-210: British Literary History: Medieval to Romantic Times,Muhammad Farooq,OB9-120,14:30,15:30
+English,3,A,monday,IRS-102: Understanding of Holy Quran - I / Fehm-e-Quran - I,Dr. Faisal,TBA,15:30,16:30
+English,3,A,tuesday,ENG-206: Introduction to Literary Movements,Muhammad Zeeshan,OB9-125,08:30,09:30
+English,3,A,tuesday,ENG-205: Introduction to Textual Analysis,Rabia Gul,OB9-120,11:30,12:30
+English,3,A,tuesday,PS-101: Pakistan Studies,Ezza Rahim,OB9-125 Eng,12:30,13:30
+English,3,A,tuesday,ENG-210: British Literary History: Medieval to Romantic Times,Muhammad Farooq,OB9-120,13:30,14:30
+English,3,A,tuesday,IRS-102: Understanding of Holy Quran - I / Fehm-e-Quran - I,Dr. Faisal,TBA,15:30,16:30
+English,3,A,wednesday,ENG-220: Introduction to Phonetics & Phonology,Muhammad Rizwan,OB9-119,09:30,10:30
+English,3,A,wednesday,ENG-205: Introduction to Textual Analysis,Rabia Gul,OB9-120,10:30,11:30
+English,3,A,wednesday,PS-101: Pakistan Studies,Ezza Rahim,OB9-125 Eng,11:30,12:30
+English,3,A,wednesday,ENG-206: Introduction to Literary Movements,Muhammad Zeeshan,OB9-119,13:30,14:30
+English,3,A,wednesday,ENG-221: Introduction to Morphology,Syeda Sarah Ali Kazmi,OB9-125,14:30,15:30
+English,3,A,thursday,ENG-210: British Literary History: Medieval to Romantic Times,Muhammad Farooq,OB9-119,11:30,12:30
+English,3,A,thursday,ENG-206: Introduction to Literary Movements,Muhammad Zeeshan,OB9-125,12:30,13:30
+English,3,A,thursday,ENG-221: Introduction to Morphology,Syeda Sarah Ali Kazmi,OB9-125,13:30,14:30
+English,3,A,thursday,IRS-102: Understanding of Holy Quran - I / Fehm-e-Quran - I,Dr. Faisal,TBA,15:30,16:30
+English,3,A,friday,ENG-221: Introduction to Morphology,Syeda Sarah Ali Kazmi,OB9-125,09:30,10:30
+English,3,A,friday,ENG-220: Introduction to Phonetics & Phonology,Muhammad Rizwan,OB9-119,11:30,12:30
+English,5,A,monday,ENG-352: Classics in English Poetry,Aamir Sohail,OB9-125,08:30,09:30
+English,5,A,monday,ENG-356: Essay Writing,Muhammad Rizwan,OB9-119,09:30,10:30
+English,5,A,monday,ENG-354: ELT in Practice,Faisal Sajjad,OB9-119,12:30,13:30
+English,5,A,tuesday,ENG-353: Classics in English Prose,Rabia Gul,OB9-120,10:30,11:30
+English,5,A,tuesday,ENG-351: Literary Criticism-I,Muhammad Farooq,OB9-119,12:30,13:30
+English,5,A,tuesday,ENG-352: Classics in English Poetry,Aamir Sohail,OB9-125,13:30,14:30
+English,5,A,tuesday,ENG-354: ELT in Practice,Faisal Sajjad,OB9-125,14:30,15:30
+English,5,A,wednesday,ENG-355: Semantics and Pragmatics,Ata ur Rehman,OB9-125,08:30,09:30
+English,5,A,wednesday,ENG-356: Essay Writing,Muhammad Rizwan,OB9-119,11:30,12:30
+English,5,A,wednesday,ENG-351: Literary Criticism-I,Muhammad Farooq,OB9-125,12:30,13:30
+English,5,A,thursday,ENG-355: Semantics and Pragmatics,Ata ur Rehman,OB9-125,08:30,09:30
+English,5,A,thursday,ENG-356: Essay Writing,Muhammad Rizwan,OB9-119,09:30,10:30
+English,5,A,thursday,ENG-353: Classics in English Prose,Rabia Gul,OB9-120,10:30,11:30
+English,5,A,thursday,ENG-352: Classics in English Poetry,Aamir Sohail,OB9-119,12:30,13:30
+English,5,A,friday,ENG-355: Semantics and Pragmatics,Ata ur Rehman,OB9-125,08:30,09:30
+English,5,A,friday,ENG-353: Classics in English Prose,Rabia Gul,OB9-120,09:30,10:30
+English,5,A,friday,ENG-351: Literary Criticism-I,Muhammad Farooq,OB9-125,10:30,11:30
+English,5,A,friday,ENG-354: ELT in Practice,Faisal Sajjad,OB9-120,13:30,14:30
+English,7,A,monday,ENG-476: Language and Gender,Ata ur Rehman,OB9-120,08:30,09:30
+English,7,A,monday,ENG-474: Literary Criticism - II,Waheed Ahmad Khan,OB9-125,09:30,10:30
+English,7,A,monday,ENG-475: Modern Novel,Imran Ali,OB9-125,11:30,13:30
+English,7,A,monday,ENG-471: American Literature,Imran Ali,OB9-120,13:30,14:30
+English,7,A,tuesday,ENG-473: Discourse Studies,Rabia Gul,OB9-120,09:30,10:30
+English,7,A,tuesday,ENG-474: Literary Criticism - II,Waheed Ahmad Khan,OB9-120,12:30,13:30
+English,7,A,tuesday,ENG-472: Translation Studies,Muhammad Farooq,OB9-120,14:30,15:30
+English,7,A,wednesday,ENG-471: American Literature,Imran Ali,OB9-125,09:30,11:30
+English,7,A,wednesday,ENG-473: Discourse Studies,Rabia Gul,OB9-120,11:30,12:30
+English,7,A,thursday,ENG-472: Translation Studies,Muhammad Farooq,OB9-120,08:30,09:30
+English,7,A,thursday,ENG-473: Discourse Studies,Rabia Gul,OB9-120,09:30,10:30
+English,7,A,thursday,ENG-474: Literary Criticism - II,Waheed Ahmad Khan,OB9-120,12:30,13:30
+English,7,A,thursday,ENG-475: Modern Novel,Imran Ali,OB9-120,13:30,14:30
+English,7,A,thursday,ENG-476: Language and Gender,Ata ur Rehman,OB9-125,14:30,15:30
+English,7,A,friday,ENG-472: Translation Studies,Muhammad Farooq,OB9-120,08:30,09:30
+English,7,A,friday,ENG-476: Language and Gender,Ata ur Rehman,OB9-125,11:30,12:30
+English,7,B,monday,ENG-474: Literary Criticism - II,Waheed Ahmad Khan,OB9-125,10:30,11:30
+English,7,B,monday,ENG-473: Discourse Studies,Rabia Gul,OB9-120,11:30,12:30
+English,7,B,monday,ENG-472: Translation Studies,Muhammad Farooq,OB9-120,12:30,13:30
+English,7,B,monday,ENG-476: Language and Gender,Ata ur Rehman,OB9-125,14:30,15:30
+English,7,B,tuesday,ENG-471: American Literature,Imran Ali,OB9-125,09:30,11:30
+English,7,B,tuesday,ENG-474: Literary Criticism - II,Waheed Ahmad Khan,OB9-125,11:30,12:30
+English,7,B,wednesday,ENG-472: Translation Studies,Muhammad Farooq,OB9-120,08:30,09:30
+English,7,B,wednesday,ENG-474: Literary Criticism - II,Waheed Ahmad Khan,OB9-120,12:30,13:30
+English,7,B,wednesday,ENG-471: American Literature,Imran Ali,OB9-120,13:30,14:30
+English,7,B,wednesday,ENG-475: Modern Novel,Imran Ali,OB9-120,14:30,15:30
+English,7,B,thursday,ENG-475: Modern Novel,Imran Ali,OB9-125,09:30,11:30
+English,7,B,thursday,ENG-473: Discourse Studies,Rabia Gul,OB9-120,11:30,12:30
+English,7,B,thursday,ENG-472: Translation Studies,Muhammad Farooq,OB9-119,13:30,14:30
+English,7,B,thursday,ENG-476: Language and Gender,Ata ur Rehman,OB9-120,15:30,16:30
+English,7,B,friday,ENG-473: Discourse Studies,Rabia Gul,OB9-120,11:30,12:30
+English,7,B,friday,ENG-476: Language and Gender,Ata ur Rehman,OB9-120,14:30,15:30
+English,8,A,monday,GC-101: Study Skills,Rabia Gul,OB9-120,09:30,10:30
+English,8,A,monday,ENG-104: Introduction to Linguistics,Muhammad Rizwan,OB9-119,10:30,11:30
+English,8,A,monday,PS-101: Pakistan Studies,Ezza Rahim,OB9-125 Eng,13:30,14:30
+English,8,A,monday,GC-102: Introduction to Psychology,Dr. Nighat (Psychology),External Psy Room,15:30,16:30
+English,8,A,tuesday,ENG-103: Introduction to Literary Studies,Muhammad Farooq,OB9-120,08:30,09:30
+English,8,A,tuesday,ENG-101: Expository Writing-I: Introduction to Expository Writing,Muhammad Rizwan,OB9-119,09:30,10:30
+English,8,A,tuesday,ENG-104: Introduction to Linguistics,Muhammad Rizwan,OB9-119,10:30,11:30
+English,8,A,tuesday,PS-101: Pakistan Studies,Ezza Rahim,OB9-125 Eng,12:30,13:30
+English,8,A,tuesday,GC-102: Introduction to Psychology,Dr. Nighat (Psychology),External Psy Room,15:30,16:30
+English,8,A,wednesday,GC-101: Study Skills,Rabia Gul,OB9-120,09:30,10:30
+English,8,A,wednesday,ENG-101: Expository Writing-I: Introduction to Expository Writing,Muhammad Rizwan,OB9-119,10:30,11:30
+English,8,A,wednesday,PS-101: Pakistan Studies,Ezza Rahim,OB9-125 Eng,11:30,12:30
+English,8,A,wednesday,ENG-103: Introduction to Literary Studies,Muhammad Farooq,OB9-125,13:30,14:30
+English,8,A,wednesday,GC-102: Introduction to Psychology,Dr. Nighat (Psychology),External Psy Room,15:30,16:30
+English,8,A,thursday,ENG-101: Expository Writing-I: Introduction to Expository Writing,Muhammad Rizwan,OB9-125,11:30,12:30
+English,8,A,thursday,ENG-103: Introduction to Literary Studies,Muhammad Farooq,OB9-120,14:30,15:30
+English,8,A,friday,ENG-104: Introduction to Linguistics,Muhammad Rizwan,OB9-119,09:30,10:30
+English,8,A,friday,GC-101: Study Skills,Rabia Gul,OB9-120,10:30,11:30

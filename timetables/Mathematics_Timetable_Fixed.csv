@@ -1,0 +1,107 @@
+department,semester,section,day_of_week,subject_name,teacher_name,room_no,start_time,end_time
+Mathematics,1,A,monday,Linear Algebra With Programming,Dr.Murad Ul Islam,R218,08:30,09:30
+Mathematics,1,A,monday,Linear Algebra With Programming,Dr.Murad Ul Islam,R218,09:30,10:30
+Mathematics,1,A,monday,Discrete Mathematics,Dr.Murad Ul Islam,R218,11:30,12:30
+Mathematics,1,A,tuesday,Discrete Mathematics,Dr.Murad Ul Islam,R229,08:30,09:30
+Mathematics,1,A,tuesday,Calculus-I,Dr.Waseem SIkandar,R218,11:30,12:30
+Mathematics,1,A,tuesday,Calculus-I,Dr.Waseem SIkandar,R229,12:30,13:30
+Mathematics,1,A,wednesday,Discrete Mathematics,Dr.Murad Ul Islam,R218,09:30,10:30
+Mathematics,1,A,wednesday,Linear Algebra With Programming,Dr.Murad Ul Islam,R218,11:30,12:30
+Mathematics,1,A,wednesday,Linear Algebra With Programming,Dr.Murad Ul Islam,R218,12:30,13:30
+Mathematics,1,A,thursday,Calculus-I,Dr.Waseem SIkandar,R218,13:30,14:30
+Mathematics,3,A,monday,Linear Algebra With Programming,Dr.Murad Ul Islam,R218,08:30,09:30
+Mathematics,3,A,monday,Linear Algebra With Programming,Dr.Murad Ul Islam,R218,09:30,10:30
+Mathematics,3,A,monday,Calculus-III,Dr. Ghulam Haidar,R218,10:30,11:30
+Mathematics,3,A,monday,Discrete Mathematics,Dr.Murad Ul Islam,R218,11:30,12:30
+Mathematics,3,A,monday,Statistics and Probability,Dr.Tauseef Asif,R229,13:30,14:30
+Mathematics,3,A,monday,Statistics and Probability,Dr.Tauseef Asif,R229,14:30,15:30
+Mathematics,3,A,tuesday,Discrete Mathematics,Dr.Murad Ul Islam,R229,08:30,09:30
+Mathematics,3,A,tuesday,Calculus-III,Dr. Ghulam Haidar,Simlab,09:30,10:30
+Mathematics,3,A,tuesday,Calculus-III,Dr. Ghulam Haidar,Simlab,10:30,11:30
+Mathematics,3,A,tuesday,Elementary Differential Equation,Dr.Muhammad Farooq,R218,12:30,13:30
+Mathematics,3,A,tuesday,Statistics and Probability,Dr.Tauseef Asif,R218,13:30,14:30
+Mathematics,3,A,wednesday,Discrete Mathematics,Dr.Murad Ul Islam,R218,09:30,10:30
+Mathematics,3,A,wednesday,Elementary Differential Equation,Dr.Muhammad Farooq,R229,10:30,11:30
+Mathematics,3,A,wednesday,Linear Algebra With Programming,Dr.Murad Ul Islam,R218,11:30,12:30
+Mathematics,3,A,wednesday,Linear Algebra With Programming,Dr.Murad Ul Islam,R218,12:30,13:30
+Mathematics,3,A,thursday,Programming Fundamentals,Dr.Waseem SIkandar,Simlab,08:30,09:30
+Mathematics,3,A,thursday,Programming Fundamentals,Dr.Waseem SIkandar,Simlab,09:30,10:30
+Mathematics,3,A,friday,Elementary Differential Equation,Dr.Muhammad Farooq,R218,09:30,10:30
+Mathematics,3,A,friday,Programming Fundamentals,Dr.Waseem SIkandar,Simlab,10:30,11:30
+Mathematics,3,A,friday,Programming Fundamentals,Dr.Waseem SIkandar,Simlab,11:30,12:30
+Mathematics,5,A,monday,Classical Mechanics,Dr.Muhammad Farooq,Simlab,09:30,10:30
+Mathematics,5,A,monday,Mathematics For Computers,Dr.Muhammad Shahzad,Simlab,10:30,11:30
+Mathematics,5,A,monday,Mathematics For Computers,Dr.Muhammad Shahzad,Simlab,11:30,12:30
+Mathematics,5,A,monday,Mathematics For Computers,Dr.Muhammad Shahzad,Simlab,12:30,13:30
+Mathematics,5,A,monday,Differential Geometry,Dr.Muhammad Farooq,Simlab,13:30,14:30
+Mathematics,5,A,tuesday,Real Analysis,Dr.Waseem SIkandar,R229,09:30,10:30
+Mathematics,5,A,tuesday,Classical Mechanics,Dr.Muhammad Farooq,R229,10:30,11:30
+Mathematics,5,A,tuesday,Differential Geometry,Dr.Muhammad Farooq,Simlab,11:30,12:30
+Mathematics,5,A,tuesday,Classical Mechanics,Dr.Muhammad Farooq,R229,13:30,14:30
+Mathematics,5,A,wednesday,Differential Geometry,Dr.Muhammad Farooq,R229,09:30,10:30
+Mathematics,5,A,wednesday,Partial Differential Equation,Dr.Hashim,R229,11:30,12:30
+Mathematics,5,A,wednesday,Partial Differential Equation,Dr.Hashim,R229,12:30,13:30
+Mathematics,5,A,friday,Real Analysis,Dr.Waseem SIkandar,Simlab,08:30,09:30
+Mathematics,5,A,friday,Real Analysis,Dr.Waseem SIkandar,Simlab,09:30,10:30
+Mathematics,5,A,friday,Partial Differential Equation,Dr.Hashim,R229,10:30,11:30
+Mathematics,7,A,monday,Special Functions,Dr.Hashim,R229,09:30,10:30
+Mathematics,7,A,monday,Special Functions,Dr.Hashim,R229,10:30,11:30
+Mathematics,7,A,monday,Fluid Mechanics-I,Dr.Hashim,R229,11:30,12:30
+Mathematics,7,A,monday,Fluid Mechanics-I,Dr.Hashim,R218,12:30,13:30
+Mathematics,7,A,tuesday,Number Theory,Dr.Murad Ul Islam,R218,09:30,10:30
+Mathematics,7,A,tuesday,Number Theory,Dr.Murad Ul Islam,R218,10:30,11:30
+Mathematics,7,A,tuesday,Graph Theory,Dr.Murad Ul Islam,R229,11:30,12:30
+Mathematics,7,A,tuesday,Fuzzy Algebra,Dr.Tauseef Asif,R229,14:30,15:30
+Mathematics,7,A,wednesday,Graph Theory,Dr.Murad Ul Islam,R218,08:30,09:30
+Mathematics,7,A,wednesday,Special Functions,Dr.Hashim,Simlab,09:30,10:30
+Mathematics,7,A,wednesday,Fluid Mechanics-I,Dr.Hashim,Simlab,10:30,11:30
+Mathematics,7,A,wednesday,Fuzzy Algebra,Dr.Tauseef Asif,R229,13:30,14:30
+Mathematics,7,A,wednesday,Fuzzy Algebra,Dr.Tauseef Asif,R229,14:30,15:30
+Mathematics,7,A,thursday,Pre GRC/ GRC/ Defense etc,TBA,Simlab,10:30,13:30
+Mathematics,7,A,friday,Number Theory,Dr.Murad Ul Islam,R218,08:30,09:30
+Mathematics,7,A,friday,Graph Theory,Dr.Murad Ul Islam,R229,09:30,10:30
+Mathematics (M.Phil/Ph.D),1,A,monday,Advanced Integral Equations,Dr.Waseem SIkandar,R229,12:30,13:30
+Mathematics (M.Phil/Ph.D),1,A,monday,Advanced Integral Equations,Dr.Waseem SIkandar,R218,13:30,14:30
+Mathematics (M.Phil/Ph.D),1,A,monday,Advanced Integral Equations,Dr.Waseem SIkandar,Simlab,14:30,15:30
+Mathematics (M.Phil/Ph.D),1,A,tuesday,Computational Methods,Shahzad Shb,Simlab,12:30,15:30
+Mathematics (M.Phil/Ph.D),1,A,wednesday,Mathemtical Analysis of Heat Transfer,Farooq Shb,Simlab,12:30,15:30
+Mathematics (M.Phil/Ph.D),1,A,thursday,Researxh Methodology,Hashim Sahb,R229,12:30,15:30
+Mathematics,9,AD,monday,Fluid Mechanics-I,Dr.Hashim,R229,11:30,12:30
+Mathematics,9,AD,monday,Fluid Mechanics-I,Dr.Hashim,R218,12:30,13:30
+Mathematics,9,AD,tuesday,Number Theory,Dr.Murad Ul Islam,R218,09:30,10:30
+Mathematics,9,AD,tuesday,Number Theory,Dr.Murad Ul Islam,R218,10:30,11:30
+Mathematics,9,AD,tuesday,Graph Theory,Dr.Murad Ul Islam,R229,11:30,12:30
+Mathematics,9,AD,tuesday,Fuzzy Algebra,Dr.Tauseef Asif,R229,14:30,15:30
+Mathematics,9,AD,wednesday,Graph Theory,Dr.Murad Ul Islam,R218,08:30,09:30
+Mathematics,9,AD,wednesday,Fluid Mechanics-I,Dr.Hashim,Simlab,10:30,11:30
+Mathematics,9,AD,wednesday,Fuzzy Algebra,Dr.Tauseef Asif,R229,13:30,14:30
+Mathematics,9,AD,wednesday,Fuzzy Algebra,Dr.Tauseef Asif,R229,14:30,15:30
+Mathematics,9,AD,thursday,Programming Fundamentals,Dr.Waseem SIkandar,Simlab,08:30,09:30
+Mathematics,9,AD,thursday,Programming Fundamentals,Dr.Waseem SIkandar,Simlab,09:30,10:30
+Mathematics,9,AD,friday,Number Theory,Dr.Murad Ul Islam,R218,08:30,09:30
+Mathematics,9,AD,friday,Graph Theory,Dr.Murad Ul Islam,R229,09:30,10:30
+Mathematics,9,AD,friday,Programming Fundamentals,Dr.Waseem SIkandar,Simlab,10:30,11:30
+Mathematics,9,AD,friday,Programming Fundamentals,Dr.Waseem SIkandar,Simlab,11:30,12:30
+Mathematics,7,AD,monday,Classical Mechanics,Dr.Muhammad Farooq,Simlab,09:30,10:30
+Mathematics,7,AD,monday,Differential Geometry,Dr.Muhammad Farooq,Simlab,13:30,14:30
+Mathematics,7,AD,tuesday,Real Analysis,Dr.Waseem SIkandar,R229,09:30,10:30
+Mathematics,7,AD,tuesday,Classical Mechanics,Dr.Muhammad Farooq,R229,10:30,11:30
+Mathematics,7,AD,tuesday,Differential Geometry,Dr.Muhammad Farooq,Simlab,11:30,12:30
+Mathematics,7,AD,tuesday,Classical Mechanics,Dr.Muhammad Farooq,R229,13:30,14:30
+Mathematics,7,AD,wednesday,Differential Geometry,Dr.Muhammad Farooq,R229,09:30,10:30
+Mathematics,7,AD,thursday,Programming Fundamentals,Dr.Waseem SIkandar,Simlab,08:30,09:30
+Mathematics,7,AD,thursday,Programming Fundamentals,Dr.Waseem SIkandar,Simlab,09:30,10:30
+Mathematics,7,AD,friday,Real Analysis,Dr.Waseem SIkandar,Simlab,08:30,09:30
+Mathematics,7,AD,friday,Real Analysis,Dr.Waseem SIkandar,Simlab,09:30,10:30
+Mathematics,7,AD,friday,Programming Fundamentals,Dr.Waseem SIkandar,Simlab,10:30,11:30
+Mathematics,7,AD,friday,Programming Fundamentals,Dr.Waseem SIkandar,Simlab,11:30,12:30
+Statistics (M.Phil),1,A,tuesday,Advance Sampling Theory,Dr. Muhammad Ijaz,R218,14:30,15:30
+Statistics (M.Phil),1,A,wednesday,Application of Statistics in Research,Dr. Muhammad Ijaz,Simlab,11:30,12:30
+Statistics (M.Phil),1,A,wednesday,Advance Sampling Theory,Dr. Muhammad Ijaz,R218,13:30,14:30
+Statistics (M.Phil),1,A,wednesday,Advance Sampling Theory,Dr. Muhammad Ijaz,R218,14:30,15:30
+Statistics (M.Phil),1,A,thursday,Application of Statistics in Research,Dr. Muhammad Ijaz,R218,14:30,15:30
+Statistics (M.Phil),1,A,thursday,Application of Statistics in Research,Dr. Muhammad Ijaz,Simlab,15:30,16:30
+Statistics (M.Phil),1,A,friday,Advance Probability,Dr. Muhammad Ijaz,R229,13:30,16:30
+Mathematics,2,A,wednesday,Calculus and Analystic Geometry II,Dr.Tauseef Asif,Simlab,15:30,16:30
+Mathematics,2,A,thursday,Calculus and Analystic Geometry II,Dr.Tauseef Asif,Simlab,13:30,14:30
+Mathematics,2,A,thursday,Calculus and Analystic Geometry II,Dr.Tauseef Asif,Simlab,14:30,15:30

@@ -1,0 +1,1095 @@
+department,semester,section,day_of_week,subject_name,teacher_name,room_no,start_time,end_time
+Cyber Security,1,A,monday,Digital Marketing,Aisha Siraj,AB3-230,09:30,10:30
+Cyber Security,1,A,tuesday,Programming Fundamentals,Zoha Illyas,LAB AB3-01/3,08:30,11:30
+Cyber Security,1,A,tuesday,Programming Fundamentals,Zoha Illyas,LAB-AB3-133,11:30,12:30
+Cyber Security,1,A,tuesday,Programming Fundamentals,Zoha Illyas,STC-Room-108,13:30,14:30
+Cyber Security,1,A,wednesday,Programming Fundamentals,Zoha Illyas,STC-Room-108,10:30,11:30
+Cyber Security,1,A,wednesday,Digital Marketing,Aisha Siraj,AB2-Hall-218-A,11:30,12:30
+Cyber Security,1,A,thursday,Digital Marketing,Aisha Siraj,AB3-230,10:30,11:30
+Cyber Security,1,B,monday,Digital Marketing,Aisha Siraj,STC-Room-108,08:30,09:30
+Cyber Security,1,B,monday,Programming Fundamentals,Zoha Illyas,STC-Room-108,12:30,13:30
+Cyber Security,1,B,wednesday,Programming Fundamentals,Zoha Illyas,LAB AB3-015,11:30,14:30
+Cyber Security,1,B,thursday,Digital Marketing,Aisha Siraj,STC-Room-108,08:30,09:30
+Cyber Security,1,B,thursday,Digital Marketing,Aisha Siraj,AB3-230,11:30,12:30
+Cyber Security,1,B,friday,Programming Fundamentals,Zoha Illyas,AB3-126,08:30,09:30
+Cyber Security,1,B,friday,Programming Fundamentals,Zoha Illyas,AB3-126,09:30,10:30
+Cyber Security,3,A,monday,Digital Logic Design,Ramla Sheikh,AB3-128,08:30,09:30
+Cyber Security,3,A,monday,Digital Marketing,Awais Choudry (MGT),AB2 Hall-217A,11:30,12:30
+Cyber Security,3,A,monday,Multivariable Calculus,Soma Mustafa (Maths),AB3-219A,12:30,13:30
+Cyber Security,3,A,tuesday,Programming Fundamentals,Misbah Sikandar,STC-Room-102,08:30,09:30
+Cyber Security,3,A,tuesday,Technical & Business Writing,Robeena Shaheen (ENG),AB3-125,10:30,11:30
+Cyber Security,3,A,tuesday,Probability & Statistics,Shafiqa Ashraf (Maths),AB3-127,11:30,12:30
+Cyber Security,3,A,tuesday,Multivariable Calculus,Soma Mustafa (Maths),STC-Room-107,12:30,13:30
+Cyber Security,3,A,wednesday,Programming Fundamentals,Misbah Sikandar,AB3-219A,08:30,09:30
+Cyber Security,3,A,wednesday,Probability & Statistics,Shafiqa Ashraf (Maths),AB3-011,09:30,10:30
+Cyber Security,3,A,wednesday,Technical & Business Writing,Robeena Shaheen (ENG),AB3-130,10:30,11:30
+Cyber Security,3,A,wednesday,Programming Fundamentals,Misbah Sikandar,AB2-124,11:30,12:30
+Cyber Security,3,A,wednesday,Multivariable Calculus,Soma Mustafa (Maths),AB3-132,12:30,13:30
+Cyber Security,3,A,thursday,Programming Fundamentals,Misbah Sikandar,LAB AB3-01/3,08:00,11:00
+Cyber Security,3,A,thursday,Digital Marketing,Awais Choudry (MGT),AB2-124,11:30,12:30
+Cyber Security,3,A,thursday,Digital Logic Design,Ramla Sheikh,LAB AB3-016,12:30,14:30
+Cyber Security,3,A,thursday,Probability & Statistics,Shafiqa Ashraf (Maths),AB3-124,14:30,15:30
+Cyber Security,3,A,friday,Digital Logic Design,Ramla Sheikh,AB2-124,10:30,11:30
+Cyber Security,3,A,friday,Digital Marketing,Awais Choudry (MGT),AB3-132,11:30,12:30
+Cyber Security,3,A,friday,Technical & Business Writing,Robeena Shaheen (ENG),STC-Room-107,13:30,14:30
+Cyber Security,3,B,monday,Probability & Statistics,Hassan Saram (Maths),AB3-219,09:30,10:30
+Cyber Security,3,B,monday,Programming Fundamentals,Fawad Ali Shah,AB3-122,11:30,12:30
+Cyber Security,3,B,monday,Technical & Business Writing,Atta Ur Rehman (Eng),AB3-011,12:30,13:30
+Cyber Security,3,B,monday,Digital Logic Design,Arooj Khan,AB3-131,14:30,15:30
+Cyber Security,3,B,tuesday,Digital Marketing,Awais Choudry (MGT),AB3-012,08:30,09:30
+Cyber Security,3,B,tuesday,Probability & Statistics,Hassan Saram (Maths),STC-Room-102,09:30,10:30
+Cyber Security,3,B,tuesday,Multivariable Calculus,Adeela Khatoon (Maths),AB2 Hall-217A,10:30,11:30
+Cyber Security,3,B,tuesday,Technical & Business Writing,Atta Ur Rehman (Eng),STC-Room-108,14:30,15:30
+Cyber Security,3,B,wednesday,Digital Marketing,Awais Choudry (MGT),AB3-227,08:30,09:30
+Cyber Security,3,B,wednesday,Programming Fundamentals,Fawad Ali Shah,AB3-222,09:30,10:30
+Cyber Security,3,B,wednesday,Multivariable Calculus,Adeela Khatoon (Maths),AB3-227,10:30,11:30
+Cyber Security,3,B,wednesday,Probability & Statistics,Hassan Saram (Maths),AB3-128,12:30,13:30
+Cyber Security,3,B,wednesday,Programming Fundamentals,Fawad Ali Shah,AB3-130,13:30,14:30
+Cyber Security,3,B,thursday,Digital Marketing,Awais Choudry (MGT),AB3-224,09:30,10:30
+Cyber Security,3,B,thursday,Digital Logic Design,Arooj Khan,AB3-219,12:30,13:30
+Cyber Security,3,B,thursday,Multivariable Calculus,Adeela Khatoon (Maths),AB3-127,14:30,15:30
+Cyber Security,3,B,friday,Programming Fundamentals,Fawad Ali Shah,LAB AB3-006,08:00,11:00
+Cyber Security,3,B,friday,Digital Logic Design,Arooj Khan,LAB AB3-015,13:30,15:30
+Cyber Security,3,B,friday,Technical & Business Writing,Atta Ur Rehman (Eng),LAB AB3-01,15:30,16:30
+Cyber Security,3,C,monday,Technical & Business Writing,Atta Ur Rehman (Eng),AB3-132,11:30,12:30
+Cyber Security,3,C,monday,Digital Marketing,Usman (MGT),AB3-130,12:30,13:30
+Cyber Security,3,C,monday,Programming Fundamentals,Shahbaz Ahmed Khan,AB3-131,13:30,14:30
+Cyber Security,3,C,tuesday,Digital Logic Design,Farrukh Jabeen,AB3-131,09:30,10:30
+Cyber Security,3,C,tuesday,Programming Fundamentals,Shahbaz Ahmed Khan,AB3-128,10:30,11:30
+Cyber Security,3,C,tuesday,Probability & Statistics,Hassan Saram (Maths),AB3-130,12:30,13:30
+Cyber Security,3,C,tuesday,Technical & Business Writing,Atta Ur Rehman (Eng),AB3-124,13:30,14:30
+Cyber Security,3,C,tuesday,Multivariable Calculus,Adeela Khatoon (Maths),AB3-125,14:30,15:30
+Cyber Security,3,C,wednesday,Programming Fundamentals,Shahbaz Ahmed Khan,LAB AB3-015,08:00,11:00
+Cyber Security,3,C,wednesday,Probability & Statistics,Hassan Saram (Maths),AB2-124,14:30,15:30
+Cyber Security,3,C,wednesday,Multivariable Calculus,Adeela Khatoon (Maths),AB3-125,15:30,16:30
+Cyber Security,3,C,thursday,Digital Logic Design,Farrukh Jabeen,AB3-222,09:30,10:30
+Cyber Security,3,C,thursday,Digital Marketing,Usman (MGT),AB2-005,10:30,11:30
+Cyber Security,3,C,thursday,Probability & Statistics,Hassan Saram (Maths),AB3-224,12:30,13:30
+Cyber Security,3,C,thursday,Multivariable Calculus,Adeela Khatoon (Maths),STC-Room-107,13:30,14:30
+Cyber Security,3,C,friday,Digital Logic Design,Farrukh Jabeen,LAB AB3-005,08:30,10:30
+Cyber Security,3,C,friday,Programming Fundamentals,Shahbaz Ahmed Khan,STC-Room-102,10:30,11:30
+Cyber Security,3,C,friday,Technical & Business Writing,Atta Ur Rehman (Eng),AB3-126,13:30,14:30
+Cyber Security,3,C,friday,Digital Marketing,Usman (MGT),AB3-011,14:30,15:30
+Cyber Security,4,A,monday,Linear Algebra,Momina Rashid (Maths),AB3-227,09:30,10:30
+Cyber Security,4,A,monday,Database System,Ayesha Riaz,AB3-125,12:30,13:30
+Cyber Security,4,A,monday,Object Oriented Programming,Raja Mujeeb ur Rehman,AB3-126,14:30,15:30
+Cyber Security,4,A,tuesday,Software Engineering,Sonia Rafaqat,AB3-122,08:30,09:30
+Cyber Security,4,A,tuesday,Object Oriented Programming,Raja Mujeeb ur Rehman,AB3-122,09:30,10:30
+Cyber Security,4,A,tuesday,Database System,Ayesha Riaz,AB3-227,12:30,13:30
+Cyber Security,4,A,tuesday,Linear Algebra,Momina Rashid (Maths),AB3-131,14:30,15:30
+Cyber Security,4,A,wednesday,Object Oriented Programming,Raja Mujeeb ur Rehman,LAB AB3-01/3,08:00,11:00
+Cyber Security,4,A,wednesday,Computer Networks,Miss Syeda Kinza Naqvi,AB3-227,12:30,13:30
+Cyber Security,4,A,wednesday,Database System,Ayesha Riaz,LAB AB3-005,13:30,16:30
+Cyber Security,4,A,thursday,Computer Networks,Miss Syeda Kinza Naqvi,Hitech Lab-02,08:30,10:30
+Cyber Security,4,A,thursday,Software Engineering,Sonia Rafaqat,STC-Room-107,10:30,11:30
+Cyber Security,4,A,thursday,Object Oriented Programming,Raja Mujeeb ur Rehman,AB3-130,11:30,12:30
+Cyber Security,4,A,friday,Database System,Ayesha Riaz,AB2-124,09:30,10:30
+Cyber Security,4,A,friday,Computer Networks,Miss Syeda Kinza Naqvi,AB3-132,10:30,11:30
+Cyber Security,4,A,friday,Linear Algebra,Momina Rashid (Maths),AB3-130,11:30,12:30
+Cyber Security,4,A,friday,Software Engineering,Sonia Rafaqat,LAB AB3-015,15:30,16:30
+Cyber Security,5,A,monday,Information Security,Daniyal Khurshid,AB3-132,08:30,09:30
+Cyber Security,5,A,monday,Data Structure & Algorithm,Sawaira Bibi,AB3-131,09:30,10:30
+Cyber Security,5,A,monday,Penetration Testing,Ibrahim,AB2-005,11:30,12:30
+Cyber Security,5,A,monday,Operating System,Sidra Bibi,STC-Room-102,13:30,14:30
+Cyber Security,5,A,monday,Computer Organization & Assembly Language,Mehwish Malik,LAB AB3-01/3,14:30,16:30
+Cyber Security,5,A,tuesday,Data Structure & Algorithm,Sawaira Bibi,Hitech Lab-02,09:30,12:30
+Cyber Security,5,A,tuesday,Computer Organization & Assembly Language,Mehwish Malik,AB2-005,12:30,13:30
+Cyber Security,5,A,tuesday,Information Security,Daniyal Khurshid,AB3-227,15:30,16:30
+Cyber Security,5,A,wednesday,Cyber Security,Aiman Ellahi,Hitech Lab-02,08:30,10:30
+Cyber Security,5,A,wednesday,Operating System,Sidra Bibi,Hitech Lab-01,10:30,12:30
+Cyber Security,5,A,wednesday,Penetration Testing,Ibrahim,AB3-219A,12:30,13:30
+Cyber Security,5,A,wednesday,Computer Organization & Assembly Language,Mehwish Malik,AB3-219,13:30,14:30
+Cyber Security,5,A,wednesday,Data Structure & Algorithm,Sawaira Bibi,AB3-011,14:30,15:30
+Cyber Security,5,A,thursday,Cyber Security,Aiman Ellahi,AB3-126,10:30,11:30
+Cyber Security,5,A,thursday,Data Structure & Algorithm,Sawaira Bibi,AB3-219,11:30,12:30
+Cyber Security,5,A,thursday,Information Security,Daniyal Khurshid,LAB AB3-006,12:30,14:30
+Cyber Security,5,A,thursday,Penetration Testing,Ibrahim,STC-Room-108,14:30,15:30
+Cyber Security,5,A,thursday,Cyber Security,Aiman Ellahi,AB3-125,15:30,16:30
+Cyber Security,5,A,friday,Operating System,Sidra Bibi,AB2 Hall-217A,14:30,15:30
+Robotics & Intelligent Systems,3,A,monday,Programming Fundamentals,Ayesha Bibi,AB3-127,08:30,09:30
+Robotics & Intelligent Systems,3,A,monday,Probability & Statistics,Shanza Bibi (Maths),AB3-127,11:30,12:30
+Robotics & Intelligent Systems,3,A,monday,Technical & Business Writing,Maria Bibi (Eng),AB3-131,12:30,13:30
+Robotics & Intelligent Systems,3,A,monday,Multivariable Calculus,Anees ur Rehman (Maths),STC-Room-108,14:30,15:30
+Robotics & Intelligent Systems,3,A,monday,Digital Logic Design,Muhammad Waris,AB3-219,15:30,16:30
+Robotics & Intelligent Systems,3,A,tuesday,Multivariable Calculus,Anees ur Rehman (Maths),AB3-132,09:30,10:30
+Robotics & Intelligent Systems,3,A,tuesday,Digital Marketing,Usman (MGT),AB3-222,10:30,11:30
+Robotics & Intelligent Systems,3,A,tuesday,Programming Fundamentals,Ayesha Bibi,AB2-005,11:30,12:30
+Robotics & Intelligent Systems,3,A,tuesday,Technical & Business Writing,Maria Bibi (Eng),AB3-219A,12:30,13:30
+Robotics & Intelligent Systems,3,A,tuesday,Digital Marketing,Usman (MGT),AB3-122,13:30,14:30
+Robotics & Intelligent Systems,3,A,wednesday,Programming Fundamentals,Ayesha Bibi,LAB AB3-004,10:30,13:30
+Robotics & Intelligent Systems,3,A,wednesday,Technical & Business Writing,Maria Bibi (Eng),LAB AB3-004,13:30,14:30
+Robotics & Intelligent Systems,3,A,wednesday,Probability & Statistics,Shanza Bibi (Maths),AB3-132,14:30,15:30
+Robotics & Intelligent Systems,3,A,thursday,Digital Logic Design,Muhammad Waris,AB3-126,14:30,15:30
+Robotics & Intelligent Systems,3,A,friday,Digital Marketing,Usman (MGT),AB3-224,08:30,09:30
+Robotics & Intelligent Systems,3,A,friday,Programming Fundamentals,Ayesha Bibi,AB3-219A,09:30,10:30
+Robotics & Intelligent Systems,3,A,friday,Multivariable Calculus,Anees ur Rehman (Maths),STC-Room-107,10:30,11:30
+Robotics & Intelligent Systems,3,A,friday,Digital Logic Design,Muhammad Waris,LAB-AB3-133,11:30,13:30
+Robotics & Intelligent Systems,3,A,friday,Probability & Statistics,Shanza Bibi (Maths),AB3-127,13:30,14:30
+Telecommunication & Networking,1,A,monday,Programming Fundamentals,Mohammad Haleem,STC-Room-108,11:30,12:30
+Telecommunication & Networking,1,A,tuesday,Programming Fundamentals,Mohammad Haleem,LAB AB3-006,08:00,11:00
+Telecommunication & Networking,1,A,wednesday,Digital Marketing,Samra Nawaz,AB3-230,11:30,12:30
+Telecommunication & Networking,1,A,wednesday,Programming Fundamentals,Mohammad Haleem,AB3-131,12:30,13:30
+Telecommunication & Networking,1,A,wednesday,Programming Fundamentals,Mohammad Haleem,AB3-125,13:30,14:30
+Telecommunication & Networking,1,A,thursday,Digital Marketing,Samra Nawaz,STC-Room-108,12:30,13:30
+Telecommunication & Networking,1,A,friday,Digital Marketing,Samra Nawaz,STC-Room-108,11:30,12:30
+Telecommunication & Networking,3,A,monday,Multivariable Calculus,Soma Mustafa (Maths),STC-Room-107,08:30,09:30
+Telecommunication & Networking,3,A,monday,Programming Fundamentals,Misbah Sikandar,AB3-124,09:30,10:30
+Telecommunication & Networking,3,A,monday,Digital Logic Design,Ramla Sheikh,LAB AB3-015,10:30,12:30
+Telecommunication & Networking,3,A,monday,Probability & Statistics,Shafiqa Ashraf (Maths),AB3-219A,13:30,14:30
+Telecommunication & Networking,3,A,tuesday,Technical & Business Writing,Robeena Shaheen (ENG),AB2-005,08:30,09:30
+Telecommunication & Networking,3,A,tuesday,Programming Fundamentals,Misbah Sikandar,LAB-AB3-134,11:30,14:30
+Telecommunication & Networking,3,A,tuesday,Multivariable Calculus,Soma Mustafa (Maths),AB3-227,14:30,15:30
+Telecommunication & Networking,3,A,wednesday,Technical & Business Writing,Robeena Shaheen (ENG),AB3-224,09:30,10:30
+Telecommunication & Networking,3,A,wednesday,Programming Fundamentals,Misbah Sikandar,AB3-224,10:30,11:30
+Telecommunication & Networking,3,A,wednesday,Digital Logic Design,Ramla Sheikh,AB3-010,12:30,13:30
+Telecommunication & Networking,3,A,wednesday,Signals and Systems,Teacher Mazaib,AB3-219,14:30,15:30
+Telecommunication & Networking,3,A,thursday,Signals and Systems,Teacher Mazaib,STC-Room-102,10:30,11:30
+Telecommunication & Networking,3,A,thursday,Probability & Statistics,Shafiqa Ashraf (Maths),AB3-127,11:30,12:30
+Telecommunication & Networking,3,A,thursday,Programming Fundamentals,Misbah Sikandar,AB3-223,12:30,13:30
+Telecommunication & Networking,3,A,thursday,Digital Logic Design,Ramla Sheikh,AB3-131,14:30,15:30
+Telecommunication & Networking,3,A,friday,Multivariable Calculus,Soma Mustafa (Maths),AB3-224,09:30,10:30
+Telecommunication & Networking,3,A,friday,Signals and Systems,Teacher Mazaib,AB3-125,10:30,11:30
+Telecommunication & Networking,3,A,friday,Probability & Statistics,Shafiqa Ashraf (Maths),AB3-012,11:30,12:30
+Telecommunication & Networking,3,A,friday,Technical & Business Writing,Robeena Shaheen (ENG),AB3-124,14:30,15:30
+Telecommunication & Networking,5,A,monday,Electronic Devices and Circuits,Aqeel Ahmed,LAB AB3-004,08:30,10:30
+Telecommunication & Networking,5,A,monday,Web Engineering,Abid Ali,LAB AB3-003,11:30,12:30
+Telecommunication & Networking,5,A,monday,Numerical Computing,Hassan Saram (Maths),AB3-224,12:30,13:30
+Telecommunication & Networking,5,A,monday,Electronic Devices and Circuits,Aqeel Ahmed,AB3-224,13:30,14:30
+Telecommunication & Networking,5,A,monday,Electro Magnetic Field Theory,Aqeel Ahmed,AB3-224,14:30,15:30
+Telecommunication & Networking,5,A,tuesday,Data Structure & Algorithm,Afra Sadat,AB3-128,08:30,09:30
+Telecommunication & Networking,5,A,tuesday,Operating System,Afra Sadat,AB3-219A,09:30,10:30
+Telecommunication & Networking,5,A,tuesday,Operating System,Afra Sadat,LAB-AB3-133,12:30,14:30
+Telecommunication & Networking,5,A,tuesday,Numerical Computing,Hassan Saram (Maths),AB3-126,14:30,15:30
+Telecommunication & Networking,5,A,wednesday,Electronic Devices and Circuits,Aqeel Ahmed,AB3-012,09:30,10:30
+Telecommunication & Networking,5,A,thursday,Electro Magnetic Field Theory,Aqeel Ahmed,AB2-124,08:30,09:30
+Telecommunication & Networking,5,A,thursday,Web Engineering,Abid Ali,AB3-127,10:30,11:30
+Telecommunication & Networking,5,A,thursday,Numerical Computing,Hassan Saram (Maths),AB3-128,11:30,12:30
+Telecommunication & Networking,5,A,thursday,Operating System,Afra Sadat,STC-Room-102,12:30,13:30
+Telecommunication & Networking,5,A,thursday,Data Structure & Algorithm,Afra Sadat,AB3-224,14:30,15:30
+Telecommunication & Networking,5,A,friday,Data Structure & Algorithm,Afra Sadat,AB3-130,08:30,09:30
+Telecommunication & Networking,5,A,friday,Electro Magnetic Field Theory,Aqeel Ahmed,AB3-131,09:30,10:30
+Telecommunication & Networking,5,A,friday,Web Engineering,Abid Ali,LAB AB3-015,10:30,12:30
+Telecommunication & Networking,5,A,friday,Data Structure & Algorithm,Afra Sadat,LAB AB3-003,13:30,16:30
+Telecommunication & Networking,7,A,monday,Digital Signal Processing,Irsa Manzoor,LAB AB3-016,08:30,10:30
+Telecommunication & Networking,7,A,monday,Information Security,Raja Mujeeb ur Rehman,AB3-224,10:30,11:30
+Telecommunication & Networking,7,A,monday,Microwave Devices and Antennas,Faizan Khan,AB3-127,12:30,13:30
+Telecommunication & Networking,7,A,monday,Wireless Communication and RF Planning,Faizan Khan,AB3-132,14:30,15:30
+Telecommunication & Networking,7,A,tuesday,Digital Signal Processing,Irsa Manzoor,AB3-222,09:30,10:30
+Telecommunication & Networking,7,A,tuesday,Microwave Devices and Antennas,Faizan Khan,AB2-005,10:30,11:30
+Telecommunication & Networking,7,A,tuesday,Wireless Communication and RF Planning,Faizan Khan,AB3-219,13:30,14:30
+Telecommunication & Networking,7,A,wednesday,Microwave Devices and Antennas,Faizan Khan,AB2-005,11:30,12:30
+Telecommunication & Networking,7,A,wednesday,Information Security,Raja Mujeeb ur Rehman,Hitech Lab-02,12:30,14:30
+Telecommunication & Networking,7,A,thursday,Wireless Communication and RF Planning,Faizan Khan,AB3-127,13:30,14:30
+Telecommunication & Networking,7,A,thursday,Information Security,Raja Mujeeb ur Rehman,AB2-124,14:30,15:30
+Telecommunication & Networking,7,A,friday,Digital Signal Processing,Irsa Manzoor,AB2 Hall-217A,15:30,16:30
+Artificial Intelligence,1,A,monday,Programming Fundamentals,Aiman Jameel,LAB AB3-01/3,11:30,14:30
+Artificial Intelligence,1,A,tuesday,Programming Fundamentals,Aiman Jameel,STC-Room-108,11:30,12:30
+Artificial Intelligence,1,A,tuesday,Digital Marketing,Syeda Anjum Hayat,AB3-230,12:30,13:30
+Artificial Intelligence,1,A,wednesday,Programming Fundamentals,Aiman Jameel,AB3-011,13:30,14:30
+Artificial Intelligence,1,A,thursday,Digital Marketing,Syeda Anjum Hayat,STC-Room-108,11:30,12:30
+Artificial Intelligence,1,A,friday,Programming Fundamentals,Aiman Jameel,AB2-Hall-218-A,08:30,09:30
+Artificial Intelligence,1,A,friday,Digital Marketing,Syeda Anjum Hayat,STC-Room-102,09:30,10:30
+Artificial Intelligence,1,B,monday,Programming Fundamentals,Aiman Jameel,AB3-010,08:30,09:30
+Artificial Intelligence,1,B,tuesday,Digital Marketing,Syeda Anjum Hayat,AB3-230,08:30,09:30
+Artificial Intelligence,1,B,tuesday,Programming Fundamentals,Aiman Jameel,STC-Room-108,12:30,13:30
+Artificial Intelligence,1,B,wednesday,Programming Fundamentals,Aiman Jameel,LAB-AB3-133,08:00,11:00
+Artificial Intelligence,1,B,wednesday,Digital Marketing,Syeda Anjum Hayat,STC-Room-108,13:30,14:30
+Artificial Intelligence,1,B,thursday,Digital Marketing,Syeda Anjum Hayat,AB2-Hall-218-A,12:30,13:30
+Artificial Intelligence,1,B,friday,Programming Fundamentals,Aiman Jameel,STC-Room-108,09:30,10:30
+Artificial Intelligence,1,C,monday,Digital Marketing,Syeda Anjum Hayat,AB2-Hall-218-A,08:30,09:30
+Artificial Intelligence,1,C,monday,Programming Fundamentals,Aiman Jameel,AB3-230,10:30,11:30
+Artificial Intelligence,1,C,tuesday,Programming Fundamentals,Aiman Jameel,LAB-AB3-134,08:00,11:00
+Artificial Intelligence,1,C,wednesday,Programming Fundamentals,Aiman Jameel,STC-Room-108,12:30,13:30
+Artificial Intelligence,1,C,thursday,Digital Marketing,Syeda Anjum Hayat,AB2-Hall-218-A,10:30,11:30
+Artificial Intelligence,1,C,friday,Digital Marketing,Syeda Anjum Hayat,AB2-124,08:30,09:30
+Artificial Intelligence,1,C,friday,Programming Fundamentals,Aiman Jameel,AB2-Hall-218-A,10:30,11:30
+Artificial Intelligence,3,A,monday,Probability & Statistics,Ayesha Haidar (Maths),AB3-126,08:30,09:30
+Artificial Intelligence,3,A,monday,Digital Marketing,Awais Choudry (MGT),AB3-126,09:30,10:30
+Artificial Intelligence,3,A,monday,Digital Logic Design,Muhammad Waris,LAB AB3-004,10:30,12:30
+Artificial Intelligence,3,A,monday,Technical & Business Writing,Sara Ali Kazmi (Eng),AB3-007,12:30,13:30
+Artificial Intelligence,3,A,monday,Multivariable Calculus,Qaisar Khan,AB2 Hall-217A,14:30,15:30
+Artificial Intelligence,3,A,tuesday,Digital Marketing,Awais Choudry (MGT),AB3-128,09:30,10:30
+Artificial Intelligence,3,A,tuesday,Probability & Statistics,Ayesha Haidar (Maths),AB3-219A,10:30,11:30
+Artificial Intelligence,3,A,tuesday,Programming Fundamentals,Shais Saleem,AB3-131,11:30,12:30
+Artificial Intelligence,3,A,tuesday,Technical & Business Writing,Sara Ali Kazmi (Eng),STC-Room-102,13:30,14:30
+Artificial Intelligence,3,A,wednesday,Programming Fundamentals,Shais Saleem,AB3-128,11:30,12:30
+Artificial Intelligence,3,A,wednesday,Multivariable Calculus,Qaisar Khan,AB3-126,13:30,14:30
+Artificial Intelligence,3,A,wednesday,Digital Logic Design,Muhammad Waris,AB3-125,14:30,15:30
+Artificial Intelligence,3,A,thursday,Multivariable Calculus,Qaisar Khan,AB3-012,08:30,09:30
+Artificial Intelligence,3,A,thursday,Digital Logic Design,Muhammad Waris,AB2-005,11:30,12:30
+Artificial Intelligence,3,A,thursday,Programming Fundamentals,Shais Saleem,AB3-127,12:30,13:30
+Artificial Intelligence,3,A,thursday,Technical & Business Writing,Sara Ali Kazmi (Eng),AB3-128,14:30,15:30
+Artificial Intelligence,3,A,friday,Digital Marketing,Awais Choudry (MGT),AB3-227,09:30,10:30
+Artificial Intelligence,3,A,friday,Probability & Statistics,Ayesha Haidar (Maths),Hitech Lab-02,10:30,11:30
+Artificial Intelligence,3,A,friday,Programming Fundamentals,Shais Saleem,LAB AB3-01/3,13:30,16:30
+Artificial Intelligence,3,B,monday,Programming Fundamentals,Yusra Rehman,Hitech Lab-02,10:30,13:30
+Artificial Intelligence,3,B,monday,Technical & Business Writing,Sara Ali Kazmi (Eng),AB3-127,13:30,14:30
+Artificial Intelligence,3,B,tuesday,Probability & Statistics,Ayesha Haidar (Maths),AB3-126,09:30,10:30
+Artificial Intelligence,3,B,tuesday,Programming Fundamentals,Yusra Rehman,AB3-012,11:30,12:30
+Artificial Intelligence,3,B,tuesday,Digital Marketing,Awais Choudry (MGT),AB2 Hall-217A,12:30,13:30
+Artificial Intelligence,3,B,tuesday,Technical & Business Writing,Sara Ali Kazmi (Eng),STC-Room-102,14:30,15:30
+Artificial Intelligence,3,B,tuesday,Multivariable Calculus,Qaisar Khan,AB3-126,15:30,16:30
+Artificial Intelligence,3,B,wednesday,Probability & Statistics,Ayesha Haidar (Maths),AB3-125,09:30,10:30
+Artificial Intelligence,3,B,wednesday,Programming Fundamentals,Yusra Rehman,AB3-128,10:30,11:30
+Artificial Intelligence,3,B,wednesday,Digital Logic Design,Aqeel Ahmed,AB3-224,13:30,14:30
+Artificial Intelligence,3,B,thursday,Digital Marketing,Awais Choudry (MGT),AB2 Hall-217A,08:30,09:30
+Artificial Intelligence,3,B,thursday,Technical & Business Writing,Sara Ali Kazmi (Eng),AB3-223,11:30,12:30
+Artificial Intelligence,3,B,thursday,Programming Fundamentals,Yusra Rehman,AB3-222,12:30,13:30
+Artificial Intelligence,3,B,thursday,Multivariable Calculus,Qaisar Khan,AB2-005,13:30,14:30
+Artificial Intelligence,3,B,thursday,Digital Logic Design,Aqeel Ahmed,Hitech Lab-02,14:30,16:30
+Artificial Intelligence,3,B,friday,Digital Marketing,Awais Choudry (MGT),AB3-007,10:30,11:30
+Artificial Intelligence,3,B,friday,Probability & Statistics,Ayesha Haidar (Maths),AB3-128,13:30,14:30
+Artificial Intelligence,3,B,friday,Multivariable Calculus,Qaisar Khan,AB3-125,14:30,15:30
+Artificial Intelligence,3,B,friday,Digital Logic Design,Aqeel Ahmed,AB3-126,15:30,16:30
+Artificial Intelligence,3,C,monday,Programming Fundamentals,Yusra Rehman,AB2 Hall-217A,08:30,09:30
+Artificial Intelligence,3,C,monday,Probability & Statistics,Ayesha Haidar (Maths),AB2-124,10:30,11:30
+Artificial Intelligence,3,C,monday,Technical & Business Writing,Maria Bibi (Eng),AB3-124,11:30,12:30
+Artificial Intelligence,3,C,monday,Digital Marketing,Awais Choudry (MGT),AB2-005,12:30,13:30
+Artificial Intelligence,3,C,monday,Digital Logic Design,Ramla Sheikh,AB3-219,14:30,15:30
+Artificial Intelligence,3,C,tuesday,Digital Marketing,Awais Choudry (MGT),AB3-127,10:30,11:30
+Artificial Intelligence,3,C,tuesday,Digital Logic Design,Ramla Sheikh,LAB AB3-003,12:30,14:30
+Artificial Intelligence,3,C,tuesday,Programming Fundamentals,Yusra Rehman,AB3-007,14:30,15:30
+Artificial Intelligence,3,C,wednesday,Probability & Statistics,Ayesha Haidar (Maths),AB3-127,08:30,09:30
+Artificial Intelligence,3,C,wednesday,Technical & Business Writing,Maria Bibi (Eng),AB3-124,09:30,10:30
+Artificial Intelligence,3,C,wednesday,Programming Fundamentals,Yusra Rehman,STC-Room-107,11:30,12:30
+Artificial Intelligence,3,C,wednesday,Digital Logic Design,Ramla Sheikh,AB3-124,14:30,15:30
+Artificial Intelligence,3,C,thursday,Programming Fundamentals,Yusra Rehman,AB2-Smart Lab,08:00,11:00
+Artificial Intelligence,3,C,thursday,Multivariable Calculus,Soma Mustafa (Maths),AB3-126,11:30,12:30
+Artificial Intelligence,3,C,thursday,Digital Marketing,Awais Choudry (MGT),AB2-124,12:30,13:30
+Artificial Intelligence,3,C,thursday,Multivariable Calculus,Soma Mustafa (Maths),AB3-222,14:30,15:30
+Artificial Intelligence,3,C,friday,Multivariable Calculus,Soma Mustafa (Maths),AB2 Hall-217A,10:30,11:30
+Artificial Intelligence,3,C,friday,Technical & Business Writing,Maria Bibi (Eng),AB3-224,14:30,15:30
+Artificial Intelligence,3,C,friday,Probability & Statistics,Ayesha Haidar (Maths),AB3-219,15:30,16:30
+Artificial Intelligence,4,A,monday,Artificial Intelligence,Fiza Bibi,AB3-222,09:30,10:30
+Artificial Intelligence,4,A,monday,Database System,Ayesha Riaz,AB3-007,11:30,12:30
+Artificial Intelligence,4,A,monday,Object Oriented Programming,Raja Mujeeb ur Rehman,AB2 Hall-217A,12:30,13:30
+Artificial Intelligence,4,A,monday,Linear Algebra,Momina Rashid (Maths),AB3-122,13:30,14:30
+Artificial Intelligence,4,A,tuesday,Database System,Ayesha Riaz,LAB AB3-005,08:00,11:00
+Artificial Intelligence,4,A,tuesday,Artificial Intelligence,Fiza Bibi,LAB AB3-016,11:30,13:30
+Artificial Intelligence,4,A,tuesday,Object Oriented Programming,Raja Mujeeb ur Rehman,AB3-011,13:30,14:30
+Artificial Intelligence,4,A,wednesday,Artificial Intelligence,Fiza Bibi,AB3-007,09:30,10:30
+Artificial Intelligence,4,A,wednesday,Database System,Ayesha Riaz,AB3-223,10:30,11:30
+Artificial Intelligence,4,A,wednesday,Linear Algebra,Momina Rashid (Maths),AB3-224,11:30,12:30
+Artificial Intelligence,4,A,wednesday,Software Engineering,Mehmood Ahmad,AB3-227,13:30,14:30
+Artificial Intelligence,4,A,thursday,Database System,Ayesha Riaz,STC-Room-102,08:30,09:30
+Artificial Intelligence,4,A,thursday,Software Engineering,Mehmood Ahmad,AB3-132,09:30,10:30
+Artificial Intelligence,4,A,thursday,Object Oriented Programming,Raja Mujeeb ur Rehman,AB3-126,12:30,13:30
+Artificial Intelligence,4,A,friday,Object Oriented Programming,Raja Mujeeb ur Rehman,LAB AB3-003,08:00,11:00
+Artificial Intelligence,4,A,friday,Linear Algebra,Momina Rashid (Maths),AB3-125,13:30,14:30
+Artificial Intelligence,4,A,friday,Software Engineering,Mehmood Ahmad,AB3-223,14:30,15:30
+Artificial Intelligence,5,A,monday,Operating System,Wafa Habib,AB3-122,08:30,09:30
+Artificial Intelligence,5,A,monday,Data Structure & Algorithm,Aisha Farid,AB3-223,09:30,10:30
+Artificial Intelligence,5,A,monday,Data Structure & Algorithm,Aisha Farid,AB3-223,10:30,11:30
+Artificial Intelligence,5,A,monday,Programming for AI,Fahad Qurashi,LAB AB3-006,11:30,13:30
+Artificial Intelligence,5,A,monday,Information Security,Luqman Shah,AB3-012,13:30,14:30
+Artificial Intelligence,5,A,monday,Theory of Automata,Kamran H. Khan,AB3-124,14:30,15:30
+Artificial Intelligence,5,A,tuesday,Computer Networks,Athar Kaleem,STC-Room-107,08:30,09:30
+Artificial Intelligence,5,A,tuesday,Programming for AI,Fahad Qurashi,AB3-132,10:30,11:30
+Artificial Intelligence,5,A,tuesday,Information Security,Luqman Shah,LAB AB3-01/3,14:30,16:30
+Artificial Intelligence,5,A,wednesday,Operating System,Wafa Habib,Hitech Lab-01,08:30,10:30
+Artificial Intelligence,5,A,wednesday,Data Structure & Algorithm,Aisha Farid,AB3-125,12:30,13:30
+Artificial Intelligence,5,A,wednesday,Theory of Automata,Kamran H. Khan,AB3-124,13:30,14:30
+Artificial Intelligence,5,A,thursday,Theory of Automata,Kamran H. Khan,Hitech Lab-01,08:30,09:30
+Artificial Intelligence,5,A,thursday,Operating System,Wafa Habib,AB3-132,10:30,11:30
+Artificial Intelligence,5,A,thursday,Information Security,Luqman Shah,AB3-007,13:30,14:30
+Artificial Intelligence,5,A,thursday,Computer Networks,Athar Kaleem,LAB AB3-015,14:30,16:30
+Artificial Intelligence,5,A,friday,Data Structure & Algorithm,Aisha Farid,Hitech Lab-01,08:00,11:00
+Artificial Intelligence,5,A,friday,Computer Networks,Athar Kaleem,AB3-223,13:30,14:30
+Artificial Intelligence,5,A,friday,Programming for AI,Fahad Qurashi,AB3-219A,14:30,15:30
+Artificial Intelligence,5,B,monday,Operating System,Wafa Habib,AB2-124,09:30,10:30
+Artificial Intelligence,5,B,monday,Data Structure & Algorithm,Muqaddas Yousaf,AB3-219A,10:30,11:30
+Artificial Intelligence,5,B,monday,Theory of Automata,Kamran H. Khan,AB3-012,12:30,13:30
+Artificial Intelligence,5,B,monday,Computer Networks,Hamid Asmat,AB2-124,13:30,14:30
+Artificial Intelligence,5,B,monday,Information Security,Luqman Shah,AB3-012,14:30,15:30
+Artificial Intelligence,5,B,tuesday,Theory of Automata,Kamran H. Khan,AB3-122,10:30,11:30
+Artificial Intelligence,5,B,tuesday,Computer Networks,Hamid Asmat,AB3-130,11:30,12:30
+Artificial Intelligence,5,B,tuesday,Data Structure & Algorithm,Muqaddas Yousaf,AB3-127,12:30,13:30
+Artificial Intelligence,5,B,tuesday,Information Security,Luqman Shah,AB3-007,13:30,14:30
+Artificial Intelligence,5,B,wednesday,Programming for AI,Fahad Qurashi,LAB AB3-004,08:30,10:30
+Artificial Intelligence,5,B,wednesday,Data Structure & Algorithm,Muqaddas Yousaf,AB3-130,11:30,12:30
+Artificial Intelligence,5,B,wednesday,Operating System,Wafa Habib,AB3-012,13:30,14:30
+Artificial Intelligence,5,B,wednesday,Computer Networks,Hamid Asmat,Hitech Lab-02,14:30,16:30
+Artificial Intelligence,5,B,thursday,Operating System,Wafa Habib,LAB AB3-015,08:30,10:30
+Artificial Intelligence,5,B,thursday,Programming for AI,Fahad Qurashi,AB3-222,10:30,11:30
+Artificial Intelligence,5,B,thursday,Theory of Automata,Kamran H. Khan,AB3-128,12:30,13:30
+Artificial Intelligence,5,B,thursday,Information Security,Luqman Shah,LAB-AB3-134,14:30,16:30
+Artificial Intelligence,5,B,friday,Data Structure & Algorithm,Muqaddas Yousaf,LAB AB3-01/3,08:00,11:00
+Artificial Intelligence,5,B,friday,Programming for AI,Fahad Qurashi,AB2-124,11:30,12:30
+Artificial Intelligence,5,C,monday,Information Security,Luqman Shah,AB3-012,08:30,09:30
+Artificial Intelligence,5,C,monday,Data Structure & Algorithm,Muqaddas Yousaf,AB2-005,09:30,10:30
+Artificial Intelligence,5,C,monday,Theory of Automata,Kamran H. Khan,AB3-227,10:30,11:30
+Artificial Intelligence,5,C,monday,Computer Networks,Hamid Asmat,AB3-007,14:30,15:30
+Artificial Intelligence,5,C,monday,Theory of Automata,Kamran H. Khan,AB3-122,15:30,16:30
+Artificial Intelligence,5,C,tuesday,Data Structure & Algorithm,Muqaddas Yousaf,STC-Room-107,10:30,11:30
+Artificial Intelligence,5,C,tuesday,Programming for AI,Zainab Noor,AB3-131,13:30,14:30
+Artificial Intelligence,5,C,tuesday,Operating System,Faizan Khan,LAB AB3-01,14:30,16:30
+Artificial Intelligence,5,C,wednesday,Operating System,Faizan Khan,AB3-128,08:30,09:30
+Artificial Intelligence,5,C,wednesday,Data Structure & Algorithm,Muqaddas Yousaf,AB3-219A,09:30,10:30
+Artificial Intelligence,5,C,wednesday,Theory of Automata,Kamran H. Khan,AB3-125,10:30,11:30
+Artificial Intelligence,5,C,wednesday,Computer Networks,Hamid Asmat,LAB-AB3-133,11:30,13:30
+Artificial Intelligence,5,C,wednesday,Information Security,Luqman Shah,LAB AB3-01,14:30,16:30
+Artificial Intelligence,5,C,thursday,Operating System,Faizan Khan,AB3-222,08:30,09:30
+Artificial Intelligence,5,C,thursday,Programming for AI,Zainab Noor,AB3-012,10:30,11:30
+Artificial Intelligence,5,C,thursday,Information Security,Luqman Shah,AB3-012,12:30,13:30
+Artificial Intelligence,5,C,thursday,Computer Networks,Hamid Asmat,AB3-222,13:30,14:30
+Artificial Intelligence,5,C,friday,Programming for AI,Zainab Noor,LAB AB3-006,11:30,13:30
+Artificial Intelligence,5,C,friday,Data Structure & Algorithm,Muqaddas Yousaf,LAB AB3-016,13:30,16:30
+Artificial Intelligence,5,D,monday,Information Security,Luqman Shah,AB3-130,09:30,10:30
+Artificial Intelligence,5,D,monday,Theory of Automata,Farrukh Jabeen,STC-Room-107,10:30,11:30
+Artificial Intelligence,5,D,monday,Computer Networks,Miss Syeda Kinza Naqvi,Hitech Lab-01,12:30,14:30
+Artificial Intelligence,5,D,tuesday,Theory of Automata,Farrukh Jabeen,AB3-227,10:30,11:30
+Artificial Intelligence,5,D,tuesday,Operating System,Sidra Bibi,LAB AB3-005,11:30,13:30
+Artificial Intelligence,5,D,tuesday,Data Structure & Algorithm,Muqaddas Yousaf,AB3-012,13:30,14:30
+Artificial Intelligence,5,D,tuesday,Data Structure & Algorithm,Muqaddas Yousaf,AB3-219,14:30,15:30
+Artificial Intelligence,5,D,wednesday,Computer Networks,Miss Syeda Kinza Naqvi,AB3-125,08:30,09:30
+Artificial Intelligence,5,D,wednesday,Information Security,Luqman Shah,LAB AB3-003,11:30,13:30
+Artificial Intelligence,5,D,wednesday,Data Structure & Algorithm,Muqaddas Yousaf,LAB-AB3-133,13:30,16:30
+Artificial Intelligence,5,D,thursday,Theory of Automata,Farrukh Jabeen,AB3-127,08:30,09:30
+Artificial Intelligence,5,D,thursday,Operating System,Sidra Bibi,AB3-010,09:30,10:30
+Artificial Intelligence,5,D,thursday,Information Security,Luqman Shah,AB3-227,10:30,11:30
+Artificial Intelligence,5,D,thursday,Programming for AI,Zainab Noor,AB3-227,11:30,12:30
+Artificial Intelligence,5,D,thursday,Computer Networks,Miss Syeda Kinza Naqvi,AB3-122,13:30,14:30
+Artificial Intelligence,5,D,thursday,Programming for AI,Zainab Noor,LAB AB3-005,14:30,16:30
+Artificial Intelligence,5,D,friday,Programming for AI,Zainab Noor,AB3-007,08:30,09:30
+Artificial Intelligence,5,D,friday,Operating System,Sidra Bibi,AB3-219,09:30,10:30
+Artificial Intelligence,5,D,friday,Data Structure & Algorithm,Muqaddas Yousaf,AB3-010,11:30,12:30
+Artificial Intelligence,6,A,monday,Artificial Neural Networks & Deep Learning,Sana Sikandar,AB3-219A,08:30,09:30
+Artificial Intelligence,6,A,monday,Design & Analysis of Algorithm,Habib Akbar,STC-Room-108,09:30,10:30
+Artificial Intelligence,6,A,monday,Compiler Construction,Adeel Ahmed,AB3-222,10:30,11:30
+Artificial Intelligence,6,A,monday,Computer Organization & Assembly Language,Muhammad Waris,AB2-005,13:30,14:30
+Artificial Intelligence,6,A,monday,Compiler Construction,Adeel Ahmed,LAB AB3-016,14:30,16:30
+Artificial Intelligence,6,A,tuesday,Machine Learning,Adeel Ahmed,AB3-223,08:30,09:30
+Artificial Intelligence,6,A,tuesday,Design & Analysis of Algorithm,Habib Akbar,AB2-124,11:30,12:30
+Artificial Intelligence,6,A,tuesday,Computer Organization & Assembly Language,Muhammad Waris,AB3-132,12:30,13:30
+Artificial Intelligence,6,A,tuesday,Artificial Neural Networks & Deep Learning,Sana Sikandar,AB3-224,14:30,15:30
+Artificial Intelligence,6,A,wednesday,Machine Learning,Adeel Ahmed,AB3-222,08:30,09:30
+Artificial Intelligence,6,A,wednesday,Web Engineering,Abid Ali,AB3-128,09:30,10:30
+Artificial Intelligence,6,A,wednesday,Compiler Construction,Adeel Ahmed,AB3-224,12:30,13:30
+Artificial Intelligence,6,A,wednesday,Design & Analysis of Algorithm,Habib Akbar,AB3-128,13:30,14:30
+Artificial Intelligence,6,A,thursday,Computer Organization & Assembly Language,Muhammad Waris,LAB AB3-004,08:30,10:30
+Artificial Intelligence,6,A,thursday,Artificial Neural Networks & Deep Learning,Sana Sikandar,LAB AB3-004,10:30,12:30
+Artificial Intelligence,6,A,thursday,Web Engineering,Abid Ali,AB2-124,13:30,14:30
+Artificial Intelligence,6,A,friday,Machine Learning,Adeel Ahmed,LAB AB3-015,08:30,10:30
+Artificial Intelligence,6,A,friday,Web Engineering,Abid Ali,Hitech Lab-01,13:30,15:30
+Artificial Intelligence,7,A,monday,Fuzzy Systems,Ayesha Bibi,AB3-219A,09:30,10:30
+Artificial Intelligence,7,A,monday,Advance Statistic,Rakhshanda Saqlain,AB3-012,10:30,11:30
+Artificial Intelligence,7,A,monday,Computer Vision,Zainab Noor,LAB AB3-003,12:30,14:30
+Artificial Intelligence,7,A,tuesday,Advance Statistic,Rakhshanda Saqlain,AB3-012,09:30,10:30
+Artificial Intelligence,7,A,tuesday,Swarm Intelligence,Aneeqa Bano,STC-Room-107,11:30,12:30
+Artificial Intelligence,7,A,tuesday,Computer Vision,Zainab Noor,AB3-011,14:30,15:30
+Artificial Intelligence,7,A,wednesday,Fuzzy Systems,Ayesha Bibi,AB3-126,08:30,09:30
+Artificial Intelligence,7,A,wednesday,Swarm Intelligence,Aneeqa Bano,LAB-AB3-134,10:30,12:30
+Artificial Intelligence,7,A,wednesday,Computer Vision,Zainab Noor,AB3-223,14:30,15:30
+Artificial Intelligence,7,A,thursday,Swarm Intelligence,Aneeqa Bano,AB3-012,09:30,10:30
+Artificial Intelligence,7,A,thursday,Fuzzy Systems,Ayesha Bibi,LAB AB3-01,10:30,12:30
+Artificial Intelligence,7,A,thursday,Advance Statistic,Rakhshanda Saqlain,AB2 Hall-217A,12:30,13:30
+Artificial Intelligence,7,B,monday,Advance Statistic,Rakhshanda Saqlain,AB3-124,08:30,09:30
+Artificial Intelligence,7,B,monday,Computer Vision,Zainab Noor,LAB-AB3-134,10:30,12:30
+Artificial Intelligence,7,B,tuesday,Computer Vision,Zainab Noor,AB3-125,08:30,09:30
+Artificial Intelligence,7,B,tuesday,Swarm Intelligence,Aneeqa Bano,AB3-224,09:30,10:30
+Artificial Intelligence,7,B,tuesday,Advance Statistic,Rakhshanda Saqlain,AB3-224,11:30,12:30
+Artificial Intelligence,7,B,tuesday,Fuzzy Systems,Ayesha Riaz,AB3-227,13:30,14:30
+Artificial Intelligence,7,B,wednesday,Swarm Intelligence,Aneeqa Bano,AB3-131,08:30,09:30
+Artificial Intelligence,7,B,wednesday,Fuzzy Systems,Ayesha Riaz,AB3-012,11:30,12:30
+Artificial Intelligence,7,B,thursday,Fuzzy Systems,Ayesha Riaz,LAB AB3-016,10:30,12:30
+Artificial Intelligence,7,B,thursday,Computer Vision,Zainab Noor,AB3-227,12:30,13:30
+Artificial Intelligence,7,B,thursday,Advance Statistic,Rakhshanda Saqlain,AB3-012,13:30,14:30
+Artificial Intelligence,7,B,friday,Swarm Intelligence,Aneeqa Bano,LAB AB3-003,11:30,13:30
+Artificial Intelligence,7,C,monday,Computer Vision,Zainab Noor,LAB AB3-005,08:30,10:30
+Artificial Intelligence,7,C,monday,Swarm Intelligence,Fiza Bibi,STC-Room-107,14:30,15:30
+Artificial Intelligence,7,C,tuesday,Advance Statistic,Rakhshanda Saqlain,AB2 Hall-217A,08:30,09:30
+Artificial Intelligence,7,C,tuesday,Fuzzy Systems,Aisha Farid,AB3-130,09:30,10:30
+Artificial Intelligence,7,C,tuesday,Computer Vision,Zainab Noor,AB3-223,12:30,13:30
+Artificial Intelligence,7,C,wednesday,Advance Statistic,Rakhshanda Saqlain,AB3-227,09:30,10:30
+Artificial Intelligence,7,C,wednesday,Computer Vision,Zainab Noor,AB3-132,10:30,11:30
+Artificial Intelligence,7,C,wednesday,Swarm Intelligence,Fiza Bibi,Hitech Lab-01,12:30,14:30
+Artificial Intelligence,7,C,thursday,Swarm Intelligence,Fiza Bibi,AB3-126,09:30,10:30
+Artificial Intelligence,7,C,thursday,Fuzzy Systems,Aisha Farid,LAB AB3-01,12:30,14:30
+Artificial Intelligence,7,C,thursday,Advance Statistic,Rakhshanda Saqlain,STC-Room-102,14:30,15:30
+Artificial Intelligence,7,C,thursday,Fuzzy Systems,Aisha Farid,LAB AB3-003,15:30,16:30
+Artificial Intelligence,7,D,monday,Advance Statistic,Rakhshanda Saqlain,AB2 Hall-217A,09:30,10:30
+Artificial Intelligence,7,D,monday,Swarm Intelligence,Fiza Bibi,AB3-127,10:30,11:30
+Artificial Intelligence,7,D,monday,Computer Vision,Farrukh Jabeen,AB3-126,12:30,13:30
+Artificial Intelligence,7,D,monday,Fuzzy Systems,Amjid Khan,LAB AB3-006,13:30,15:30
+Artificial Intelligence,7,D,tuesday,Swarm Intelligence,Fiza Bibi,AB3-124,09:30,10:30
+Artificial Intelligence,7,D,tuesday,Computer Vision,Farrukh Jabeen,LAB AB3-015,12:30,14:30
+Artificial Intelligence,7,D,tuesday,Advance Statistic,Rakhshanda Saqlain,AB3-127,14:30,15:30
+Artificial Intelligence,7,D,wednesday,Fuzzy Systems,Amjid Khan,STC-Room-107,09:30,10:30
+Artificial Intelligence,7,D,wednesday,Computer Vision,Farrukh Jabeen,STC-Room-102,12:30,13:30
+Artificial Intelligence,7,D,thursday,Fuzzy Systems,Amjid Khan,AB3-223,09:30,10:30
+Artificial Intelligence,7,D,thursday,Advance Statistic,Rakhshanda Saqlain,AB3-222,11:30,12:30
+Artificial Intelligence,7,D,thursday,Swarm Intelligence,Fiza Bibi,LAB AB3-015,12:30,14:30
+Computer Science,1,A,tuesday,Digital Marketing,Samra Nawaz,AB3-230,09:30,10:30
+Computer Science,1,A,wednesday,Programming Fundamentals,Hamza Gulshad,AB2-Hall-218-A,12:30,13:30
+Computer Science,1,A,thursday,Programming Fundamentals,Hamza Gulshad,AB2-005,08:30,09:30
+Computer Science,1,A,thursday,Programming Fundamentals,Hamza Gulshad,AB2-Hall-218-A,09:30,10:30
+Computer Science,1,A,thursday,Digital Marketing,Samra Nawaz,STC-Room-108,10:30,11:30
+Computer Science,1,A,thursday,Programming Fundamentals,Hamza Gulshad,LAB-AB3-134,11:30,14:30
+Computer Science,1,A,friday,Digital Marketing,Samra Nawaz,AB3-011,08:30,09:30
+Computer Science,1,B,monday,Programming Fundamentals,Hamza Gulshad,AB3-230,12:30,13:30
+Computer Science,1,B,monday,Digital Marketing,Samra Nawaz,STC-Room-108,13:30,14:30
+Computer Science,1,B,tuesday,Programming Fundamentals,Hamza Gulshad,LAB AB3-004,10:30,13:30
+Computer Science,1,B,wednesday,Programming Fundamentals,Hamza Gulshad,AB3-219,08:30,09:30
+Computer Science,1,B,wednesday,Digital Marketing,Samra Nawaz,AB3-007,13:30,14:30
+Computer Science,1,B,thursday,Digital Marketing,Samra Nawaz,AB3-230,09:30,10:30
+Computer Science,1,B,friday,Programming Fundamentals,Hamza Gulshad,AB3-219A,13:30,14:30
+Computer Science,1,C,monday,Programming Fundamentals,Hamza Gulshad,LAB-AB3-133,08:00,11:00
+Computer Science,1,C,tuesday,Programming Fundamentals,Hamza Gulshad,AB2-Hall-218-A,08:30,09:30
+Computer Science,1,C,tuesday,Digital Marketing,Samra Nawaz,STC-Room-108,10:30,11:30
+Computer Science,1,C,wednesday,Digital Marketing,Samra Nawaz,AB3-223,12:30,13:30
+Computer Science,1,C,friday,Programming Fundamentals,Hamza Gulshad,AB3-230,08:30,09:30
+Computer Science,1,C,friday,Programming Fundamentals,Hamza Gulshad,AB3-230,09:30,10:30
+Computer Science,1,C,friday,Digital Marketing,Samra Nawaz,STC-Room-108,10:30,11:30
+Computer Science,3,A,monday,Digital Marketing,Maaz (MGT),AB3-219,08:30,09:30
+Computer Science,3,A,monday,Programming Fundamentals,Sabahat Banagash,AB3-130,10:30,11:30
+Computer Science,3,A,monday,Multivariable Calculus,Anees ur Rehman (Maths),AB3-128,13:30,14:30
+Computer Science,3,A,monday,Probability & Statistics,Shanza Bibi (Maths),AB3-222,14:30,15:30
+Computer Science,3,A,tuesday,Technical & Business Writing,Maria Bibi (Eng),AB3-219,08:30,09:30
+Computer Science,3,A,tuesday,Digital Logic Design,Aisha Alam,AB3-127,09:30,10:30
+Computer Science,3,A,tuesday,Programming Fundamentals,Sabahat Banagash,AB3-223,13:30,14:30
+Computer Science,3,A,tuesday,Digital Marketing,Maaz (MGT),AB2-005,14:30,15:30
+Computer Science,3,A,wednesday,Programming Fundamentals,Sabahat Banagash,AB2-Smart Lab,08:00,11:00
+Computer Science,3,A,wednesday,Multivariable Calculus,Anees ur Rehman (Maths),AB3-126,11:30,12:30
+Computer Science,3,A,wednesday,Digital Marketing,Maaz (MGT),AB3-012,12:30,13:30
+Computer Science,3,A,wednesday,Probability & Statistics,Shanza Bibi (Maths),AB3-219A,13:30,14:30
+Computer Science,3,A,wednesday,Digital Logic Design,Aisha Alam,LAB AB3-006,14:30,16:30
+Computer Science,3,A,thursday,Probability & Statistics,Shanza Bibi (Maths),AB3-125,09:30,10:30
+Computer Science,3,A,thursday,Technical & Business Writing,Maria Bibi (Eng),AB3-007,10:30,11:30
+Computer Science,3,A,thursday,Digital Marketing,Maaz (MGT),AB3-131,13:30,14:30
+Computer Science,3,A,friday,Digital Logic Design,Aisha Alam,STC-Room-102,08:30,09:30
+Computer Science,3,A,friday,Programming Fundamentals,Sabahat Banagash,AB3-128,10:30,11:30
+Computer Science,3,A,friday,Technical & Business Writing,Maria Bibi (Eng),AB3-131,11:30,12:30
+Computer Science,3,A,friday,Multivariable Calculus,Anees ur Rehman (Maths),AB3-219,14:30,15:30
+Computer Science,3,B,monday,Programming Fundamentals,Aneeqa Bano,AB3-127,09:30,10:30
+Computer Science,3,B,monday,Multivariable Calculus,Anees ur Rehman (Maths),STC-Room-102,12:30,13:30
+Computer Science,3,B,monday,Probability & Statistics,Shanza Bibi (Maths),AB3-124,13:30,14:30
+Computer Science,3,B,tuesday,Digital Marketing,Maaz (MGT),AB3-219,11:30,12:30
+Computer Science,3,B,tuesday,Multivariable Calculus,Anees ur Rehman (Maths),AB3-012,12:30,13:30
+Computer Science,3,B,tuesday,Digital Logic Design,Aisha Alam,LAB-AB3-134,14:30,16:30
+Computer Science,3,B,wednesday,Digital Logic Design,Aisha Alam,AB3-127,09:30,10:30
+Computer Science,3,B,wednesday,Probability & Statistics,Shanza Bibi (Maths),AB3-222,10:30,11:30
+Computer Science,3,B,wednesday,Technical & Business Writing,Maria Bibi (Eng),AB3-011,11:30,12:30
+Computer Science,3,B,wednesday,Programming Fundamentals,Aneeqa Bano,AB2 Hall-217A,12:30,13:30
+Computer Science,3,B,thursday,Programming Fundamentals,Aneeqa Bano,AB3-122,08:30,09:30
+Computer Science,3,B,thursday,Digital Logic Design,Aisha Alam,STC-Room-102,09:30,10:30
+Computer Science,3,B,thursday,Technical & Business Writing,Maria Bibi (Eng),STC-Room-102,11:30,12:30
+Computer Science,3,B,thursday,Digital Marketing,Maaz (MGT),AB3-125,12:30,13:30
+Computer Science,3,B,thursday,Multivariable Calculus,Anees ur Rehman (Maths),AB3-124,13:30,14:30
+Computer Science,3,B,friday,Programming Fundamentals,Aneeqa Bano,LAB AB3-016,08:30,11:30
+Computer Science,3,B,friday,Probability & Statistics,Shanza Bibi (Maths),STC-Room-102,11:30,12:30
+Computer Science,3,B,friday,Technical & Business Writing,Maria Bibi (Eng),AB3-007,13:30,14:30
+Computer Science,3,B,friday,Digital Marketing,Maaz (MGT),AB3-131,14:30,15:30
+Computer Science,3,C,monday,Probability & Statistics,Shanza Bibi (Maths),AB3-132,10:30,11:30
+Computer Science,3,C,monday,Digital Marketing,Usman (MGT),AB3-010,11:30,12:30
+Computer Science,3,C,monday,Digital Logic Design,Aisha Alam,LAB AB3-016,12:30,14:30
+Computer Science,3,C,tuesday,Digital Marketing,Usman (MGT),AB3-125,09:30,10:30
+Computer Science,3,C,tuesday,Programming Fundamentals,Khola Nazar,AB3-219,12:30,13:30
+Computer Science,3,C,tuesday,Technical & Business Writing,Maria Bibi (Eng),AB3-224,13:30,14:30
+Computer Science,3,C,wednesday,Programming Fundamentals,Khola Nazar,LAB AB3-016,09:30,12:30
+Computer Science,3,C,wednesday,Probability & Statistics,Shanza Bibi (Maths),AB3-219,12:30,13:30
+Computer Science,3,C,wednesday,Digital Logic Design,Aisha Alam,STC-Room-107,13:30,14:30
+Computer Science,3,C,wednesday,Multivariable Calculus,Anees ur Rehman (Maths),AB3-012,14:30,15:30
+Computer Science,3,C,thursday,Technical & Business Writing,Maria Bibi (Eng),AB3-124,08:30,09:30
+Computer Science,3,C,thursday,Digital Marketing,Usman (MGT),AB3-219A,09:30,10:30
+Computer Science,3,C,thursday,Digital Logic Design,Aisha Alam,AB3-131,10:30,11:30
+Computer Science,3,C,thursday,Programming Fundamentals,Khola Nazar,AB3-132,11:30,12:30
+Computer Science,3,C,thursday,Multivariable Calculus,Anees ur Rehman (Maths),AB2-005,12:30,13:30
+Computer Science,3,C,thursday,Probability & Statistics,Shanza Bibi (Maths),AB3-130,13:30,14:30
+Computer Science,3,C,friday,Programming Fundamentals,Khola Nazar,AB3-130,09:30,10:30
+Computer Science,3,C,friday,Technical & Business Writing,Maria Bibi (Eng),AB2-005,10:30,11:30
+Computer Science,3,C,friday,Multivariable Calculus,Anees ur Rehman (Maths),AB2 Hall-217A,13:30,14:30
+Computer Science,4,A,monday,Introduction to Computer Networks,Ummer Shakeel,AB3-130,08:30,09:30
+Computer Science,4,A,monday,Linear Algebra,Momina Rashid (Maths),AB3-126,10:30,11:30
+Computer Science,4,A,monday,Object Oriented Programming,Sabahat Banagash,AB3-222,11:30,12:30
+Computer Science,4,A,monday,Database System,Shabih ul Hassan,LAB-AB3-133,13:30,16:30
+Computer Science,4,A,tuesday,Object Oriented Programming,Sabahat Banagash,AB2-Smart Lab,08:00,11:00
+Computer Science,4,A,tuesday,Linear Algebra,Momina Rashid (Maths),STC-Room-102,12:30,13:30
+Computer Science,4,A,tuesday,Software Engineering,Abid Ali,AB2-124,13:30,14:30
+Computer Science,4,A,wednesday,Software Engineering,Abid Ali,AB3-130,08:30,09:30
+Computer Science,4,A,wednesday,Database System,Shabih ul Hassan,AB3-131,09:30,10:30
+Computer Science,4,A,wednesday,Database System,Shabih ul Hassan,AB3-124,12:30,13:30
+Computer Science,4,A,thursday,Software Engineering,Abid Ali,AB3-124,09:30,10:30
+Computer Science,4,A,thursday,Object Oriented Programming,Sabahat Banagash,AB2-124,10:30,11:30
+Computer Science,4,A,thursday,Linear Algebra,Momina Rashid (Maths),AB3-122,11:30,12:30
+Computer Science,4,A,thursday,Database System,Shabih ul Hassan,AB3-011,13:30,14:30
+Computer Science,4,A,friday,Object Oriented Programming,Sabahat Banagash,AB3-011,09:30,10:30
+Computer Science,4,A,friday,Introduction to Computer Networks,Ummer Shakeel,Hitech Lab-02,11:30,13:30
+Computer Science,4,A,friday,Introduction to Computer Networks,Ummer Shakeel,LAB-AB3-134,13:30,14:30
+Computer Science,5,A,monday,Data Structure & Algorithm,Sawaira Bibi,AB3-224,08:30,09:30
+Computer Science,5,A,monday,Web Engineering,Shais Saleem,AB3-128,09:30,10:30
+Computer Science,5,A,monday,Theory of Automata,Muddaser Ali,AB3-219,10:30,11:30
+Computer Science,5,A,monday,Operating System,Malik Ihtashim Asif,AB3-132,13:30,14:30
+Computer Science,5,A,monday,Information Security,Jameel Ahmed,LAB AB3-005,14:30,16:30
+Computer Science,5,A,tuesday,Computer Organization & Assembly Language,Miss Syeda Kinza Naqvi,LAB AB3-003,10:30,12:30
+Computer Science,5,A,tuesday,Data Structure & Algorithm,Sawaira Bibi,LAB AB3-005,13:30,16:30
+Computer Science,5,A,wednesday,Web Engineering,Shais Saleem,AB3-122,10:30,11:30
+Computer Science,5,A,wednesday,Computer Organization & Assembly Language,Miss Syeda Kinza Naqvi,STC-Room-102,11:30,12:30
+Computer Science,5,A,wednesday,Theory of Automata,Muddaser Ali,STC-Room-107,12:30,13:30
+Computer Science,5,A,wednesday,Data Structure & Algorithm,Sawaira Bibi,AB2-124,13:30,14:30
+Computer Science,5,A,wednesday,Operating System,Malik Ihtashim Asif,LAB AB3-016,14:30,16:30
+Computer Science,5,A,thursday,Information Security,Jameel Ahmed,AB3-219A,08:30,09:30
+Computer Science,5,A,thursday,Theory of Automata,Muddaser Ali,AB3-010,12:30,13:30
+Computer Science,5,A,thursday,Operating System,Malik Ihtashim Asif,AB3-227,13:30,14:30
+Computer Science,5,A,thursday,Data Structure & Algorithm,Sawaira Bibi,AB2-005,14:30,15:30
+Computer Science,5,A,friday,Web Engineering,Shais Saleem,LAB AB3-004,08:30,10:30
+Computer Science,5,A,friday,Computer Organization & Assembly Language,Miss Syeda Kinza Naqvi,AB3-122,13:30,14:30
+Computer Science,5,A,friday,Information Security,Jameel Ahmed,AB3-227,14:30,15:30
+Computer Science,5,B,monday,Computer Organization & Assembly Language,Farrukh Jabeen,Hitech Lab-02,08:30,10:30
+Computer Science,5,B,monday,Data Structure & Algorithm,Sawaira Bibi,STC-Room-108,10:30,11:30
+Computer Science,5,B,monday,Theory of Automata,Muddaser Ali,AB3-219,12:30,13:30
+Computer Science,5,B,monday,Web Engineering,Fahad Qurashi,AB3-126,13:30,14:30
+Computer Science,5,B,monday,Data Structure & Algorithm,Sawaira Bibi,AB3-122,14:30,15:30
+Computer Science,5,B,tuesday,Operating System,Malik Ihtashim Asif,AB3-219,10:30,11:30
+Computer Science,5,B,tuesday,Computer Organization & Assembly Language,Farrukh Jabeen,LAB AB3-006,11:30,12:30
+Computer Science,5,B,tuesday,Theory of Automata,Muddaser Ali,AB3-007,12:30,13:30
+Computer Science,5,B,tuesday,Web Engineering,Fahad Qurashi,Hitech Lab-02,14:30,16:30
+Computer Science,5,B,wednesday,Theory of Automata,Muddaser Ali,AB2-124,09:30,10:30
+Computer Science,5,B,wednesday,Information Security,Daniyal Khurshid,LAB AB3-005,11:30,13:30
+Computer Science,5,B,thursday,Information Security,Daniyal Khurshid,AB3-011,08:30,09:30
+Computer Science,5,B,thursday,Data Structure & Algorithm,Sawaira Bibi,AB3-011,10:30,11:30
+Computer Science,5,B,thursday,Computer Organization & Assembly Language,Farrukh Jabeen,AB3-130,12:30,13:30
+Computer Science,5,B,thursday,Operating System,Malik Ihtashim Asif,LAB AB3-01/3,14:30,16:30
+Computer Science,5,B,friday,Data Structure & Algorithm,Sawaira Bibi,AB2-Smart Lab,08:00,11:00
+Computer Science,5,B,friday,Information Security,Daniyal Khurshid,AB2-005,11:30,12:30
+Computer Science,5,B,friday,Web Engineering,Fahad Qurashi,AB3-227,13:30,14:30
+Computer Science,5,B,friday,Operating System,Malik Ihtashim Asif,AB3-010,14:30,15:30
+Computer Science,5,C,monday,Web Engineering,Fahad Qurashi,AB2-124,08:30,09:30
+Computer Science,5,C,monday,Information Security,Daniyal Khurshid,LAB AB3-01/3,09:30,11:30
+Computer Science,5,C,monday,Data Structure & Algorithm,Shahbaz Ahmed Khan,AB3-223,12:30,13:30
+Computer Science,5,C,tuesday,Data Structure & Algorithm,Shahbaz Ahmed Khan,AB2-005,09:30,10:30
+Computer Science,5,C,tuesday,Theory of Automata,Muddaser Ali,AB3-124,10:30,11:30
+Computer Science,5,C,tuesday,Theory of Automata,Muddaser Ali,AB3-128,11:30,12:30
+Computer Science,5,C,tuesday,Web Engineering,Fahad Qurashi,STC-Room-107,13:30,14:30
+Computer Science,5,C,tuesday,Computer Organization & Assembly Language,Farrukh Jabeen,AB3-124,14:30,15:30
+Computer Science,5,C,wednesday,Computer Organization & Assembly Language,Farrukh Jabeen,LAB AB3-006,08:30,10:30
+Computer Science,5,C,wednesday,Information Security,Daniyal Khurshid,AB3-131,10:30,11:30
+Computer Science,5,C,wednesday,Theory of Automata,Muddaser Ali,AB3-223,11:30,12:30
+Computer Science,5,C,wednesday,Data Structure & Algorithm,Shahbaz Ahmed Khan,AB2-005,12:30,13:30
+Computer Science,5,C,wednesday,Operating System,Malik Ihtashim Asif,AB3-132,13:30,14:30
+Computer Science,5,C,thursday,Operating System,Malik Ihtashim Asif,LAB AB3-006,08:30,10:30
+Computer Science,5,C,thursday,Data Structure & Algorithm,Shahbaz Ahmed Khan,LAB AB3-01/3,11:30,14:30
+Computer Science,5,C,thursday,Web Engineering,Fahad Qurashi,LAB-AB3-133,14:30,16:30
+Computer Science,5,C,friday,Information Security,Daniyal Khurshid,AB2-005,09:30,10:30
+Computer Science,5,C,friday,Computer Organization & Assembly Language,Farrukh Jabeen,AB3-126,10:30,11:30
+Computer Science,5,C,friday,Operating System,Malik Ihtashim Asif,AB3-227,11:30,12:30
+Computer Science,5,D,monday,Web Engineering,Fahad Qurashi,AB3-007,09:30,10:30
+Computer Science,5,D,monday,Theory of Automata,Kamran H. Khan,AB3-131,11:30,12:30
+Computer Science,5,D,monday,Operating System,Wafa Habib,LAB-AB3-134,12:30,14:30
+Computer Science,5,D,tuesday,Information Security,Daniyal Khurshid,LAB AB3-015,08:30,10:30
+Computer Science,5,D,tuesday,Computer Organization & Assembly Language,Muhammad Waris,AB3-122,11:30,12:30
+Computer Science,5,D,tuesday,Data Structure & Algorithm,Yusra Rehman,AB3-128,13:30,14:30
+Computer Science,5,D,tuesday,Theory of Automata,Kamran H. Khan,AB3-219A,14:30,15:30
+Computer Science,5,D,tuesday,Theory of Automata,Kamran H. Khan,AB3-219A,15:30,16:30
+Computer Science,5,D,wednesday,Information Security,Daniyal Khurshid,STC-Room-102,08:30,09:30
+Computer Science,5,D,wednesday,Web Engineering,Fahad Qurashi,AB3-007,10:30,11:30
+Computer Science,5,D,wednesday,Computer Organization & Assembly Language,Muhammad Waris,AB3-122,11:30,12:30
+Computer Science,5,D,wednesday,Operating System,Wafa Habib,AB3-011,12:30,13:30
+Computer Science,5,D,wednesday,Data Structure & Algorithm,Yusra Rehman,LAB AB3-01/3,13:30,16:30
+Computer Science,5,D,thursday,Web Engineering,Fahad Qurashi,LAB AB3-01,08:30,10:30
+Computer Science,5,D,thursday,Information Security,Daniyal Khurshid,AB2 Hall-217A,10:30,11:30
+Computer Science,5,D,thursday,Data Structure & Algorithm,Yusra Rehman,STC-Room-102,13:30,14:30
+Computer Science,5,D,friday,Data Structure & Algorithm,Yusra Rehman,AB3-012,08:30,09:30
+Computer Science,5,D,friday,Computer Organization & Assembly Language,Muhammad Waris,LAB AB3-01,09:30,11:30
+Computer Science,5,D,friday,Operating System,Wafa Habib,AB3-010,13:30,14:30
+Computer Science,6,A,monday,Mobile Application Development,Farah Shaheen,Hitech Lab-01,10:30,12:30
+Computer Science,6,A,monday,Design & Analysis of Algorithm,Habib Akbar,AB3-222,13:30,14:30
+Computer Science,6,A,monday,Cloud Computing,Amjid Khan,AB3-128,15:30,16:30
+Computer Science,6,A,tuesday,Compiler Construction,Adeel Ahmed,AB3-219,09:30,10:30
+Computer Science,6,A,tuesday,Design & Analysis of Algorithm,Habib Akbar,AB3-007,10:30,11:30
+Computer Science,6,A,tuesday,Artificial Intelligence,Yousaf Saeed,Hitech Lab-02,12:30,14:30
+Computer Science,6,A,wednesday,Compiler Construction,Adeel Ahmed,AB3-219,09:30,10:30
+Computer Science,6,A,wednesday,Mobile Application Development,Farah Shaheen,AB3-011,10:30,11:30
+Computer Science,6,A,wednesday,Artificial Intelligence,Yousaf Saeed,AB3-132,11:30,12:30
+Computer Science,6,A,wednesday,Advance DBMS,Farah Shaheen,AB3-130,12:30,13:30
+Computer Science,6,A,thursday,Advance DBMS,Farah Shaheen,AB3-126,08:30,09:30
+Computer Science,6,A,thursday,Mobile Application Development,Farah Shaheen,AB3-125,11:30,12:30
+Computer Science,6,A,thursday,Cloud Computing,Amjid Khan,AB3-007,12:30,13:30
+Computer Science,6,A,thursday,Design & Analysis of Algorithm,Habib Akbar,AB3-125,13:30,14:30
+Computer Science,6,A,thursday,Artificial Intelligence,Yousaf Saeed,AB3-011,14:30,15:30
+Computer Science,6,A,thursday,Cloud Computing,Amjid Khan,AB3-127,15:30,16:30
+Computer Science,6,A,friday,Compiler Construction,Adeel Ahmed,LAB AB3-016,11:30,13:30
+Computer Science,6,A,friday,Advance DBMS,Farah Shaheen,LAB AB3-005,14:30,16:30
+Computer Science,7,A,monday,Machine Learning,Afra Sadat,LAB-AB3-134,08:30,10:30
+Computer Science,7,A,monday,Parallel & Distributed Computing,Hamid Asmat,LAB AB3-005,10:30,12:30
+Computer Science,7,A,monday,Internet of Things,Irsa Manzoor,AB3-222,12:30,13:30
+Computer Science,7,A,monday,Machine Learning,Afra Sadat,AB2-124,14:30,15:30
+Computer Science,7,A,tuesday,Parallel & Distributed Computing,Hamid Asmat,AB3-007,08:30,09:30
+Computer Science,7,A,tuesday,HCI & Computer Graphics,Zoha Illyas,AB2-124,12:30,13:30
+Computer Science,7,A,wednesday,Internet of Things,Irsa Manzoor,AB3-127,11:30,12:30
+Computer Science,7,A,wednesday,Machine Learning,Afra Sadat,AB2 Hall-217A,14:30,15:30
+Computer Science,7,A,thursday,HCI & Computer Graphics,Zoha Illyas,AB2-Smart Lab,11:30,13:30
+Computer Science,7,A,thursday,HCI & Computer Graphics,Zoha Illyas,AB3-219A,14:30,15:30
+Computer Science,7,A,friday,Internet of Things,Irsa Manzoor,AB3-131,08:30,09:30
+Computer Science,7,A,friday,Parallel & Distributed Computing,Hamid Asmat,AB3-130,10:30,11:30
+Computer Science,7,B,monday,Machine Learning,Arooj Khan,LAB AB3-015,08:30,10:30
+Computer Science,7,B,monday,Internet of Things,Ibrahim,AB3-007,10:30,11:30
+Computer Science,7,B,tuesday,Parallel & Distributed Computing,Hamid Asmat,AB3-007,09:30,10:30
+Computer Science,7,B,tuesday,Internet of Things,Ibrahim,AB3-011,12:30,13:30
+Computer Science,7,B,tuesday,HCI & Computer Graphics,Zoha Illyas,LAB-AB3-133,14:30,16:30
+Computer Science,7,B,wednesday,Internet of Things,Ibrahim,AB3-010,11:30,12:30
+Computer Science,7,B,thursday,HCI & Computer Graphics,Zoha Illyas,AB3-132,08:30,09:30
+Computer Science,7,B,thursday,HCI & Computer Graphics,Zoha Illyas,AB3-011,09:30,10:30
+Computer Science,7,B,thursday,Parallel & Distributed Computing,Hamid Asmat,LAB AB3-003,11:30,13:30
+Computer Science,7,B,thursday,Machine Learning,Arooj Khan,AB3-130,14:30,15:30
+Computer Science,7,B,friday,Parallel & Distributed Computing,Hamid Asmat,AB3-128,08:30,09:30
+Computer Science,7,B,friday,Machine Learning,Arooj Khan,AB3-222,10:30,11:30
+Computer Science,7,C,monday,HCI & Computer Graphics,Amjid Khan,AB3-131,10:30,11:30
+Computer Science,7,C,tuesday,Parallel & Distributed Computing,Ummer Shakeel,LAB AB3-01,10:30,12:30
+Computer Science,7,C,tuesday,Internet of Things,Irsa Manzoor,AB3-222,12:30,13:30
+Computer Science,7,C,tuesday,Parallel & Distributed Computing,Ummer Shakeel,STC-Room-107,14:30,15:30
+Computer Science,7,C,wednesday,Internet of Things,Irsa Manzoor,STC-Room-102,09:30,10:30
+Computer Science,7,C,wednesday,Parallel & Distributed Computing,Ummer Shakeel,AB3-007,12:30,13:30
+Computer Science,7,C,wednesday,HCI & Computer Graphics,Amjid Khan,LAB AB3-015,14:30,16:30
+Computer Science,7,C,thursday,Internet of Things,Irsa Manzoor,AB3-130,08:30,09:30
+Computer Science,7,C,thursday,Machine Learning,Gul Nawaz,AB3-219,10:30,11:30
+Computer Science,7,C,thursday,Machine Learning,Gul Nawaz,LAB AB3-01,14:30,16:30
+Computer Science,7,C,friday,HCI & Computer Graphics,Amjid Khan,AB3-011,10:30,11:30
+Computer Science,7,C,friday,Machine Learning,Gul Nawaz,AB3-122,11:30,12:30
+Computer Science,7,D,monday,HCI & Computer Graphics,Arooj Khan,AB3-124,10:30,11:30
+Computer Science,7,D,monday,Internet of Things,Irsa Manzoor,AB3-227,11:30,12:30
+Computer Science,7,D,monday,Machine Learning,Gul Nawaz,LAB AB3-004,14:30,16:30
+Computer Science,7,D,tuesday,Machine Learning,Gul Nawaz,AB3-012,10:30,11:30
+Computer Science,7,D,tuesday,Parallel & Distributed Computing,Ummer Shakeel,AB3-219A,13:30,14:30
+Computer Science,7,D,wednesday,Internet of Things,Irsa Manzoor,STC-Room-107,08:30,09:30
+Computer Science,7,D,wednesday,HCI & Computer Graphics,Arooj Khan,LAB-AB3-134,12:30,14:30
+Computer Science,7,D,thursday,Parallel & Distributed Computing,Ummer Shakeel,LAB-AB3-133,08:30,10:30
+Computer Science,7,D,thursday,Parallel & Distributed Computing,Ummer Shakeel,AB3-122,10:30,11:30
+Computer Science,7,D,thursday,HCI & Computer Graphics,Arooj Khan,AB3-010,13:30,14:30
+Computer Science,7,D,friday,Internet of Things,Irsa Manzoor,AB3-010,10:30,11:30
+Computer Science,7,D,friday,Machine Learning,Gul Nawaz,AB2-124,13:30,14:30
+Computer Science,7,E,monday,Parallel & Distributed Computing,Miss Syeda Kinza Naqvi,AB3-012,11:30,12:30
+Computer Science,7,E,monday,HCI & Computer Graphics,Arooj Khan,AB2-124,12:30,13:30
+Computer Science,7,E,monday,Internet of Things,Irsa Manzoor,AB3-230,14:30,15:30
+Computer Science,7,E,tuesday,Parallel & Distributed Computing,Miss Syeda Kinza Naqvi,AB2-124,08:30,09:30
+Computer Science,7,E,tuesday,Machine Learning,Adeel Ahmed,AB3-224,10:30,11:30
+Computer Science,7,E,tuesday,HCI & Computer Graphics,Arooj Khan,AB2-Smart Lab,11:30,13:30
+Computer Science,7,E,wednesday,Machine Learning,Adeel Ahmed,Hitech Lab-02,10:30,12:30
+Computer Science,7,E,wednesday,Internet of Things,Irsa Manzoor,AB3-222,12:30,13:30
+Computer Science,7,E,thursday,HCI & Computer Graphics,Arooj Khan,AB3-125,10:30,11:30
+Computer Science,7,E,thursday,Internet of Things,Irsa Manzoor,AB2 Hall-217A,11:30,12:30
+Computer Science,7,E,thursday,Parallel & Distributed Computing,Miss Syeda Kinza Naqvi,LAB AB3-004,14:30,16:30
+Computer Science,7,E,friday,Machine Learning,Adeel Ahmed,AB3-219,13:30,14:30
+Computer Science,8,A,monday,Deep Learning,Arooj Khan,AB3-007,13:30,14:30
+Computer Science,8,A,tuesday,Entrepreneurshi p,Usman (MGT),AB3-131,08:30,09:30
+Computer Science,8,A,wednesday,Cloud Computing,Sawaira Bibi,AB2-005,10:30,11:30
+Computer Science,8,A,wednesday,Information Security,Jameel Ahmed,AB3-127,13:30,14:30
+Computer Science,8,A,wednesday,Deep Learning,Arooj Khan,LAB-AB3-134,14:30,16:30
+Computer Science,8,A,thursday,Deep Learning,Arooj Khan,AB2-005,09:30,10:30
+Computer Science,8,A,thursday,Entrepreneurshi p,Usman (MGT),AB3-010,11:30,12:30
+Computer Science,8,A,thursday,Cloud Computing,Sawaira Bibi,STC-Room-107,12:30,13:30
+Computer Science,8,A,thursday,Information Security,Jameel Ahmed,AB3-125,14:30,15:30
+Computer Science,8,A,friday,Entrepreneurshi p,Usman (MGT),AB3-128,09:30,10:30
+Computer Science,8,A,friday,Information Security,Jameel Ahmed,AB3-012,10:30,11:30
+Computer Science,8,A,friday,Cloud Computing,Sawaira Bibi,AB3-128,11:30,12:30
+Data Science,1,A,monday,Programming Fundamentals,Ayesha Ejaz,LAB AB3-006,08:30,09:30
+Data Science,1,A,tuesday,Programming Fundamentals,Ayesha Ejaz,STC-Room-108,08:30,09:30
+Data Science,1,A,tuesday,Digital Marketing,Syeda Anjum Hayat,AB3-230,10:30,11:30
+Data Science,1,A,wednesday,Digital Marketing,Syeda Anjum Hayat,AB2-005,08:30,09:30
+Data Science,1,A,wednesday,Programming Fundamentals,Ayesha Ejaz,AB3-230,12:30,13:30
+Data Science,1,A,thursday,Digital Marketing,Syeda Anjum Hayat,STC-Room-108,09:30,10:30
+Data Science,1,A,friday,Programming Fundamentals,Ayesha Ejaz,LAB-AB3-133,08:00,11:00
+Data Science,1,B,monday,Digital Marketing,Syeda Anjum Hayat,AB2-Hall-218-A,12:30,13:30
+Data Science,1,B,tuesday,Programming Fundamentals,Ayesha Ejaz,Hitech Lab-01,11:30,14:30
+Data Science,1,B,wednesday,Programming Fundamentals,Ayesha Ejaz,AB3-007,08:30,09:30
+Data Science,1,B,thursday,Digital Marketing,Syeda Anjum Hayat,AB2-Hall-218-A,08:30,09:30
+Data Science,1,B,thursday,Programming Fundamentals,Ayesha Ejaz,STC-Room-108,13:30,14:30
+Data Science,1,B,friday,Digital Marketing,Syeda Anjum Hayat,AB3-230,10:30,11:30
+Data Science,1,B,friday,Programming Fundamentals,Ayesha Ejaz,AB3-230,13:30,14:30
+Data Science,3,A,monday,Digital Marketing,Awais Choudry (MGT),AB3-125,08:30,09:30
+Data Science,3,A,monday,Introduction to Data Science,Sana Sikandar,AB3-125,09:30,10:30
+Data Science,3,A,monday,Programming Fundamentals,Shais Saleem,AB3-122,10:30,11:30
+Data Science,3,A,monday,Multivariable Calculus,Qaisar Khan,AB3-227,13:30,14:30
+Data Science,3,A,monday,Technical & Business Writing,Sara Ali Kazmi (Eng),STC-Room-102,14:30,15:30
+Data Science,3,A,tuesday,Probability & Statistics,Ayesha Haidar (Maths),AB3-132,08:30,09:30
+Data Science,3,A,tuesday,Introduction to Data Science,Sana Sikandar,LAB AB3-015,10:30,12:30
+Data Science,3,A,tuesday,Programming Fundamentals,Shais Saleem,LAB AB3-016,13:30,16:30
+Data Science,3,A,wednesday,Digital Marketing,Awais Choudry (MGT),AB3-219,11:30,12:30
+Data Science,3,A,wednesday,Technical & Business Writing,Sara Ali Kazmi (Eng),AB3-122,13:30,14:30
+Data Science,3,A,wednesday,Programming Fundamentals,Shais Saleem,AB2-005,14:30,15:30
+Data Science,3,A,thursday,Multivariable Calculus,Qaisar Khan,AB3-227,09:30,10:30
+Data Science,3,A,thursday,Programming Fundamentals,Shais Saleem,AB3-126,13:30,14:30
+Data Science,3,A,thursday,Probability & Statistics,Ayesha Haidar (Maths),AB3-122,14:30,15:30
+Data Science,3,A,friday,Technical & Business Writing,Sara Ali Kazmi (Eng),AB3-124,08:30,09:30
+Data Science,3,A,friday,Introduction to Data Science,Sana Sikandar,AB2 Hall-217A,11:30,12:30
+Data Science,3,A,friday,Digital Marketing,Awais Choudry (MGT),AB3-131,13:30,14:30
+Data Science,3,A,friday,Probability & Statistics,Ayesha Haidar (Maths),AB2-124,14:30,15:30
+Data Science,3,A,friday,Multivariable Calculus,Qaisar Khan,AB3-131,15:30,16:30
+Data Science,3,B,monday,Probability & Statistics,Ayesha Haidar (Maths),STC-Room-107,11:30,12:30
+Data Science,3,B,monday,Programming Fundamentals,Shais Saleem,Hitech Lab-02,13:30,14:30
+Data Science,3,B,tuesday,Programming Fundamentals,Shais Saleem,Hitech Lab-01,08:00,11:00
+Data Science,3,B,tuesday,Digital Marketing,Awais Choudry (MGT),AB3-230,13:30,14:30
+Data Science,3,B,tuesday,Probability & Statistics,Ayesha Haidar (Maths),AB3-128,14:30,15:30
+Data Science,3,B,wednesday,Programming Fundamentals,Shais Saleem,AB3-223,09:30,10:30
+Data Science,3,B,wednesday,Digital Marketing,Awais Choudry (MGT),AB3-219A,10:30,11:30
+Data Science,3,B,wednesday,Technical & Business Writing,Sara Ali Kazmi (Eng),AB3-125,11:30,12:30
+Data Science,3,B,wednesday,Introduction to Data Science,Sana Sikandar,AB3-122,12:30,13:30
+Data Science,3,B,wednesday,Multivariable Calculus,Qaisar Khan,AB3-130,14:30,15:30
+Data Science,3,B,thursday,Introduction to Data Science,Sana Sikandar,AB3-122,09:30,10:30
+Data Science,3,B,thursday,Technical & Business Writing,Sara Ali Kazmi (Eng),AB3-224,10:30,11:30
+Data Science,3,B,thursday,Multivariable Calculus,Qaisar Khan,AB3-011,12:30,13:30
+Data Science,3,B,thursday,Introduction to Data Science,Sana Sikandar,LAB AB3-003,13:30,15:30
+Data Science,3,B,thursday,Probability & Statistics,Ayesha Haidar (Maths),AB2-005,15:30,16:30
+Data Science,3,B,friday,Technical & Business Writing,Sara Ali Kazmi (Eng),AB3-227,10:30,11:30
+Data Science,3,B,friday,Programming Fundamentals,Shais Saleem,AB3-222,11:30,12:30
+Data Science,3,B,friday,Multivariable Calculus,Qaisar Khan,LAB-AB3-133,13:30,14:30
+Data Science,3,B,friday,Digital Marketing,Awais Choudry (MGT),STC-Room-107,14:30,15:30
+Data Science,4,A,monday,Database System,Ayesha Riaz,AB2-Smart Lab,08:00,11:00
+Data Science,4,A,monday,Linear Algebra,Momina Rashid (Maths),AB3-223,11:30,12:30
+Data Science,4,A,monday,Object Oriented Programming,Raja Mujeeb ur Rehman,STC-Room-107,13:30,14:30
+Data Science,4,A,tuesday,Software Engineering,Mehmood Ahmad,Hitech Lab-02,08:30,09:30
+Data Science,4,A,tuesday,Database System,Ayesha Riaz,AB3-227,11:30,12:30
+Data Science,4,A,tuesday,Computer Networks,Athar Kaleem,AB2-005,13:30,14:30
+Data Science,4,A,tuesday,Object Oriented Programming,Raja Mujeeb ur Rehman,AB3-122,14:30,15:30
+Data Science,4,A,wednesday,Database System,Ayesha Riaz,AB3-126,09:30,10:30
+Data Science,4,A,wednesday,Object Oriented Programming,Raja Mujeeb ur Rehman,AB3-219A,11:30,12:30
+Data Science,4,A,wednesday,Linear Algebra,Momina Rashid (Maths),AB3-126,12:30,13:30
+Data Science,4,A,wednesday,Software Engineering,Mehmood Ahmad,AB3-007,15:30,16:30
+Data Science,4,A,thursday,Object Oriented Programming,Raja Mujeeb ur Rehman,LAB AB3-005,08:00,11:00
+Data Science,4,A,thursday,Computer Networks,Athar Kaleem,AB3-224,11:30,12:30
+Data Science,4,A,thursday,Linear Algebra,Momina Rashid (Maths),AB3-132,12:30,13:30
+Data Science,4,A,friday,Database System,Ayesha Riaz,AB3-219,10:30,11:30
+Data Science,4,A,friday,Computer Networks,Athar Kaleem,LAB AB3-01,11:30,13:30
+Data Science,4,A,friday,Software Engineering,Mehmood Ahmad,AB3-012,13:30,14:30
+Data Science,5,A,monday,Artificial Intelligence,Ayesha Bibi,AB2-005,10:30,11:30
+Data Science,5,A,monday,Data Structure & Algorithm,Shahbaz Ahmed Khan,AB3-125,11:30,12:30
+Data Science,5,A,monday,Web Engineering,Afra Sadat,LAB AB3-015,12:30,14:30
+Data Science,5,A,monday,Computer Organization & Assembly Language,Sidra Bibi,LAB AB3-015,14:30,16:30
+Data Science,5,A,tuesday,Digital Logic Design,Aqeel Ahmed,AB3-130,08:30,09:30
+Data Science,5,A,tuesday,Web Engineering,Afra Sadat,AB3-130,10:30,11:30
+Data Science,5,A,tuesday,Operating System,Wafa Habib,AB3-126,11:30,12:30
+Data Science,5,A,tuesday,Data Structure & Algorithm,Shahbaz Ahmed Khan,LAB AB3-004,13:30,16:30
+Data Science,5,A,wednesday,Web Engineering,Afra Sadat,AB3-124,08:30,09:30
+Data Science,5,A,wednesday,Artificial Intelligence,Ayesha Bibi,AB2-005,09:30,10:30
+Data Science,5,A,wednesday,Computer Organization & Assembly Language,Sidra Bibi,AB3-127,12:30,13:30
+Data Science,5,A,wednesday,Data Structure & Algorithm,Shahbaz Ahmed Khan,STC-Room-102,13:30,14:30
+Data Science,5,A,thursday,Computer Organization & Assembly Language,Sidra Bibi,AB3-010,08:30,09:30
+Data Science,5,A,thursday,Data Structure & Algorithm,Shahbaz Ahmed Khan,AB3-130,09:30,10:30
+Data Science,5,A,thursday,Digital Logic Design,Aqeel Ahmed,AB3-122,12:30,13:30
+Data Science,5,A,thursday,Operating System,Wafa Habib,Hitech Lab-01,14:30,16:30
+Data Science,5,A,friday,Digital Logic Design,Aqeel Ahmed,AB3-127,08:30,09:30
+Data Science,5,A,friday,Artificial Intelligence,Ayesha Bibi,AB2-Smart Lab,11:30,13:30
+Data Science,5,A,friday,Operating System,Wafa Habib,AB3-122,14:30,15:30
+Data Science,5,B,monday,Operating System,Faizan Khan,LAB AB3-016,10:30,12:30
+Data Science,5,B,monday,Web Engineering,Abid Ali,LAB AB3-005,12:30,14:30
+Data Science,5,B,monday,Computer Organization & Assembly Language,Muhammad Waris,AB3-128,14:30,15:30
+Data Science,5,B,tuesday,Artificial Intelligence,Fiza Bibi,AB3-124,08:30,09:30
+Data Science,5,B,tuesday,Data Structure & Algorithm,Aisha Farid,AB3-007,11:30,12:30
+Data Science,5,B,tuesday,Digital Logic Design,Aqeel Ahmed,AB3-122,12:30,13:30
+Data Science,5,B,tuesday,Computer Organization & Assembly Language,Muhammad Waris,LAB AB3-003,14:30,16:30
+Data Science,5,B,wednesday,Artificial Intelligence,Fiza Bibi,AB3-122,08:30,09:30
+Data Science,5,B,wednesday,Operating System,Faizan Khan,AB3-124,10:30,11:30
+Data Science,5,B,wednesday,Data Structure & Algorithm,Aisha Farid,AB3-124,11:30,12:30
+Data Science,5,B,wednesday,Digital Logic Design,Aqeel Ahmed,AB3-007,14:30,15:30
+Data Science,5,B,thursday,Digital Logic Design,Aqeel Ahmed,AB3-219,09:30,10:30
+Data Science,5,B,thursday,Operating System,Faizan Khan,AB3-219A,10:30,11:30
+Data Science,5,B,thursday,Data Structure & Algorithm,Aisha Farid,STC-Room-107,11:30,12:30
+Data Science,5,B,thursday,Web Engineering,Abid Ali,AB3-131,12:30,13:30
+Data Science,5,B,friday,Computer Organization & Assembly Language,Muhammad Waris,AB3-223,08:30,09:30
+Data Science,5,B,friday,Web Engineering,Abid Ali,AB3-007,09:30,10:30
+Data Science,5,B,friday,Artificial Intelligence,Fiza Bibi,Hitech Lab-01,11:30,13:30
+Data Science,5,B,friday,Data Structure & Algorithm,Aisha Farid,Hitech Lab-02,13:30,16:30
+Data Science,5,C,monday,Data Structure & Algorithm,Aisha Farid,AB3-222,08:30,09:30
+Data Science,5,C,monday,Computer Organization & Assembly Language,Miss Syeda Kinza Naqvi,LAB AB3-006,09:30,11:30
+Data Science,5,C,monday,Artificial Intelligence,Fiza Bibi,LAB AB3-004,12:30,14:30
+Data Science,5,C,monday,Digital Logic Design,Yusra Rehman,AB3-130,14:30,15:30
+Data Science,5,C,monday,Operating System,Wafa Habib,LAB AB3-006,15:30,16:30
+Data Science,5,C,tuesday,Data Structure & Algorithm,Aisha Farid,AB3-127,08:30,09:30
+Data Science,5,C,tuesday,Web Engineering,Muniba Bibi,AB3-011,11:30,12:30
+Data Science,5,C,tuesday,Operating System,Wafa Habib,LAB AB3-006,12:30,14:30
+Data Science,5,C,wednesday,Data Structure & Algorithm,Aisha Farid,LAB AB3-005,08:30,11:30
+Data Science,5,C,wednesday,Web Engineering,Muniba Bibi,LAB AB3-01/3,11:30,13:30
+Data Science,5,C,wednesday,Artificial Intelligence,Fiza Bibi,AB3-219A,14:30,15:30
+Data Science,5,C,thursday,Data Structure & Algorithm,Aisha Farid,AB3-131,08:30,09:30
+Data Science,5,C,thursday,Computer Organization & Assembly Language,Miss Syeda Kinza Naqvi,AB3-128,10:30,11:30
+Data Science,5,C,thursday,Digital Logic Design,Yusra Rehman,AB3-007,11:30,12:30
+Data Science,5,C,thursday,Operating System,Wafa Habib,AB3-219A,12:30,13:30
+Data Science,5,C,thursday,Artificial Intelligence,Fiza Bibi,AB3-007,14:30,15:30
+Data Science,5,C,friday,Digital Logic Design,Yusra Rehman,AB3-127,09:30,10:30
+Data Science,5,C,friday,Computer Organization & Assembly Language,Miss Syeda Kinza Naqvi,AB3-224,11:30,12:30
+Data Science,5,C,friday,Web Engineering,Muniba Bibi,AB3-128,14:30,15:30
+Data Science,7,A,monday,Artificial Neural Networks & Deep Learning,Farah Shaheen,AB2-005,08:30,09:30
+Data Science,7,A,monday,Parallel & Distributed Computing,Khola Nazar,AB3-128,10:30,11:30
+Data Science,7,A,monday,Big Data Analytics,Sana Sikandar,AB2-Smart Lab,11:30,13:30
+Data Science,7,A,tuesday,Big Data Analytics,Sana Sikandar,AB3-227,08:30,09:30
+Data Science,7,A,tuesday,Data Mining,Shabih ul Hassan,AB2-124,09:30,10:30
+Data Science,7,A,tuesday,Parallel & Distributed Computing,Khola Nazar,AB2-124,10:30,11:30
+Data Science,7,A,wednesday,Artificial Neural Networks & Deep Learning,Farah Shaheen,AB3-010,09:30,10:30
+Data Science,7,A,wednesday,Data Mining,Shabih ul Hassan,LAB AB3-006,10:30,12:30
+Data Science,7,A,wednesday,Big Data Analytics,Sana Sikandar,AB3-224,14:30,15:30
+Data Science,7,A,thursday,Artificial Neural Networks & Deep Learning,Farah Shaheen,LAB AB3-004,12:30,14:30
+Data Science,7,A,thursday,Data Mining,Shabih ul Hassan,AB3-227,14:30,15:30
+Data Science,7,A,friday,Parallel & Distributed Computing,Khola Nazar,LAB-AB3-134,10:30,12:30
+Data Science,7,B,monday,Data Mining,Shabih ul Hassan,AB3-132,09:30,10:30
+Data Science,7,B,monday,Parallel & Distributed Computing,Khola Nazar,LAB AB3-01,11:30,13:30
+Data Science,7,B,monday,Big Data Analytics,Sana Sikandar,AB3-219,13:30,14:30
+Data Science,7,B,monday,Artificial Neural Networks & Deep Learning,Farah Shaheen,AB3-127,14:30,15:30
+Data Science,7,B,tuesday,Parallel & Distributed Computing,Khola Nazar,AB3-227,09:30,10:30
+Data Science,7,B,tuesday,Data Mining,Shabih ul Hassan,AB3-223,10:30,11:30
+Data Science,7,B,tuesday,Artificial Neural Networks & Deep Learning,Farah Shaheen,AB3-010,12:30,13:30
+Data Science,7,B,tuesday,Big Data Analytics,Sana Sikandar,AB3-132,13:30,14:30
+Data Science,7,B,wednesday,Big Data Analytics,Sana Sikandar,LAB-AB3-134,08:30,10:30
+Data Science,7,B,wednesday,Artificial Neural Networks & Deep Learning,Farah Shaheen,LAB AB3-004,14:30,16:30
+Data Science,7,B,thursday,Parallel & Distributed Computing,Khola Nazar,AB3-127,09:30,10:30
+Data Science,7,B,thursday,Data Mining,Shabih ul Hassan,Hitech Lab-02,10:30,12:30
+Software Engineering,1,A,tuesday,Programming Fundamentals,Bibi Sadaf,LAB-AB3-133,08:00,11:00
+Software Engineering,1,A,tuesday,Digital Marketing,Samra Nawaz,AB2-Hall-218-A,12:30,13:30
+Software Engineering,1,A,wednesday,Programming Fundamentals,Bibi Sadaf,STC-Room-108,08:30,09:30
+Software Engineering,1,A,wednesday,Digital Marketing,Samra Nawaz,AB3-230,09:30,10:30
+Software Engineering,1,A,thursday,Digital Marketing,Samra Nawaz,AB3-230,08:30,09:30
+Software Engineering,1,A,friday,Programming Fundamentals,Bibi Sadaf,AB2-Hall-218-A,09:30,10:30
+Software Engineering,1,A,friday,Programming Fundamentals,Bibi Sadaf,STC-Room-102,13:30,14:30
+Software Engineering,1,B,monday,Programming Fundamentals,Bibi Sadaf,AB3-230,08:30,09:30
+Software Engineering,1,B,tuesday,Programming Fundamentals,Bibi Sadaf,AB3-230,11:30,12:30
+Software Engineering,1,B,wednesday,Digital Marketing,Samra Nawaz,AB3-230,10:30,11:30
+Software Engineering,1,B,thursday,Programming Fundamentals,Bibi Sadaf,LAB-AB3-134,08:30,11:30
+Software Engineering,1,B,thursday,Digital Marketing,Samra Nawaz,AB3-230,13:30,14:30
+Software Engineering,1,B,friday,Digital Marketing,Samra Nawaz,AB3-010,09:30,10:30
+Software Engineering,1,B,friday,Programming Fundamentals,Bibi Sadaf,AB3-224,10:30,11:30
+Software Engineering,1,C,wednesday,Digital Marketing,Samra Nawaz,AB3-230,08:30,09:30
+Software Engineering,1,C,wednesday,Programming Fundamentals,Bibi Sadaf,LAB AB3-01,11:30,14:30
+Software Engineering,1,C,thursday,Digital Marketing,Samra Nawaz,AB2-Hall-218-A,11:30,12:30
+Software Engineering,1,C,thursday,Programming Fundamentals,Bibi Sadaf,AB3-230,12:30,13:30
+Software Engineering,1,C,friday,Programming Fundamentals,Bibi Sadaf,AB3-227,08:30,09:30
+Software Engineering,1,C,friday,Programming Fundamentals,Bibi Sadaf,AB3-230,11:30,12:30
+Software Engineering,1,C,friday,Digital Marketing,Samra Nawaz,AB2-005,13:30,14:30
+Software Engineering,3,A,monday,Programming Fundamentals,Misbah Sikandar,AB3-227,08:30,09:30
+Software Engineering,3,A,monday,Technical & Business Writing,Robeena Shaheen (ENG),AB3-122,09:30,10:30
+Software Engineering,3,A,monday,Probability & Statistics,Shafiqa Ashraf (Maths),AB3-125,10:30,11:30
+Software Engineering,3,A,monday,Digital Marketing,Maaz (MGT),AB3-130,11:30,12:30
+Software Engineering,3,A,monday,Digital Marketing,Maaz (MGT),AB2-005,14:30,15:30
+Software Engineering,3,A,tuesday,Multivariable Calculus,Soma Mustafa (Maths),AB3-131,10:30,11:30
+Software Engineering,3,A,tuesday,Digital Logic Design,Ramla Sheikh,AB3-222,11:30,12:30
+Software Engineering,3,A,tuesday,Probability & Statistics,Shafiqa Ashraf (Maths),AB3-124,12:30,13:30
+Software Engineering,3,A,tuesday,Digital Marketing,Maaz (MGT),AB3-222,13:30,14:30
+Software Engineering,3,A,tuesday,Programming Fundamentals,Misbah Sikandar,AB3-222,14:30,15:30
+Software Engineering,3,A,wednesday,Technical & Business Writing,Robeena Shaheen (ENG),AB3-223,08:30,09:30
+Software Engineering,3,A,wednesday,Multivariable Calculus,Soma Mustafa (Maths),AB2-124,10:30,11:30
+Software Engineering,3,A,wednesday,Digital Logic Design,Ramla Sheikh,AB3-227,11:30,12:30
+Software Engineering,3,A,wednesday,Programming Fundamentals,Misbah Sikandar,LAB AB3-003,13:30,16:30
+Software Engineering,3,A,thursday,Digital Logic Design,Ramla Sheikh,LAB AB3-006,10:30,12:30
+Software Engineering,3,A,thursday,Programming Fundamentals,Misbah Sikandar,AB3-224,13:30,14:30
+Software Engineering,3,A,thursday,Technical & Business Writing,Robeena Shaheen (ENG),AB3-010,14:30,15:30
+Software Engineering,3,A,friday,Probability & Statistics,Shafiqa Ashraf (Maths),AB3-124,10:30,11:30
+Software Engineering,3,A,friday,Multivariable Calculus,Soma Mustafa (Maths),AB3-127,11:30,12:30
+Software Engineering,3,B,monday,Programming Fundamentals,Rabia Khan,AB3-223,08:30,09:30
+Software Engineering,3,B,monday,Probability & Statistics,Shafiqa Ashraf (Maths),AB3-219,11:30,12:30
+Software Engineering,3,B,monday,Multivariable Calculus,Soma Mustafa (Maths),AB3-130,13:30,14:30
+Software Engineering,3,B,monday,Technical & Business Writing,Robeena Shaheen (ENG),AB3-011,15:30,16:30
+Software Engineering,3,B,tuesday,Probability & Statistics,Shafiqa Ashraf (Maths),AB3-224,08:30,09:30
+Software Engineering,3,B,tuesday,Digital Logic Design,Aisha Alam,AB3-011,10:30,11:30
+Software Engineering,3,B,tuesday,Technical & Business Writing,Robeena Shaheen (ENG),AB3-224,12:30,13:30
+Software Engineering,3,B,tuesday,Programming Fundamentals,Rabia Khan,AB3-127,15:30,16:30
+Software Engineering,3,B,wednesday,Programming Fundamentals,Rabia Khan,LAB AB3-003,08:00,11:00
+Software Engineering,3,B,wednesday,Digital Marketing,Maaz (MGT),AB3-222,11:30,12:30
+Software Engineering,3,B,wednesday,Multivariable Calculus,Soma Mustafa (Maths),AB2-005,13:30,14:30
+Software Engineering,3,B,thursday,Probability & Statistics,Shafiqa Ashraf (Maths),AB3-128,09:30,10:30
+Software Engineering,3,B,thursday,Technical & Business Writing,Robeena Shaheen (ENG),AB3-223,10:30,11:30
+Software Engineering,3,B,thursday,Digital Marketing,Maaz (MGT),AB3-124,11:30,12:30
+Software Engineering,3,B,thursday,Multivariable Calculus,Soma Mustafa (Maths),AB2 Hall-217A,13:30,14:30
+Software Engineering,3,B,thursday,Digital Logic Design,Aisha Alam,AB3-012,14:30,15:30
+Software Engineering,3,B,friday,Programming Fundamentals,Rabia Khan,AB3-125,09:30,10:30
+Software Engineering,3,B,friday,Digital Logic Design,Aisha Alam,LAB AB3-005,10:30,12:30
+Software Engineering,3,B,friday,Digital Marketing,Maaz (MGT),AB3-011,13:30,14:30
+Software Engineering,3,C,monday,Digital Marketing,Maaz (MGT),AB3-010,10:30,11:30
+Software Engineering,3,C,monday,Technical & Business Writing,Robeena Shaheen (ENG),AB3-126,11:30,12:30
+Software Engineering,3,C,monday,Programming Fundamentals,Rabia Khan,AB3-011,13:30,14:30
+Software Engineering,3,C,monday,Digital Logic Design,Aisha Alam,AB3-011,14:30,15:30
+Software Engineering,3,C,tuesday,Multivariable Calculus,Anees ur Rehman (Maths),AB3-126,08:30,09:30
+Software Engineering,3,C,tuesday,Probability & Statistics,Shafiqa Ashraf (Maths),AB2 Hall-217A,09:30,10:30
+Software Engineering,3,C,tuesday,Digital Marketing,Maaz (MGT),STC-Room-102,10:30,11:30
+Software Engineering,3,C,tuesday,Digital Logic Design,Aisha Alam,AB2 Hall-217A,11:30,12:30
+Software Engineering,3,C,tuesday,Programming Fundamentals,Rabia Khan,AB3-127,13:30,14:30
+Software Engineering,3,C,wednesday,Probability & Statistics,Shafiqa Ashraf (Maths),AB2 Hall-217A,10:30,11:30
+Software Engineering,3,C,wednesday,Programming Fundamentals,Rabia Khan,AB3-007,11:30,12:30
+Software Engineering,3,C,wednesday,Technical & Business Writing,Robeena Shaheen (ENG),AB3-222,13:30,14:30
+Software Engineering,3,C,thursday,Programming Fundamentals,Rabia Khan,LAB AB3-003,08:30,11:30
+Software Engineering,3,C,thursday,Technical & Business Writing,Robeena Shaheen (ENG),AB3-131,11:30,12:30
+Software Engineering,3,C,thursday,Multivariable Calculus,Anees ur Rehman (Maths),AB3-219,14:30,15:30
+Software Engineering,3,C,friday,Probability & Statistics,Shafiqa Ashraf (Maths),AB2 Hall-217A,08:30,09:30
+Software Engineering,3,C,friday,Multivariable Calculus,Anees ur Rehman (Maths),AB3-124,11:30,12:30
+Software Engineering,3,C,friday,Digital Logic Design,Aisha Alam,LAB AB3-01,13:30,15:30
+Software Engineering,4,A,monday,Object Oriented Programming,Sabahat Banagash,AB3-007,08:30,09:30
+Software Engineering,4,A,monday,Introduction to Computer Networks,Ummer Shakeel,AB3-224,09:30,10:30
+Software Engineering,4,A,monday,Database System,Rabia Khan,STC-Room-102,11:30,12:30
+Software Engineering,4,A,monday,Linear Algebra,Momina Rashid (Maths),AB3-125,14:30,15:30
+Software Engineering,4,A,tuesday,Introduction to Computer Networks,Ummer Shakeel,LAB AB3-01,08:30,10:30
+Software Engineering,4,A,tuesday,Database System,Rabia Khan,AB3-131,12:30,13:30
+Software Engineering,4,A,tuesday,Linear Algebra,Momina Rashid (Maths),AB2 Hall-217A,13:30,14:30
+Software Engineering,4,A,tuesday,Software Engineering,Abid Ali,AB3-012,14:30,15:30
+Software Engineering,4,A,wednesday,Software Engineering,Abid Ali,AB3-127,10:30,11:30
+Software Engineering,4,A,wednesday,Object Oriented Programming,Sabahat Banagash,AB2-124,12:30,13:30
+Software Engineering,4,A,wednesday,Database System,Rabia Khan,AB2 Hall-217A,13:30,14:30
+Software Engineering,4,A,wednesday,Introduction to Computer Networks,Ummer Shakeel,AB3-126,14:30,15:30
+Software Engineering,4,A,thursday,Object Oriented Programming,Sabahat Banagash,LAB-AB3-133,11:30,14:30
+Software Engineering,4,A,thursday,Software Engineering,Abid Ali,STC-Room-107,14:30,15:30
+Software Engineering,4,A,friday,Linear Algebra,Momina Rashid (Maths),AB3-132,08:30,09:30
+Software Engineering,4,A,friday,Object Oriented Programming,Sabahat Banagash,AB3-011,11:30,12:30
+Software Engineering,4,A,friday,Database System,Rabia Khan,LAB AB3-006,13:30,16:30
+Software Engineering,5,A,monday,Data Structure & Algorithm,Shahbaz Ahmed Khan,LAB AB3-01,08:00,11:00
+Software Engineering,5,A,monday,Design & Analysis of Algorithm,Shahid Akbar,AB3-223,13:30,14:30
+Software Engineering,5,A,tuesday,Agile Software Development Methods,Gullelala Jadoon,AB3-011,08:30,09:30
+Software Engineering,5,A,tuesday,Agile Software Development Methods,Gullelala Jadoon,AB3-011,09:30,10:30
+Software Engineering,5,A,tuesday,Computer Organization & Assembly Language,Mehwish Malik,AB3-010,10:30,11:30
+Software Engineering,5,A,tuesday,Data Structure & Algorithm,Shahbaz Ahmed Khan,AB3-219A,11:30,12:30
+Software Engineering,5,A,tuesday,Web Engineering,Muniba Bibi,AB3-128,12:30,13:30
+Software Engineering,5,A,tuesday,Operating System,Sidra Bibi,Hitech Lab-01,14:30,16:30
+Software Engineering,5,A,wednesday,Web Engineering,Muniba Bibi,AB3-012,08:30,09:30
+Software Engineering,5,A,wednesday,Web Engineering,Muniba Bibi,LAB AB3-01,09:30,11:30
+Software Engineering,5,A,wednesday,Data Structure & Algorithm,Shahbaz Ahmed Khan,AB2 Hall-217A,11:30,12:30
+Software Engineering,5,A,wednesday,Operating System,Sidra Bibi,AB3-223,13:30,14:30
+Software Engineering,5,A,wednesday,Design & Analysis of Algorithm,Shahid Akbar,AB2-005,15:30,16:30
+Software Engineering,5,A,thursday,Computer Organization & Assembly Language,Mehwish Malik,LAB AB3-016,08:30,10:30
+Software Engineering,5,A,thursday,Operating System,Sidra Bibi,AB3-124,12:30,13:30
+Software Engineering,5,A,thursday,Design & Analysis of Algorithm,Shahid Akbar,AB3-223,13:30,14:30
+Software Engineering,5,A,friday,Agile Software Development Methods,Gullelala Jadoon,Hitech Lab-02,08:30,10:30
+Software Engineering,5,A,friday,Computer Organization & Assembly Language,Mehwish Malik,AB3-219,11:30,12:30
+Software Engineering,5,A,friday,Data Structure & Algorithm,Shahbaz Ahmed Khan,AB3-130,13:30,14:30
+Software Engineering,5,B,monday,Operating System,Sidra Bibi,AB3-011,08:30,09:30
+Software Engineering,5,B,monday,Web Engineering,Muniba Bibi,AB3-011,11:30,12:30
+Software Engineering,5,B,monday,Web Engineering,Muniba Bibi,AB3-227,12:30,13:30
+Software Engineering,5,B,monday,Data Structure & Algorithm,Fawad Ali Shah,LAB AB3-01,13:30,16:30
+Software Engineering,5,B,tuesday,Web Engineering,Muniba Bibi,LAB AB3-003,08:30,10:30
+Software Engineering,5,B,tuesday,Agile Software Development Methods,Sonia Rafaqat,AB3-126,10:30,11:30
+Software Engineering,5,B,tuesday,Design & Analysis of Algorithm,Shahid Akbar,AB3-223,11:30,12:30
+Software Engineering,5,B,tuesday,Data Structure & Algorithm,Fawad Ali Shah,AB2 Hall-217A,14:30,15:30
+Software Engineering,5,B,tuesday,Design & Analysis of Algorithm,Shahid Akbar,AB3-130,15:30,16:30
+Software Engineering,5,B,wednesday,Computer Organization & Assembly Language,Mehwish Malik,AB3-132,08:30,09:30
+Software Engineering,5,B,wednesday,Computer Organization & Assembly Language,Mehwish Malik,AB3-132,09:30,10:30
+Software Engineering,5,B,wednesday,Design & Analysis of Algorithm,Shahid Akbar,STC-Room-107,10:30,11:30
+Software Engineering,5,B,wednesday,Agile Software Development Methods,Sonia Rafaqat,LAB AB3-006,12:30,14:30
+Software Engineering,5,B,wednesday,Data Structure & Algorithm,Fawad Ali Shah,AB3-222,14:30,15:30
+Software Engineering,5,B,thursday,Data Structure & Algorithm,Fawad Ali Shah,AB3-227,08:30,09:30
+Software Engineering,5,B,thursday,Agile Software Development Methods,Sonia Rafaqat,AB2 Hall-217A,09:30,10:30
+Software Engineering,5,B,thursday,Operating System,Sidra Bibi,AB3-219A,11:30,12:30
+Software Engineering,5,B,thursday,Computer Organization & Assembly Language,Mehwish Malik,LAB AB3-006,14:30,16:30
+Software Engineering,5,B,friday,Operating System,Sidra Bibi,LAB AB3-004,10:30,12:30
+Software Engineering,5,C,monday,Web Engineering,Muniba Bibi,STC-Room-102,09:30,10:30
+Software Engineering,5,C,monday,Data Structure & Algorithm,Fawad Ali Shah,AB2 Hall-217A,10:30,11:30
+Software Engineering,5,C,monday,Design & Analysis of Algorithm,Shahid Akbar,STC-Room-107,12:30,13:30
+Software Engineering,5,C,monday,Agile Software Development Methods,Sonia Rafaqat,Hitech Lab-01,14:30,16:30
+Software Engineering,5,C,tuesday,Operating System,Malik Ihtashim Asif,LAB AB3-004,08:30,10:30
+Software Engineering,5,C,tuesday,Agile Software Development Methods,Sonia Rafaqat,AB3-010,11:30,12:30
+Software Engineering,5,C,tuesday,Data Structure & Algorithm,Fawad Ali Shah,AB3-126,12:30,13:30
+Software Engineering,5,C,tuesday,Design & Analysis of Algorithm,Shahid Akbar,AB3-126,13:30,14:30
+Software Engineering,5,C,tuesday,Computer Organization & Assembly Language,Mehwish Malik,AB3-132,14:30,15:30
+Software Engineering,5,C,wednesday,Agile Software Development Methods,Sonia Rafaqat,AB3-010,08:30,09:30
+Software Engineering,5,C,wednesday,Operating System,Malik Ihtashim Asif,AB3-219,10:30,11:30
+Software Engineering,5,C,wednesday,Data Structure & Algorithm,Fawad Ali Shah,AB3-131,11:30,12:30
+Software Engineering,5,C,wednesday,Design & Analysis of Algorithm,Shahid Akbar,AB3-227,14:30,15:30
+Software Engineering,5,C,thursday,Web Engineering,Muniba Bibi,AB3-224,08:30,09:30
+Software Engineering,5,C,thursday,Data Structure & Algorithm,Fawad Ali Shah,Hitech Lab-01,09:30,12:30
+Software Engineering,5,C,thursday,Computer Organization & Assembly Language,Mehwish Malik,AB3-219A,13:30,14:30
+Software Engineering,5,C,friday,Web Engineering,Muniba Bibi,LAB AB3-01/3,11:30,13:30
+Software Engineering,5,C,friday,Operating System,Malik Ihtashim Asif,AB3-124,13:30,14:30
+Software Engineering,5,C,friday,Computer Organization & Assembly Language,Mehwish Malik,LAB-AB3-134,14:30,16:30
+Software Engineering,5,D,monday,Web Engineering,Muniba Bibi,AB3-131,08:30,09:30
+Software Engineering,5,D,monday,Data Structure & Algorithm,Fawad Ali Shah,AB3-010,09:30,10:30
+Software Engineering,5,D,monday,Operating System,Malik Ihtashim Asif,LAB-AB3-133,11:30,13:30
+Software Engineering,5,D,monday,Computer Organization & Assembly Language,Mehwish Malik,AB2 Hall-217A,13:30,14:30
+Software Engineering,5,D,monday,Design & Analysis of Algorithm,Shahid Akbar,AB3-223,14:30,15:30
+Software Engineering,5,D,tuesday,Data Structure & Algorithm,Fawad Ali Shah,LAB AB3-016,08:30,11:30
+Software Engineering,5,D,tuesday,Computer Organization & Assembly Language,Mehwish Malik,AB3-130,13:30,14:30
+Software Engineering,5,D,tuesday,Agile Software Development Methods,Sonia Rafaqat,AB3-223,14:30,15:30
+Software Engineering,5,D,wednesday,Operating System,Malik Ihtashim Asif,AB2 Hall-217A,09:30,10:30
+Software Engineering,5,D,wednesday,Data Structure & Algorithm,Fawad Ali Shah,AB3-010,10:30,11:30
+Software Engineering,5,D,wednesday,Design & Analysis of Algorithm,Shahid Akbar,AB3-131,13:30,14:30
+Software Engineering,5,D,wednesday,Computer Organization & Assembly Language,Mehwish Malik,Hitech Lab-01,14:30,16:30
+Software Engineering,5,D,thursday,Operating System,Malik Ihtashim Asif,AB3-130,10:30,11:30
+Software Engineering,5,D,thursday,Web Engineering,Muniba Bibi,LAB AB3-005,11:30,13:30
+Software Engineering,5,D,thursday,Agile Software Development Methods,Sonia Rafaqat,AB3-132,13:30,14:30
+Software Engineering,5,D,thursday,Design & Analysis of Algorithm,Shahid Akbar,AB3-132,14:30,15:30
+Software Engineering,5,D,friday,Web Engineering,Muniba Bibi,AB3-223,10:30,11:30
+Software Engineering,5,D,friday,Data Structure & Algorithm,Fawad Ali Shah,AB3-007,11:30,12:30
+Software Engineering,5,D,friday,Agile Software Development Methods,Sonia Rafaqat,LAB AB3-004,13:30,15:30
+Software Engineering,6,A,monday,Theory of Automata,Hamza Gulshad,AB3-128,11:30,12:30
+Software Engineering,6,A,monday,Software Requirement Engineering,Sonia Rafaqat,AB3-122,12:30,13:30
+Software Engineering,6,A,monday,Artificial Intelligence,Teacher Saifullah,Hitech Lab-02,14:30,16:30
+Software Engineering,6,A,tuesday,Artificial Intelligence,Teacher Saifullah,AB3-223,09:30,10:30
+Software Engineering,6,A,tuesday,Global Software Development,Gullelala Jadoon,AB3-125,11:30,12:30
+Software Engineering,6,A,tuesday,Mobile Application Development,Farah Shaheen,LAB AB3-006,14:30,16:30
+Software Engineering,6,A,wednesday,Mobile Application Development,Farah Shaheen,AB2 Hall-217A,08:30,09:30
+Software Engineering,6,A,wednesday,Artificial Intelligence,Teacher Saifullah,STC-Room-102,14:30,15:30
+Software Engineering,6,A,wednesday,Software Design & Architecture,Muhammad Waris,AB3-222,15:30,16:30
+Software Engineering,6,A,thursday,Software Requirement Engineering,Sonia Rafaqat,STC-Room-107,08:30,09:30
+Software Engineering,6,A,thursday,Global Software Development,Gullelala Jadoon,AB3-010,10:30,11:30
+Software Engineering,6,A,thursday,Software Design & Architecture,Muhammad Waris,Hitech Lab-01,12:30,14:30
+Software Engineering,6,A,thursday,Mobile Application Development,Farah Shaheen,AB3-223,14:30,15:30
+Software Engineering,6,A,thursday,Software Design & Architecture,Muhammad Waris,AB3-223,15:30,16:30
+Software Engineering,6,A,friday,Software Requirement Engineering,Sonia Rafaqat,AB3-127,10:30,11:30
+Software Engineering,6,A,friday,Global Software Development,Gullelala Jadoon,AB3-126,11:30,12:30
+Software Engineering,6,A,friday,Theory of Automata,Hamza Gulshad,AB3-012,14:30,15:30
+Software Engineering,6,A,friday,Theory of Automata,Hamza Gulshad,AB3-128,15:30,16:30
+Software Engineering,7,A,monday,Parallel & Distributed Computing,Ummer Shakeel,LAB-AB3-134,14:30,16:30
+Software Engineering,7,A,tuesday,Software Construction & Development,Aiman Ellahi,AB3-222,08:30,09:30
+Software Engineering,7,A,tuesday,Information Security,Daniyal Khurshid,AB3-124,11:30,12:30
+Software Engineering,7,A,tuesday,Software Construction & Development,Aiman Ellahi,LAB AB3-01,12:30,14:30
+Software Engineering,7,A,wednesday,Simulation and Modeling,Rubab Wafa,AB3-012,10:30,11:30
+Software Engineering,7,A,wednesday,Parallel & Distributed Computing,Ummer Shakeel,AB3-230,13:30,14:30
+Software Engineering,7,A,thursday,Software Construction & Development,Aiman Ellahi,AB3-125,08:30,09:30
+Software Engineering,7,A,thursday,Information Security,Daniyal Khurshid,AB3-131,09:30,10:30
+Software Engineering,7,A,thursday,Simulation and Modeling,Rubab Wafa,LAB AB3-016,14:30,16:30
+Software Engineering,7,A,friday,Parallel & Distributed Computing,Ummer Shakeel,AB3-222,09:30,10:30
+Software Engineering,7,A,friday,Information Security,Daniyal Khurshid,AB3-131,10:30,11:30
+Software Engineering,7,A,friday,Simulation and Modeling,Rubab Wafa,STC-Room-107,11:30,12:30
+Software Engineering,7,B,monday,Software Construction & Development,Aiman Ellahi,AB3-132,12:30,13:30
+Software Engineering,7,B,monday,Simulation and Modeling,Rubab Wafa,LAB AB3-003,14:30,16:30
+Software Engineering,7,B,wednesday,Simulation and Modeling,Rubab Wafa,AB3-224,08:30,09:30
+Software Engineering,7,B,wednesday,Parallel & Distributed Computing,Amjid Khan,STC-Room-102,10:30,11:30
+Software Engineering,7,B,wednesday,Software Construction & Development,Aiman Ellahi,LAB AB3-016,12:30,14:30
+Software Engineering,7,B,wednesday,Information Security,Jameel Ahmed,AB3-122,14:30,15:30
+Software Engineering,7,B,thursday,Information Security,Jameel Ahmed,AB3-011,11:30,12:30
+Software Engineering,7,B,thursday,Simulation and Modeling,Rubab Wafa,AB3-219,13:30,14:30
+Software Engineering,7,B,thursday,Parallel & Distributed Computing,Amjid Khan,AB2 Hall-217A,14:30,15:30
+Software Engineering,7,B,friday,Parallel & Distributed Computing,Amjid Khan,LAB-AB3-134,08:30,10:30
+Software Engineering,7,B,friday,Information Security,Jameel Ahmed,AB3-223,11:30,12:30
+Software Engineering,7,B,friday,Software Construction & Development,Aiman Ellahi,AB3-224,13:30,14:30
+Software Engineering,7,C,monday,Software Construction & Development,Aiman Ellahi,AB2-124,11:30,12:30
+Software Engineering,7,C,monday,Parallel & Distributed Computing,Amjid Khan,AB3-124,12:30,13:30
+Software Engineering,7,C,tuesday,Simulation and Modeling,Rubab Wafa,STC-Room-102,11:30,12:30
+Software Engineering,7,C,tuesday,Information Security,Jameel Ahmed,AB3-125,13:30,14:30
+Software Engineering,7,C,tuesday,Parallel & Distributed Computing,Amjid Khan,LAB AB3-015,14:30,16:30
+Software Engineering,7,C,wednesday,Simulation and Modeling,Rubab Wafa,AB2-Smart Lab,11:30,13:30
+Software Engineering,7,C,thursday,Parallel & Distributed Computing,Amjid Khan,AB3-223,08:30,09:30
+Software Engineering,7,C,thursday,Information Security,Jameel Ahmed,AB3-124,10:30,11:30
+Software Engineering,7,C,thursday,Software Construction & Development,Aiman Ellahi,Hitech Lab-02,12:30,14:30
+Software Engineering,7,C,friday,Software Construction & Development,Aiman Ellahi,AB3-122,08:30,09:30
+Software Engineering,7,C,friday,Information Security,Jameel Ahmed,AB3-223,09:30,10:30
+Software Engineering,7,C,friday,Simulation and Modeling,Rubab Wafa,AB3-222,13:30,14:30
+Software Engineering,7,D,monday,Simulation and Modeling,Teacher Saifullah,Hitech Lab-01,08:30,10:30
+Software Engineering,7,D,monday,Software Construction & Development,Aiman Ellahi,AB3-011,10:30,11:30
+Software Engineering,7,D,monday,Information Security,Jameel Ahmed,AB3-125,13:30,14:30
+Software Engineering,7,D,tuesday,Parallel & Distributed Computing,Amjid Khan,AB3-219A,08:30,09:30
+Software Engineering,7,D,tuesday,Software Construction & Development,Aiman Ellahi,AB3-132,11:30,12:30
+Software Engineering,7,D,tuesday,Parallel & Distributed Computing,Amjid Khan,AB3-125,12:30,13:30
+Software Engineering,7,D,tuesday,Information Security,Jameel Ahmed,AB3-130,14:30,15:30
+Software Engineering,7,D,tuesday,Simulation and Modeling,Teacher Saifullah,AB3-222,15:30,16:30
+Software Engineering,7,D,thursday,Parallel & Distributed Computing,Amjid Khan,LAB AB3-015,10:30,12:30
+Software Engineering,7,D,thursday,Simulation and Modeling,Teacher Saifullah,AB3-128,15:30,16:30
+Software Engineering,7,D,friday,Information Security,Jameel Ahmed,AB3-132,13:30,14:30
+Software Engineering,7,D,friday,Software Construction & Development,Aiman Ellahi,LAB-AB3-133,14:30,16:30
+Software Engineering,8,A,monday,Software Process Automation,Rubab Wafa,STC-Room-102,08:30,09:30
+Software Engineering,8,A,monday,Agile Software Development Methods,Gullelala Jadoon,STC-Room-107,09:30,10:30
+Software Engineering,8,A,monday,Global Software Development,Gullelala Jadoon,AB3-219A,11:30,12:30
+Software Engineering,8,A,monday,Global Software Development,Gullelala Jadoon,AB3-128,12:30,13:30
+Software Engineering,8,A,tuesday,Software Re-Engineering,Rubab Wafa,AB3-010,08:30,09:30
+Software Engineering,8,A,tuesday,Software Process Automation,Rubab Wafa,AB3-010,09:30,10:30
+Software Engineering,8,A,wednesday,Software Re-Engineering,Rubab Wafa,AB3-128,14:30,15:30
+Software Engineering,8,A,thursday,Global Software Development,Gullelala Jadoon,AB3-007,08:30,09:30
+Software Engineering,8,A,thursday,Agile Software Development Methods,Gullelala Jadoon,AB3-007,09:30,10:30
+Software Engineering,8,A,thursday,Agile Software Development Methods,Gullelala Jadoon,AB3-128,13:30,14:30
+Software Engineering,8,A,friday,Software Process Automation,Rubab Wafa,AB3-122,09:30,10:30
+Software Engineering,8,A,friday,Software Re-Engineering,Rubab Wafa,AB3-122,10:30,11:30
+Robotics & Intelligent Systems,1,A,monday,Programming Fundamentals,Mohammad Haleem,LAB AB3-003,08:00,11:00
+Robotics & Intelligent Systems,1,A,monday,Digital Marketing,Aisha Siraj,AB3-230,11:30,12:30
+Robotics & Intelligent Systems,1,A,tuesday,Digital Marketing,Aisha Siraj,AB2-Hall-218-A,11:30,12:30
+Robotics & Intelligent Systems,1,A,wednesday,Programming Fundamentals,Mohammad Haleem,AB2-Hall-218-A,08:30,09:30
+Robotics & Intelligent Systems,1,A,wednesday,Programming Fundamentals,Mohammad Haleem,AB2-Hall-218-A,10:30,11:30
+Robotics & Intelligent Systems,1,A,wednesday,Programming Fundamentals,Mohammad Haleem,STC-Room-108,11:30,12:30
+Robotics & Intelligent Systems,1,A,friday,Digital Marketing,Aisha Siraj,AB2 Hall-217A,09:30,10:30
+Robotics & Intelligent Systems,1,B,monday,Programming Fundamentals,Mohammad Haleem,AB3-010,12:30,13:30
+Robotics & Intelligent Systems,1,B,monday,Programming Fundamentals,Mohammad Haleem,AB3-230,13:30,14:30
+Robotics & Intelligent Systems,1,B,tuesday,Digital Marketing,Aisha Siraj,STC-Room-108,09:30,10:30
+Robotics & Intelligent Systems,1,B,tuesday,Programming Fundamentals,Mohammad Haleem,LAB AB3-01/3,11:30,14:30
+Robotics & Intelligent Systems,1,B,wednesday,Programming Fundamentals,Mohammad Haleem,STC-Room-108,09:30,10:30
+Robotics & Intelligent Systems,1,B,wednesday,Digital Marketing,Aisha Siraj,AB3-126,10:30,11:30
+Robotics & Intelligent Systems,1,B,friday,Digital Marketing,Aisha Siraj,STC-Room-108,08:30,09:30

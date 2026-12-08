@@ -1,0 +1,27 @@
+department,semester,section,day_of_week,subject_name,teacher_name,room_no,start_time,end_time
+Chemistry,5,A,monday,f-Block Elements and Magneto Chemistry (CHEM-304),Dr. Salma Shad,AB1-123,10:30,11:30
+Chemistry,5,A,monday,Electroanalytical Techniques (CHEM-305),Dr. Sadia Iram,AB1-124,11:30,12:30
+Chemistry,5,A,monday,Advanced Chemistry Lab-III (CHEM-439),Dr. Aliya Ibrar,Lab-134,12:30,15:30
+Chemistry,5,A,tuesday,Name Reactions (CHEM-303),Dr. Imad Ud Din,AB1-122,09:30,10:30
+Chemistry,5,A,tuesday,Thermodynamics (CHEM-306),Dr. Muzaffar Iqbal,AB1-122,10:30,11:30
+Chemistry,5,A,tuesday,Electroanalytical Techniques (CHEM-305),Dr. Sadia Iram,AB1-124,13:30,15:30
+Chemistry,5,A,wednesday,f-Block Elements and Magneto Chemistry (CHEM-304),Dr. Salma Shad,AB1-123,08:30,09:30
+Chemistry,5,A,wednesday,Name Reactions (CHEM-303),Dr. Imad Ud Din,AB1-123,10:30,11:30
+Chemistry,5,A,wednesday,Thermodynamics (CHEM-306),Dr. Muzaffar Iqbal,AB1-123,12:30,13:30
+Chemistry,5,A,thursday,Thermodynamics (CHEM-306),Dr. Muzaffar Iqbal,AB1-122,09:30,10:30
+Chemistry,5,A,thursday,Name Reactions (CHEM-303),Dr. Imad Ud Din,AB1-123,10:30,11:30
+Chemistry,5,A,thursday,f-Block Elements and Magneto Chemistry (CHEM-304),Dr. Salma Shad,AB1-123,11:30,12:30
+Chemistry,5,A,thursday,Electroanalytical Techniques (CHEM-305),Dr. Sadia Iram,AB1-124,12:30,13:30
+Chemistry,8,A,monday,f-Block Elements and Magneto Chemistry (CHEM-304),Dr. Salma Shad,AB1-123,10:30,11:30
+Chemistry,8,A,monday,Electroanalytical Techniques (CHEM-305),Dr. Sadia Iram,AB1-124,11:30,12:30
+Chemistry,8,A,monday,Advanced Chemistry Lab-III (CHEM-439),Dr. Aliya Ibrar,Lab-134,12:30,15:30
+Chemistry,8,A,tuesday,Name Reactions (CHEM-303),Dr. Imad Ud Din,AB1-122,09:30,10:30
+Chemistry,8,A,tuesday,Thermodynamics (CHEM-306),Dr. Muzaffar Iqbal,AB1-122,10:30,11:30
+Chemistry,8,A,tuesday,Electroanalytical Techniques (CHEM-305),Dr. Sadia Iram,AB1-124,13:30,15:30
+Chemistry,8,A,wednesday,f-Block Elements and Magneto Chemistry (CHEM-304),Dr. Salma Shad,AB1-123,08:30,09:30
+Chemistry,8,A,wednesday,Name Reactions (CHEM-303),Dr. Imad Ud Din,AB1-123,10:30,11:30
+Chemistry,8,A,wednesday,Thermodynamics (CHEM-306),Dr. Muzaffar Iqbal,AB1-123,12:30,13:30
+Chemistry,8,A,thursday,Thermodynamics (CHEM-306),Dr. Muzaffar Iqbal,AB1-122,09:30,10:30
+Chemistry,8,A,thursday,Name Reactions (CHEM-303),Dr. Imad Ud Din,AB1-123,10:30,11:30
+Chemistry,8,A,thursday,f-Block Elements and Magneto Chemistry (CHEM-304),Dr. Salma Shad,AB1-123,11:30,12:30
+Chemistry,8,A,thursday,Electroanalytical Techniques (CHEM-305),Dr. Sadia Iram,AB1-124,12:30,13:30

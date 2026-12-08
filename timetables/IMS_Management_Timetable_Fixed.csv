@@ -1,0 +1,415 @@
+department,semester,section,day_of_week,subject_name,teacher_name,room_no,start_time,end_time
+Business Administration,1,A,tuesday,Introduction to Business,Uzma Rashid,222,08:30,09:30
+Business Administration,1,A,tuesday,Principles of Management,Uzma Rashid,127,09:30,10:30
+Business Administration,1,A,monday,Introduction to Business,Uzma Rashid,222,10:30,11:30
+Business Administration,1,A,monday,Principles of Marketing,Sheraz Ahmed,224,12:30,13:30
+Business Administration,1,A,thursday,Introduction to Business,Uzma Rashid,222,13:30,14:30
+Business Administration,1,A,tuesday,Principles of Marketing,Sheraz Ahmed,131,14:30,15:30
+Business Administration,1,A,wednesday,Principles of Marketing,Sheraz Ahmed,226,14:30,15:30
+Business Administration,1,A,thursday,Principles of Management,Uzma Rashid,128,14:30,15:30
+Business Administration,1,A,wednesday,Principles of Management,Uzma Rashid,227,15:30,16:30
+Business Administration,1,B,monday,Introduction to Business,Ghazala Shabnum,131,10:30,11:30
+Business Administration,1,B,thursday,Introduction to Business,Ghazala Shabnum,223,10:30,11:30
+Business Administration,1,B,monday,Principles of Management,Uzma Rashid,223,11:30,12:30
+Business Administration,1,B,wednesday,Introduction to Business,Ghazala Shabnum,130,11:30,12:30
+Business Administration,1,B,thursday,Principles of Management,Uzma Rashid,226,11:30,12:30
+Business Administration,1,B,wednesday,Principles of Management,Uzma Rashid,127,12:30,13:30
+Business Administration,1,B,monday,Principles of Marketing,Sheraz Ahmed,223,14:30,15:30
+Business Administration,1,B,tuesday,Principles of Marketing,Sheraz Ahmed,226,15:30,16:30
+Business Administration,1,B,wednesday,Principles of Marketing,Sheraz Ahmed,130,15:30,16:30
+Business Administration,1,C,monday,Prin of Mgmt,Muhammad Tahir,132,08:30,09:30
+Business Administration,1,C,friday,Intro to Bus,Momina Qamar,226,08:30,09:30
+Business Administration,1,C,thursday,Prin of Mgmt,Muhammad Tahir,222,10:30,11:30
+Business Administration,1,C,wednesday,Prin of MKT,Syeda Anjum,132,11:30,12:30
+Business Administration,1,C,tuesday,Prin of Mgmt,Muhammad Tahir,222,13:30,14:30
+Business Administration,1,C,monday,Prin of MKT,Syeda Anjum,127,14:30,15:30
+Business Administration,1,C,thursday,Prin of MKT,Syeda Anjum,127,14:30,15:30
+Business Administration,1,C,monday,Intro to Bus,Momina Qamar,128,15:30,16:30
+Business Administration,1,C,thursday,Intro to Bus,Momina Qamar,128,15:30,16:30
+Business Administration,2,A,friday,Introduction to Business,Uzma Rashid,227,09:30,10:30
+Business Administration,2,A,tuesday,Introduction to Business,Uzma Rashid,127,10:30,11:30
+Business Administration,2,A,wednesday,Introduction to Business,Uzma Rashid,226,13:30,14:30
+Business Administration,3,A,monday,Principles of Marketing,Raja Ahmed Jamil,227,08:30,09:30
+Business Administration,3,A,tuesday,Human Resource Management,Mahfooz Ali,130,08:30,09:30
+Business Administration,3,A,wednesday,Business Communication,Sana shehzadi,127,08:30,09:30
+Business Administration,3,A,friday,Business Communication,Sana shehzadi,227,08:30,09:30
+Business Administration,3,A,monday,Micro Economics,Sana Fatma,127,09:30,10:30
+Business Administration,3,A,tuesday,Micro Economics,Sana Fatma,130,09:30,10:30
+Business Administration,3,A,wednesday,Financial Accounting,Saira Ishfaq,223,09:30,10:30
+Business Administration,3,A,friday,Principles of Marketing,Raja Ahmed Jamil,226,09:30,10:30
+Business Administration,3,A,monday,Human Resource Management,Mahfooz Ali,227,10:30,11:30
+Business Administration,3,A,tuesday,Principles of Marketing,Raja Ahmed Jamil,128,10:30,11:30
+Business Administration,3,A,wednesday,Human Resource Management,Mahfooz Ali,227,10:30,11:30
+Business Administration,3,A,friday,Micro Economics,Sana Fatma,223,10:30,11:30
+Business Administration,3,A,monday,Business Communication,Sana shehzadi,127,11:30,12:30
+Business Administration,3,A,tuesday,Financial Accounting,Saira Ishfaq,223,11:30,12:30
+Business Administration,3,A,monday,Financial Accounting,Saira Ishfaq,127,12:30,13:30
+Business Administration,3,B,tuesday,Human Resource Management,Muhammad Ali,227,08:30,09:30
+Business Administration,3,B,friday,Human Resource Management,Muhammad Ali,128,08:30,09:30
+Business Administration,3,B,thursday,Micro Economics,Sana Fatma,132,10:30,11:30
+Business Administration,3,B,tuesday,Principles of Marketing,Raja Ahmed Jamil,128,11:30,12:30
+Business Administration,3,B,friday,Micro Economics,Sana Fatma,132,11:30,12:30
+Business Administration,3,B,wednesday,Financial Accounting,Saira Ishfaq,224,12:30,13:30
+Business Administration,3,B,thursday,Financial Accounting,Saira Ishfaq,227,12:30,13:30
+Business Administration,3,B,tuesday,Business Communication,Sana shehzadi,128,13:30,14:30
+Business Administration,3,B,wednesday,Business Communication,Sana shehzadi,227,13:30,14:30
+Business Administration,3,B,friday,Principles of Marketing,Raja Ahmed Jamil,227,13:30,14:30
+Business Administration,3,B,thursday,Principles of Marketing,Raja Ahmed Jamil,227,14:30,15:30
+Business Administration,3,B,friday,Business Communication,Sana shehzadi,224,14:30,15:30
+Business Administration,3,B,monday,Financial Accounting,Saira Ishfaq,127,15:30,16:30
+Business Administration,3,B,wednesday,Micro Economics,Sana Fatma,132,15:30,16:30
+Business Administration,3,B,thursday,Human Resource Management,Muhammad Ali,131,15:30,16:30
+Business Administration,5,A,tuesday,Financial Management,Sarfraz Tanver,226,08:30,09:30
+Business Administration,5,A,wednesday,Organizational Behaviors,Atiq Khattak,226,10:30,11:30
+Business Administration,5,A,thursday,Financial Management,Sarfraz Tanver,227,10:30,11:30
+Business Administration,5,A,tuesday,Organizational Behaviors,Atiq Khattak,226,11:30,12:30
+Business Administration,5,A,monday,Business Law,Syed Touseef,130,12:30,13:30
+Business Administration,5,A,tuesday,Business Ethics,Qazi Shujaat,128,12:30,13:30
+Business Administration,5,A,wednesday,Financial Management,Sarfraz Tanver,128,12:30,13:30
+Business Administration,5,A,thursday,Business Ethics,Qazi Shujaat,128,12:30,13:30
+Business Administration,5,A,monday,Organizational Behaviors,Atiq Khattak,226,13:30,14:30
+Business Administration,5,A,tuesday,Business Law,Syed Touseef,127,13:30,14:30
+Business Administration,5,A,wednesday,Business Ethics,Qazi Shujaat,130,13:30,14:30
+Business Administration,5,A,thursday,Business Law,Syed Touseef,227,13:30,14:30
+Business Administration,5,B,tuesday,Organizational Behaviors,Atiq Khattak,227,10:30,11:30
+Business Administration,5,B,tuesday,Business Ethics,Qazi Shujaat,227,11:30,12:30
+Business Administration,5,B,wednesday,Organizational Behaviors,Atiq Khattak,223,11:30,12:30
+Business Administration,5,B,thursday,Business Ethics,Qazi Shujaat,127,11:30,12:30
+Business Administration,5,B,monday,Organizational Behaviors,Atiq Khattak,227,12:30,13:30
+Business Administration,5,B,tuesday,Business Law,Syed Touseef,131,12:30,13:30
+Business Administration,5,B,wednesday,Business Ethics,Qazi Shujaat,131,12:30,13:30
+Business Administration,5,B,thursday,Business Law,Syed Touseef,224,12:30,13:30
+Business Administration,5,B,monday,Business Law,Syed Touseef,223,13:30,14:30
+Business Administration,5,B,tuesday,Financial Management,Sarfraz Tanver,227,13:30,14:30
+Business Administration,5,B,wednesday,Financial Management,Sarfraz Tanver,131,13:30,14:30
+Business Administration,5,B,thursday,Financial Management,Sarfraz Tanver,127,13:30,14:30
+Business Administration,5,MKT,monday,Marketing Research,Shahzad Khan,227,14:30,15:30
+Business Administration,5,MKT,tuesday,Marketing Research,Shahzad Khan,227,14:30,15:30
+Business Administration,5,MKT,wednesday,Marketing Research,Shahzad Khan,227,14:30,15:30
+Business Administration,5,FIN,monday,Financial Institutions & Markets,Zia ur Rehman,222,14:30,15:30
+Business Administration,5,FIN,tuesday,Financial Institutions & Markets,Zia ur Rehman,130,14:30,15:30
+Business Administration,5,FIN,wednesday,Financial Institutions & Markets,Zia ur Rehman,222,14:30,15:30
+Business Administration,5,HRM,monday,HRD,Syed Touseef,131,14:30,15:30
+Business Administration,5,HRM,tuesday,HRD,Syed Touseef,128,14:30,15:30
+Business Administration,5,HRM,thursday,HRD,Syed Touseef,222,14:30,15:30
+Business Administration,6,A,monday,Supply Chain Elective,Kamran Azam,130,08:30,09:30
+Business Administration,6,A,tuesday,Advance HRM,Tariq Iqbal Khan,224,08:30,09:30
+Business Administration,6,A,wednesday,Supply Chain Elective,Kamran Azam,128,08:30,09:30
+Business Administration,6,A,thursday,Pakistan Economy,Naqibullah,227,08:30,09:30
+Business Administration,6,A,friday,Consumer Behavior,Raja Ahmed Jamil,223,08:30,09:30
+Business Administration,6,A,monday,Advance HRM,Tariq Iqbal Khan,128,09:30,10:30
+Business Administration,6,A,tuesday,Operations Management,Muhammad Ali,227,09:30,10:30
+Business Administration,6,A,wednesday,Corporate Finance,Sarfraz Tanver,131,09:30,10:30
+Business Administration,6,A,friday,Advance HRM,Tariq Iqbal Khan,131,09:30,10:30
+Business Administration,6,A,monday,Operations Management,Muhammad Ali,130,11:30,12:30
+Business Administration,6,A,tuesday,Corporate Finance,Sarfraz Tanver,127,11:30,12:30
+Business Administration,6,A,wednesday,Pakistan Economy,Naqibullah,131,11:30,12:30
+Business Administration,6,A,thursday,Supply Chain Elective,Kamran Azam,223,11:30,12:30
+Business Administration,6,A,friday,Pakistan Economy,Naqibullah,226,11:30,12:30
+Business Administration,6,A,monday,Consumer Behavior,Raja Ahmed Jamil,131,12:30,13:30
+Business Administration,6,A,tuesday,Business Research Methods,Atiq Khattak,227,12:30,13:30
+Business Administration,6,A,wednesday,Business Research Methods,Atiq Khattak,227,12:30,13:30
+Business Administration,6,A,thursday,Operations Management,Muhammad Ali,223,12:30,13:30
+Business Administration,6,A,monday,Corporate Finance,Sarfraz Tanver,131,13:30,14:30
+Business Administration,6,A,tuesday,Business Research Methods,Atiq Khattak,TBA,13:30,14:30
+Business Administration,6,A,thursday,Consumer Behavior,Raja Ahmed Jamil,223,13:30,14:30
+Business Administration,7,A,monday,International Business Management,Muhammad Ali,128,08:30,09:30
+Business Administration,7,A,tuesday,Corporate Governance,Shiraz Khan,128,08:30,09:30
+Business Administration,7,A,wednesday,Small & medium enterprises (SMEs),Momina Qamar,223,08:30,09:30
+Business Administration,7,A,thursday,International Business Management,Muhammad Ali,224,08:30,09:30
+Business Administration,7,A,monday,Corporate Governance,Shiraz Khan,131,09:30,10:30
+Business Administration,7,A,tuesday,Small & medium enterprises (SMEs),Momina Qamar,224,09:30,10:30
+Business Administration,7,A,wednesday,International Business Management,Muhammad Ali,130,09:30,10:30
+Business Administration,7,A,thursday,HRD,Syed Touseef,132,09:30,10:30
+Business Administration,7,A,monday,E-Commerce,Rafiq Khuhro,226,10:30,11:30
+Business Administration,7,A,tuesday,E-Commerce,Rafiq Khuhro,223,10:30,11:30
+Business Administration,7,A,wednesday,Corporate Governance,Shiraz Khan,128,10:30,11:30
+Business Administration,7,A,thursday,Small & medium enterprises (SMEs),Momina Qamar,130,10:30,11:30
+Business Administration,7,A,monday,HRD,Syed Touseef,132,11:30,12:30
+Business Administration,7,A,tuesday,HRD,Syed Touseef,132,11:30,12:30
+Business Administration,7,A,wednesday,FRM,Asad Khan,224,11:30,12:30
+Business Administration,7,A,thursday,FRM,Asad Khan,224,11:30,12:30
+Business Administration,7,A,tuesday,FRM,Asad Khan,223,12:30,13:30
+Business Administration,7,A,thursday,E-Commerce,Rafiq Khuhro,131,12:30,13:30
+Public Administration & Governance,1,A,thursday,Introduction to Public Administration,Muhammad Tahir,131,08:30,09:30
+Public Administration & Governance,1,A,thursday,Introduction to Management,Rafiq Khuhro,224,10:30,11:30
+Public Administration & Governance,1,A,friday,Introduction to Public Policy,Muhammad Tahir,127,13:30,14:30
+Public Administration & Governance,1,A,tuesday,Introduction to Public Administration,Muhammad Tahir,224,14:30,15:30
+Public Administration & Governance,1,A,wednesday,Introduction to Public Policy,Muhammad Tahir,128,14:30,15:30
+Public Administration & Governance,1,A,thursday,Introduction to Public Policy,Muhammad Tahir,223,14:30,15:30
+Public Administration & Governance,1,A,friday,Introduction to Public Administration,Muhammad Tahir,226,14:30,15:30
+Public Administration & Governance,1,A,tuesday,Introduction to Management,Rafiq Khuhro,224,15:30,16:30
+Public Administration & Governance,1,A,wednesday,Introduction to Management,Rafiq Khuhro,224,15:30,16:30
+Public Administration & Governance,3,A,thursday,Introduction to Public Administration,Muhammad Tahir,131,08:30,09:30
+Public Administration & Governance,3,A,thursday,Introduction to Political Science,Muhammad Tahir,224,09:30,10:30
+Public Administration & Governance,3,A,friday,Introduction to Political Science,Muhammad Tahir,128,09:30,10:30
+Public Administration & Governance,3,A,friday,Introduction to Financial Accounting,Momina Qamar,224,10:30,11:30
+Public Administration & Governance,3,A,friday,Communication and Interpersonal Skills,Syeda Anjum,223,11:30,12:30
+Public Administration & Governance,3,A,tuesday,Introduction to Statistics,Rakhshanda StatsDep,127,12:30,13:30
+Public Administration & Governance,3,A,thursday,Introduction to Financial Accounting,Momina Qamar,130,12:30,13:30
+Public Administration & Governance,3,A,monday,Introduction to Political Science,Muhammad Tahir,128,13:30,14:30
+Public Administration & Governance,3,A,tuesday,Introduction to Financial Accounting,Momina Qamar,131,13:30,14:30
+Public Administration & Governance,3,A,monday,Introduction to Statistics,Rakhshanda StatsDep,130,14:30,15:30
+Public Administration & Governance,3,A,tuesday,Introduction to Public Administration,Muhammad Tahir,224,14:30,15:30
+Public Administration & Governance,3,A,wednesday,Introduction to Statistics,Rakhshanda StatsDep,130,14:30,15:30
+Public Administration & Governance,3,A,friday,Introduction to Public Administration,Muhammad Tahir,226,14:30,15:30
+Public Administration & Governance,3,A,monday,Communication and Interpersonal Skills,Syeda Anjum,223,15:30,16:30
+Public Administration & Governance,3,A,wednesday,Communication and Interpersonal Skills,Syeda Anjum,131,15:30,16:30
+Public Administration & Governance,5,A,friday,Pak Economy,Muhammad Tahir,127,08:30,09:30
+Public Administration & Governance,5,A,tuesday,CIOPIP,Muhammad Tufail,128,09:30,10:30
+Public Administration & Governance,5,A,wednesday,CIOPIP,Muhammad Tufail,128,09:30,10:30
+Public Administration & Governance,5,A,thursday,Public Policy Analysis,Muhammad Tufail,131,09:30,10:30
+Public Administration & Governance,5,A,friday,Pri of Public Finanace,Muhammad Tahir,128,10:30,11:30
+Public Administration & Governance,5,A,tuesday,Public Policy Analysis,Muhammad Tufail,130,11:30,12:30
+Public Administration & Governance,5,A,wednesday,Public Policy Analysis,Muhammad Tufail,227,11:30,12:30
+Public Administration & Governance,5,A,thursday,CIOPIP,Muhammad Tufail,227,11:30,12:30
+Public Administration & Governance,5,A,tuesday,Pak Economy,Muhammad Tahir,130,12:30,13:30
+Public Administration & Governance,5,A,thursday,Pak Economy,Muhammad Tahir,226,13:30,14:30
+Public Administration & Governance,5,A,monday,Pri of Public Finanace,Muhammad Tahir,128,14:30,15:30
+Public Administration & Governance,5,A,wednesday,Research Methodology,Atiq Khattak,224,14:30,15:30
+Public Administration & Governance,5,A,monday,Research Methodology,Atiq Khattak,132,15:30,16:30
+Public Administration & Governance,5,A,tuesday,Research Methodology,Atiq Khattak,227,15:30,16:30
+Public Administration & Governance,5,A,wednesday,Pri of Public Finanace,Muhammad Tahir,226,15:30,16:30
+Public Administration & Governance,6,A,thursday,Change Management,Mahfooz Ali,226,08:30,09:30
+Public Administration & Governance,6,A,monday,Essential of Disaster Management,Kamran Azam,226,11:30,12:30
+Public Administration & Governance,6,A,friday,Managing public & Non-Profit Organizations,Muhammad Tahir,227,11:30,12:30
+Public Administration & Governance,6,A,wednesday,Managing public & Non-Profit Organizations,Muhammad Tahir,130,12:30,13:30
+Public Administration & Governance,6,A,monday,Change Management,Mahfooz Ali,130,13:30,14:30
+Public Administration & Governance,6,A,wednesday,International Relations,Aisha,223,13:30,14:30
+Public Administration & Governance,6,A,thursday,Essential of Disaster Management,Kamran Azam,128,13:30,14:30
+Public Administration & Governance,6,A,friday,International Relations,Aisha,226,13:30,14:30
+Public Administration & Governance,6,A,wednesday,Essential of Disaster Management,Kamran Azam,131,14:30,15:30
+Public Administration & Governance,6,A,friday,Change Management,Mahfooz Ali,223,14:30,15:30
+Public Administration & Governance,6,A,monday,Managing public & Non-Profit Organizations,Muhammad Tahir,227,15:30,16:30
+Public Administration & Governance,6,A,thursday,International Relations,Aisha,224,15:30,16:30
+Business Analytics,1,A,friday,Introduction to Management,Uzma Rashid,227,10:30,11:30
+Business Analytics,1,A,monday,Introduction to Business Analytics,Sharifullah jan,224,13:30,14:30
+Business Analytics,1,A,monday,Introduction to Management,Uzma Rashid,224,14:30,15:30
+Business Analytics,1,A,wednesday,Principles of Marketing,Rafiq Khuhro,127,14:30,15:30
+Business Analytics,1,A,thursday,Principles of Marketing,Rafiq Khuhro,131,14:30,15:30
+Business Analytics,1,A,monday,Principles of Marketing,Rafiq Khuhro,226,15:30,16:30
+Business Analytics,1,A,tuesday,Introduction to Management,Uzma Rashid,128,15:30,16:30
+Business Analytics,1,A,wednesday,Introduction to Business Analytics,Sharifullah jan,127,15:30,16:30
+Business Analytics,1,A,thursday,Introduction to Business Analytics,Sharifullah jan,127,15:30,16:30
+Business Analytics,4,A,monday,Analytics in Python,Tariq Akbar,223,08:30,09:30
+Business Analytics,4,A,tuesday,Analytics in Python,Tariq Akbar,223,08:30,09:30
+Business Analytics,4,A,wednesday,Int Data BMgmt System,Zoha Ilyas,222,08:30,09:30
+Business Analytics,4,A,friday,Management Information System,Tariq Akbar,131,08:30,09:30
+Business Analytics,4,A,monday,Management Information System,Tariq Akbar,227,09:30,10:30
+Business Analytics,4,A,tuesday,Int Data BMgmt System,Zoha Ilyas,222,09:30,10:30
+Business Analytics,4,A,wednesday,Human Resource Management,Mahfooz Ali,224,09:30,10:30
+Business Analytics,4,A,friday,Analytics in Python,Tariq Akbar,224,09:30,10:30
+Business Analytics,4,A,monday,Int Data BMgmt System,Zoha Ilyas,132,10:30,11:30
+Business Analytics,4,A,tuesday,Business Finance,Asad Khan,132,10:30,11:30
+Business Analytics,4,A,wednesday,Management Information System,Tariq Akbar,223,10:30,11:30
+Business Analytics,4,A,friday,Business Finance,Asad Khan,131,10:30,11:30
+Business Analytics,4,A,monday,Human Resource Management,Mahfooz Ali,227,11:30,12:30
+Business Analytics,4,A,friday,Human Resource Management,Mahfooz Ali,130,11:30,12:30
+Business Analytics,4,A,monday,Business Finance,Asad Khan,132,12:30,13:30
+Accounting & Finance,1,A,monday,Introduction to Business,Ghazala Shabnum,127,08:30,09:30
+Accounting & Finance,1,A,wednesday,Introduction to Management,Muhammad Ali,226,08:30,09:30
+Accounting & Finance,1,A,monday,Introduction to Management,Muhammad Ali,223,09:30,10:30
+Accounting & Finance,1,A,thursday,Financial Accounting- I,Atif Atique,222,09:30,10:30
+Accounting & Finance,1,A,tuesday,Introduction to Business,Ghazala Shabnum,226,10:30,11:30
+Accounting & Finance,1,A,friday,Financial Accounting- I,Atif Atique,132,10:30,11:30
+Accounting & Finance,1,A,monday,Financial Accounting- I,Atif Atique,222,11:30,12:30
+Accounting & Finance,1,A,thursday,Introduction to Business,Ghazala Shabnum,130,11:30,12:30
+Accounting & Finance,1,A,friday,Introduction to Management,Muhammad Ali,128,11:30,12:30
+Accounting & Finance,1,B,tuesday,Introduction to Business,Ghazala Shabnum,223,09:30,10:30
+Accounting & Finance,1,B,wednesday,Introduction to Business,Ghazala Shabnum,127,09:30,10:30
+Accounting & Finance,1,B,thursday,Introduction to Business,Ghazala Shabnum,227,09:30,10:30
+Accounting & Finance,1,B,friday,Financial Accounting,Atif Atique,130,09:30,10:30
+Accounting & Finance,1,B,monday,Introduction to Management,Muhammad Ali,224,10:30,11:30
+Accounting & Finance,1,B,tuesday,Financial Accounting,Atif Atique,130,10:30,11:30
+Accounting & Finance,1,B,wednesday,Introduction to Management,Muhammad Ali,131,10:30,11:30
+Accounting & Finance,1,B,thursday,Financial Accounting,Atif Atique,226,10:30,11:30
+Accounting & Finance,1,B,friday,Introduction to Management,Muhammad Ali,127,10:30,11:30
+Accounting & Finance,3,A,monday,Business Economics,Sana Fatma,224,08:30,09:30
+Accounting & Finance,3,A,tuesday,Financial Accounting I,Atif Atique,131,08:30,09:30
+Accounting & Finance,3,A,wednesday,Business Law and Practice,Aisha,224,08:30,09:30
+Accounting & Finance,3,A,thursday,Business Economics,Sana Fatma,130,08:30,09:30
+Accounting & Finance,3,A,friday,Business Economics,Sana Fatma,224,08:30,09:30
+Accounting & Finance,3,A,monday,Foundations of Business Finance,Asad Khan,130,09:30,10:30
+Accounting & Finance,3,A,tuesday,Foundations of Business Finance,Asad Khan,132,09:30,10:30
+Accounting & Finance,3,A,wednesday,Foundations of Business Finance,Asad Khan,132,09:30,10:30
+Accounting & Finance,3,A,thursday,Foundations of Business Finance,Asad Khan,223,09:30,10:30
+Accounting & Finance,3,A,friday,Foundations of Business Finance,Asad Khan,132,09:30,10:30
+Accounting & Finance,3,A,monday,Financial Accounting I,Atif Atique,128,10:30,11:30
+Accounting & Finance,3,A,tuesday,Business Law and Practice,Aisha,224,10:30,11:30
+Accounting & Finance,3,A,wednesday,Financial Accounting I,Atif Atique,130,10:30,11:30
+Accounting & Finance,3,A,thursday,Global Business Management,Qazi Shujaat,128,10:30,11:30
+Accounting & Finance,3,A,friday,Global Business Management,Qazi Shujaat,226,10:30,11:30
+Accounting & Finance,3,A,tuesday,Foundations of Business Finance,Asad Khan,224,11:30,12:30
+Accounting & Finance,3,A,wednesday,Global Business Management,Qazi Shujaat,226,11:30,12:30
+Accounting & Finance,3,A,friday,Business Law and Practice,Aisha,224,11:30,12:30
+Accounting & Finance,3,B,monday,Foundations of Business Finance,Asad Khan,130,09:30,10:30
+Accounting & Finance,3,B,thursday,Foundations of Business Finance,Asad Khan,223,09:30,10:30
+Accounting & Finance,3,B,friday,Business Economics,Sana Fatma,223,09:30,10:30
+Accounting & Finance,3,B,tuesday,Foundations of Business Finance,Asad Khan,224,11:30,12:30
+Accounting & Finance,3,B,friday,Global Business Management,Qazi Shujaat,131,11:30,12:30
+Accounting & Finance,3,B,monday,Business Law and Practice,Aisha,128,12:30,13:30
+Accounting & Finance,3,B,monday,Financial Accounting I,Atif Atique,127,13:30,14:30
+Accounting & Finance,3,B,tuesday,Business Economics,Sana Fatma,130,13:30,14:30
+Accounting & Finance,3,B,wednesday,Financial Accounting I,Atif Atique,224,13:30,14:30
+Accounting & Finance,3,B,thursday,Global Business Management,Qazi Shujaat,131,13:30,14:30
+Accounting & Finance,3,B,friday,Financial Accounting I,Atif Atique,128,13:30,14:30
+Accounting & Finance,3,B,tuesday,Global Business Management,Qazi Shujaat,127,14:30,15:30
+Accounting & Finance,3,B,friday,Business Law and Practice,Aisha,130,14:30,15:30
+Accounting & Finance,3,B,tuesday,Business Law and Practice,Aisha,127,15:30,16:30
+Accounting & Finance,3,B,thursday,Business Economics,Sana Fatma,130,15:30,16:30
+Accounting & Finance,5,A,monday,Inter Fin Accunting,Atif Atique,131,08:30,09:30
+Accounting & Finance,5,A,wednesday,Inter Fin Accunting,Atif Atique,130,08:30,09:30
+Accounting & Finance,5,A,thursday,Corporate Finance,Sarfraz Tanver,127,08:30,09:30
+Accounting & Finance,5,A,friday,Inter Fin Accunting,Atif Atique,130,08:30,09:30
+Accounting & Finance,5,A,monday,Business Research Methods,Kamran Azam,224,09:30,10:30
+Accounting & Finance,5,A,wednesday,Business Research Methods,Kamran Azam,226,09:30,10:30
+Accounting & Finance,5,A,thursday,Business Research Methods,Kamran Azam,130,09:30,10:30
+Accounting & Finance,5,A,friday,Business Law,Syed Touseef,127,09:30,10:30
+Accounting & Finance,5,A,monday,Business Law,Syed Touseef,223,10:30,11:30
+Accounting & Finance,5,A,wednesday,Management Accounting,Sheraz Ahmed,224,10:30,11:30
+Accounting & Finance,5,A,thursday,Management Accounting,Sheraz Ahmed,131,10:30,11:30
+Accounting & Finance,5,A,friday,Management Accounting,Sheraz Ahmed,130,10:30,11:30
+Accounting & Finance,5,A,monday,Corporate Finance,Sarfraz Tanver,131,11:30,12:30
+Accounting & Finance,5,A,wednesday,Corporate Finance,Sarfraz Tanver,128,11:30,12:30
+Accounting & Finance,5,A,thursday,Business Law,Syed Touseef,128,11:30,12:30
+Accounting & Finance,7,A,monday,App Accounting,Shiraz Khan,226,08:30,09:30
+Accounting & Finance,7,A,tuesday,Taxation,Sharifullah jan,127,08:30,09:30
+Accounting & Finance,7,A,wednesday,Investment Analysis,Sarfraz Tanver,131,08:30,09:30
+Accounting & Finance,7,A,thursday,App Accounting,Shiraz Khan,223,08:30,09:30
+Accounting & Finance,7,A,monday,Intermediate Financial Accounting,Atif Atique,226,09:30,10:30
+Accounting & Finance,7,A,tuesday,Investment Analysis,Sarfraz Tanver,226,09:30,10:30
+Accounting & Finance,7,A,wednesday,Taxation,Sharifullah jan,227,09:30,10:30
+Accounting & Finance,7,A,thursday,International Finance,Zia ur Rehman,128,09:30,10:30
+Accounting & Finance,7,A,monday,International Finance,Zia ur Rehman,130,10:30,11:30
+Accounting & Finance,7,A,tuesday,App Accounting,Shiraz Khan,131,10:30,11:30
+Accounting & Finance,7,A,wednesday,International Finance,Zia ur Rehman,127,10:30,11:30
+Accounting & Finance,7,A,thursday,Taxation,Sharifullah jan,127,10:30,11:30
+Accounting & Finance,7,A,tuesday,Intermediate Financial Accounting,Atif Atique,131,11:30,12:30
+Accounting & Finance,7,A,wednesday,Intermediate Financial Accounting,Atif Atique,127,11:30,12:30
+Accounting & Finance,7,A,thursday,Investment Analysis,Sarfraz Tanver,131,11:30,12:30
+Banking & Finance,4,A,thursday,Advance Business Taxation and Optimization,Sharifullah jan,128,08:30,09:30
+Banking & Finance,4,A,friday,Auditing,Malik Usman,132,08:30,09:30
+Banking & Finance,4,A,thursday,Financial Reporting and Accounting Software,Momina Qamar,127,09:30,10:30
+Banking & Finance,4,A,monday,Management Accounting,Sheraz Ahmed,224,11:30,12:30
+Banking & Finance,4,A,wednesday,Auditing,Malik Usman,222,11:30,12:30
+Banking & Finance,4,A,thursday,Auditing,Malik Usman,132,11:30,12:30
+Banking & Finance,4,A,friday,Financial Reporting and Accounting Software,Momina Qamar,127,11:30,12:30
+Banking & Finance,4,A,monday,Advance Business Taxation and Optimization,Sharifullah jan,223,12:30,13:30
+Banking & Finance,4,A,wednesday,Microeconomics,Zia ur Rehman,223,12:30,13:30
+Banking & Finance,4,A,thursday,Management Accounting,Sheraz Ahmed,127,12:30,13:30
+Banking & Finance,4,A,monday,Microeconomics,Zia ur Rehman,227,13:30,14:30
+Banking & Finance,4,A,tuesday,Advance Business Taxation and Optimization,Sharifullah jan,226,13:30,14:30
+Banking & Finance,4,A,wednesday,Financial Reporting and Accounting Software,Momina Qamar,128,13:30,14:30
+Banking & Finance,4,A,thursday,Microeconomics,Zia ur Rehman,130,13:30,14:30
+Banking & Finance,4,A,friday,Management Accounting,Sheraz Ahmed,223,13:30,14:30
+Banking & Finance,6,A,tuesday,Financial Derivatives & Risk Management,Saira Ishfaq,131,09:30,10:30
+Banking & Finance,6,A,monday,Behavioral Finance,Saira Ishfaq,127,10:30,11:30
+Banking & Finance,6,A,tuesday,Taxation,Malik Usman,226,12:30,13:30
+Banking & Finance,6,A,tuesday,Behavioral Finance,Saira Ishfaq,223,13:30,14:30
+Banking & Finance,6,A,friday,Business Communication,Sana shehzadi,224,13:30,14:30
+Banking & Finance,6,A,monday,Financial Derivatives & Risk Management,Saira Ishfaq,226,14:30,15:30
+Banking & Finance,6,A,tuesday,International Business Management,Muhammad Ali,223,14:30,15:30
+Banking & Finance,6,A,wednesday,International Business Management,Muhammad Ali,223,14:30,15:30
+Banking & Finance,6,A,thursday,Financial Derivatives & Risk Management,Saira Ishfaq,130,14:30,15:30
+Banking & Finance,6,A,friday,Taxation,Malik Usman,227,14:30,15:30
+Banking & Finance,6,A,monday,Taxation,Malik Usman,130,15:30,16:30
+Banking & Finance,6,A,tuesday,Business Communication,Sana shehzadi,223,15:30,16:30
+Banking & Finance,6,A,wednesday,Business Communication,Sana shehzadi,128,15:30,16:30
+Banking & Finance,6,A,thursday,Behavioral Finance,Saira Ishfaq,226,15:30,16:30
+Banking & Finance,6,A,friday,International Business Management,Muhammad Ali,130,15:30,16:30
+Banking & Finance,8,A,wednesday,Project Management,Ghazala Shabnum,227,08:30,09:30
+Banking & Finance,8,A,tuesday,Project Management,Ghazala Shabnum,224,12:30,13:30
+Banking & Finance,8,A,thursday,Project Management,Ghazala Shabnum,226,12:30,13:30
+Banking & Finance,8,A,tuesday,Ban and Micro Finan,Asad Khan,224,13:30,14:30
+Banking & Finance,8,A,wednesday,E-Commerce & On-line Banking,Malik Usman,127,13:30,14:30
+Banking & Finance,8,A,thursday,E-Commerce & On-line Banking,Malik Usman,224,13:30,14:30
+Banking & Finance,8,A,friday,E-Commerce & On-line Banking,Malik Usman,131,13:30,14:30
+Banking & Finance,8,A,thursday,Adv Bus Tax,Sharifullah jan,224,14:30,15:30
+Banking & Finance,8,A,friday,Ban and Micro Finan,Asad Khan,128,14:30,15:30
+Banking & Finance,8,A,monday,Adv Bus Tax,Sharifullah jan,131,15:30,16:30
+Banking & Finance,8,A,tuesday,Adv Bus Tax,Sharifullah jan,131,15:30,16:30
+Banking & Finance,8,A,wednesday,Ban and Micro Finan,Asad Khan,223,15:30,16:30
+Tourism & Hospitality Management,1,A,wednesday,Foundation II: Pakistan – Toursit Destination,Rafiq Khuhro,132,10:30,11:30
+Tourism & Hospitality Management,1,A,thursday,Introduction to Management,Rafiq Khuhro,224,10:30,11:30
+Tourism & Hospitality Management,1,A,tuesday,Foundation II: Pakistan – Toursit Destination,Rafiq Khuhro,132,12:30,13:30
+Tourism & Hospitality Management,1,A,wednesday,Foundation I: Introduction to tourism Hospatality,Sheraz Ahmed,226,12:30,13:30
+Tourism & Hospitality Management,1,A,thursday,Foundation I Introduction to tourism Hospatality,Sheraz Ahmed,226,14:30,15:30
+Tourism & Hospitality Management,1,A,monday,Foundation I Introduction to tourism Hospatality,Sheraz Ahmed,224,15:30,16:30
+Tourism & Hospitality Management,1,A,tuesday,Introduction to Management,Rafiq Khuhro,224,15:30,16:30
+Tourism & Hospitality Management,1,A,wednesday,Introduction to Management,Rafiq Khuhro,224,15:30,16:30
+Tourism & Hospitality Management,1,A,thursday,Foundation II: Pakistan – Toursit Destination,Rafiq Khuhro,223,15:30,16:30
+Tourism & Hospitality Management,3,A,monday,Introduction to Archelogy,Tariq Khan,222,08:30,09:30
+Tourism & Hospitality Management,3,A,tuesday,Introduction to Archelogy,Tariq Khan,132,08:30,09:30
+Tourism & Hospitality Management,3,A,wednesday,Foundation II: Pakistan – Toursit Destination,Rafiq Khuhro,132,10:30,11:30
+Tourism & Hospitality Management,3,A,monday,Micro Economics,Sana Fatma,226,12:30,13:30
+Tourism & Hospitality Management,3,A,tuesday,Foundation II: Pakistan – Toursit Destination,Rafiq Khuhro,132,12:30,13:30
+Tourism & Hospitality Management,3,A,wednesday,Foundation I: Introduction to tourism Hospatality,Sheraz Ahmed,226,12:30,13:30
+Tourism & Hospitality Management,3,A,wednesday,Introduction to Archelogy,Tariq Khan,132,13:30,14:30
+Tourism & Hospitality Management,3,A,friday,Business Communication,Sana shehzadi,224,13:30,14:30
+Tourism & Hospitality Management,3,A,tuesday,Micro Economics,Sana Fatma,226,14:30,15:30
+Tourism & Hospitality Management,3,A,thursday,Foundation I: Introduction to tourism Hospatality,Sheraz Ahmed,226,14:30,15:30
+Tourism & Hospitality Management,3,A,monday,Foundation I: Introduction to tourism Hospatality,Sheraz Ahmed,224,15:30,16:30
+Tourism & Hospitality Management,3,A,tuesday,Business Communication,Sana shehzadi,223,15:30,16:30
+Tourism & Hospitality Management,3,A,wednesday,Business Communication,Sana shehzadi,128,15:30,16:30
+Tourism & Hospitality Management,3,A,thursday,Foundation II: Pakistan – Toursit Destination,Rafiq Khuhro,223,15:30,16:30
+Tourism & Hospitality Management,3,A,friday,Micro Economics,Sana Fatma,131,15:30,16:30
+Tourism & Hospitality Management,5,A,monday,Consumer Behaviour,Raja Ahmed Jamil,132,09:30,10:30
+Tourism & Hospitality Management,5,A,thursday,Organizational Behavior,Atiq Khattak,201,09:30,10:30
+Tourism & Hospitality Management,5,A,wednesday,Tourism Planning and Development,Tariq Khan,222,10:30,11:30
+Tourism & Hospitality Management,5,A,monday,Accounting and Finance,Saira Ishfaq,128,11:30,12:30
+Tourism & Hospitality Management,5,A,friday,Global Business Management,Qazi Shujaat,132,12:30,13:30
+Tourism & Hospitality Management,5,A,monday,Tourism Planning and Development,Tariq Khan,132,13:30,14:30
+Tourism & Hospitality Management,5,A,wednesday,Organizational Behavior,Atiq Khattak,201,13:30,14:30
+Tourism & Hospitality Management,5,A,thursday,Accounting and Finance,Saira Ishfaq,132,13:30,14:30
+Tourism & Hospitality Management,5,A,monday,Organizational Behavior,Atiq Khattak,201,14:30,15:30
+Tourism & Hospitality Management,5,A,tuesday,Tourism Planning and Development,Tariq Khan,132,14:30,15:30
+Tourism & Hospitality Management,5,A,wednesday,Accounting and Finance,Saira Ishfaq,132,14:30,15:30
+Tourism & Hospitality Management,5,A,thursday,Global Business Management,Qazi Shujaat,132,14:30,15:30
+Tourism & Hospitality Management,5,A,friday,Consumer Behaviour,Raja Ahmed Jamil,132,14:30,15:30
+Tourism & Hospitality Management,5,A,tuesday,Global Business Management,Qazi Shujaat,130,15:30,16:30
+Tourism & Hospitality Management,5,A,thursday,Consumer Behaviour,Raja Ahmed Jamil,227,15:30,16:30
+Tourism & Hospitality Management,8,A,wednesday,Cul His of Pak,Munir Ahmed,132,08:30,09:30
+Tourism & Hospitality Management,8,A,thursday,Cul His of Pak,Munir Ahmed,222,08:30,09:30
+Tourism & Hospitality Management,8,A,friday,Cul His of Pak,Munir Ahmed,222,08:30,09:30
+Tourism & Hospitality Management,8,A,friday,Bus Maths Pak,Abdul Majid,222,09:30,10:30
+Tourism & Hospitality Management,8,A,thursday,Introduction to Management,Rafiq Khuhro,224,10:30,11:30
+Tourism & Hospitality Management,8,A,thursday,Bus Maths Pak,Abdul Majid,222,12:30,13:30
+Tourism & Hospitality Management,8,A,tuesday,Bus Maths Pak,Abdul Majid,222,14:30,15:30
+Tourism & Hospitality Management,8,A,tuesday,Introduction to Management,Rafiq Khuhro,224,15:30,16:30
+Tourism & Hospitality Management,8,A,wednesday,Introduction to Management,Rafiq Khuhro,224,15:30,16:30
+Management Sciences,2,NB,monday,Business Economics,Sana Fatma,224,08:30,09:30
+Management Sciences,2,NB,thursday,Business Economics,Sana Fatma,130,08:30,09:30
+Management Sciences,2,NB,friday,Business Economics,Sana Fatma,224,08:30,09:30
+Management Sciences,2,NB,thursday,Financial Accounting- I,Atif Atique,222,09:30,10:30
+Management Sciences,2,NB,thursday,Introduction to Management,Rafiq Khuhro,224,10:30,11:30
+Management Sciences,2,NB,friday,Financial Accounting- I,Atif Atique,132,10:30,11:30
+Management Sciences,2,NB,monday,Financial Accounting- I,Atif Atique,222,11:30,12:30
+Management Sciences,2,NB,tuesday,Principles of Marketing,Raja Ahmed Jamil,128,11:30,12:30
+Management Sciences,2,NB,tuesday,Introduction to Statistics,Rakhshanda StatsDep,127,12:30,13:30
+Management Sciences,2,NB,friday,Principles of Marketing,Raja Ahmed Jamil,227,13:30,14:30
+Management Sciences,2,NB,monday,Introduction to Statistics,Rakhshanda StatsDep,130,14:30,15:30
+Management Sciences,2,NB,wednesday,Introduction to Statistics,Rakhshanda StatsDep,130,14:30,15:30
+Management Sciences,2,NB,thursday,Principles of Marketing,Raja Ahmed Jamil,227,14:30,15:30
+Management Sciences,2,NB,tuesday,Introduction to Management,Rafiq Khuhro,224,15:30,16:30
+Management Sciences,2,NB,wednesday,Introduction to Management,Rafiq Khuhro,224,15:30,16:30
+Management Sciences,2,B,tuesday,Advances Marketing Research,Shahzad Khan,222,10:30,11:30
+Management Sciences,2,B,tuesday,Advances Marketing Research,Shahzad Khan,222,11:30,12:30
+Management Sciences,2,B,thursday,Strategic Marketing Management,Rafiq Khuhro,222,11:30,12:30
+Management Sciences,2,B,monday,Strategic Marketing Management,Rafiq Khuhro,222,12:30,13:30
+Management Sciences,2,B,tuesday,Advances Marketing Research,Shahzad Khan,222,12:30,13:30
+Management Sciences,2,B,wednesday,Strategic Marketing Management,Rafiq Khuhro,132,12:30,13:30
+Management Sciences,2,B,monday,Advance HRM,Tariq Iqbal Khan,222,13:30,14:30
+Management Sciences,2,B,monday,Advance HRM,Tariq Iqbal Khan,132,14:30,15:30
+Management Sciences,2,B,tuesday,Advance HRM,Tariq Iqbal Khan,132,15:30,16:30
+Management Sciences,3,B,monday,Seminar in Financial,Zia ur Rehman,222,09:30,10:30
+Management Sciences,3,B,wednesday,Issues InCor Govr,Kamran Jadoon,222,12:30,13:30
+Management Sciences,3,B,thursday,Issues InCor Govr,Kamran Jadoon,132,12:30,13:30
+Management Sciences,3,B,tuesday,Seminar in Financial,Zia ur Rehman,132,13:30,14:30
+Management Sciences,3,B,wednesday,Seminar in Financial,Zia ur Rehman,222,13:30,14:30
+Management Sciences,3,B,friday,Issues InCor Govr,Kamran Jadoon,222,14:30,15:30
+Management Sciences,1,MS,monday,B>Stast,Allied Stats,TBA,14:30,15:30
+Management Sciences,1,MS,tuesday,B>Stast,Allied Stats,TBA,14:30,15:30
+Management Sciences,1,MS,thursday,B>Stast,Allied Stats,TBA,15:30,16:30
+Business Administration,7,MKT,thursday,MKT Res,Shahzad Khan,201,10:30,11:30
+Business Administration,7,MKT,monday,MKT Res,Shahzad Khan,201,13:30,14:30
+Business Administration,7,MKT,tuesday,MKT Res,Shahzad Khan,201,15:30,16:30
