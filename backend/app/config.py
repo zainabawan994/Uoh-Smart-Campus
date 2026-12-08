@@ -50,8 +50,11 @@ class Settings(BaseSettings):
         """Cloud hosts give postgres:// or postgresql:// URLs; SQLAlchemy async needs the asyncpg driver."""
         for prefix in ("postgres://", "postgresql://"):
             if v.startswith(prefix):
-                return "postgresql+asyncpg://" + v[len(prefix):]
-        return v
+                v = "postgresql+asyncpg://" + v[len(prefix):]
+        # Neon and others add libpq options (sslmode, channel_binding) that asyncpg rejects; asyncpg spells it "ssl".
+        base, _, query = v.partition("?")
+        params = [q.replace("sslmode=", "ssl=", 1) for q in query.split("&") if q and not q.startswith("channel_binding=")]
+        return base + ("?" + "&".join(params) if params else "")
 
     @property
     def cors_origins_list(self) -> list[str]:
