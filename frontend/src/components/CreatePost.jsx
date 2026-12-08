@@ -73,8 +73,8 @@ export default function CreatePost({ onCreated }) {
             required value={content} onChange={(e) => setContent(e.target.value)} />
           {preview && (
             <div className="relative inline-block">
-              <img src={preview} alt="Selected upload" className="max-h-48 rounded-xl border border-white/10" />
-              <button type="button" onClick={clearImage} className="absolute top-2 right-2 rounded-md bg-[#18354f] p-1 text-white!" aria-label="Remove image">
+              <img src={preview} alt="Selected upload" className="max-h-48 rounded-xl border border-rule" />
+              <button type="button" onClick={clearImage} className="absolute top-2 right-2 rounded-md bg-navy p-1 text-on-navy" aria-label="Remove image">
                 <X className="h-4 w-4" />
               </button>
             </div>

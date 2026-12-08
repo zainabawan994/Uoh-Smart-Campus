@@ -56,3 +56,12 @@ export function initials(name = '') {
     .map((w) => w[0].toUpperCase())
     .join('')
 }
+
+// The class running now, or the next one today. Rows come sorted by start time ("HH:MM:SS").
+// On Sunday todayName() falls back to Monday, so Monday's first class is next.
+export function nextClass(rows, now = new Date()) {
+  if (now.getDay() === 0) return rows[0] ? { row: rows[0], now: false, today: false } : null
+  const clock = now.toTimeString().slice(0, 8)
+  const row = rows.find((r) => r.end_time > clock)
+  return row ? { row, now: row.start_time <= clock, today: true } : null
+}

@@ -12,10 +12,10 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
 from app.database import AsyncSessionLocal, close_db, init_db
-from app.routers import auth, cafe, chat, emergency, events, posts, timetable, users
+from app.routers import auth, cafe, emergency, events, posts, timetable, users
 from app.scraper import sync_events
 from app.security import RedactTokenFilter, ensure_first_admin, security_headers_middleware, staff_on_seed_passwords
-from app.ws_manager import chat_manager, emergency_manager
+from app.ws_manager import emergency_manager
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("uoh")
@@ -69,7 +69,7 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(
     title="UoH Smart Campus & Emergency Portal",
-    description="University of Haripur, KP, Pakistan: SOS alerts, social feed, live chat, timetable, cafeteria and events.",
+    description="University of Haripur, KP, Pakistan: SOS alerts, social feed, timetable, cafeteria and events.",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -86,9 +86,9 @@ app.add_middleware(
 Path(settings.UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
 app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_DIR), name="uploads")
 
-for module in (auth, users, emergency, posts, chat, timetable, cafe, events):
+for module in (auth, users, emergency, posts, timetable, cafe, events):
     app.include_router(module.router)
-for module in (emergency, chat, cafe):
+for module in (emergency, cafe):
     app.include_router(module.ws_router)
 
 
@@ -97,7 +97,6 @@ async def health():
     return {
         "status": "ok",
         "emergency_dashboards_connected": emergency_manager.count,
-        "chat_users_online": len(chat_manager.online_users()),
     }
 
 

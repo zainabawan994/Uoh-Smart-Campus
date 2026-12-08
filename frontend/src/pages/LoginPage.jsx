@@ -36,7 +36,7 @@ export default function LoginPage() {
     <AuthShell
       title="Sign in"
       subtitle="Use your University Registration ID (e.g. F23-0382) or email."
-      footer={<>New student? <Link to="/register" className="font-semibold text-[#18354f] underline-offset-2 hover:underline">Create an account</Link></>}
+      footer={<>New student? <Link to="/register" className="link">Create an account</Link></>}
     >
       <ErrorBanner message={error} />
       <form onSubmit={submit} className="space-y-4">
@@ -50,7 +50,7 @@ export default function LoginPage() {
           <PasswordInput id="password" autoComplete="current-password" required
             value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
-        <button className="btn btn-primary w-full py-2.5" disabled={busy}>
+        <button type="submit" className="btn btn-primary w-full" disabled={busy}>
           {busy ? <Spinner className="h-4 w-4" /> : <LogIn className="h-4 w-4" />} Sign in
         </button>
       </form>

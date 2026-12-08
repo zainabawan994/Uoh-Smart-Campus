@@ -43,7 +43,7 @@ export function errorMessage(err, fallback = 'Something went wrong. Please try a
         const msg = String(d.msg || '').replace(/^Value error, /, '')
         return field && field !== 'body' ? `${field}: ${msg}` : msg
       })
-      .join(' · ')
+      .join('; ')
   }
   if (err.response.status === 429) return 'Too many attempts. Please wait a minute and try again.'
   if (err.response.status >= 500) return 'Server error. Please try again in a moment.'

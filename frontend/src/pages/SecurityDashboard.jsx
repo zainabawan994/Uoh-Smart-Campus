@@ -16,8 +16,8 @@ const FILTERS = {
 function ConnectionPill({ status }) {
   const live = status === 'open'
   return (
-    <span className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
-      live ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300' : 'border-amber-500/30 bg-amber-500/10 text-amber-300'}`}>
+    <span className={`flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-semibold ${
+      live ? 'badge-ok' : 'badge-neutral'}`}>
       {live ? <Wifi className="h-3.5 w-3.5" /> : <WifiOff className="h-3.5 w-3.5" />}
       {live ? 'Live' : status === 'denied' ? 'Access denied' : 'Reconnecting…'}
     </span>
@@ -27,8 +27,8 @@ function ConnectionPill({ status }) {
 function Stat({ label, value, className }) {
   return (
     <div className="glass px-4 py-3">
-      <p className="text-xs tracking-wide text-slate-400 uppercase">{label}</p>
-      <p className={`text-2xl font-bold ${className}`}>{value}</p>
+      <p className="text-sm text-muted">{label}</p>
+      <p className={`mt-1 text-[1.728rem] leading-none font-bold tabular-nums ${className}`}>{value}</p>
     </div>
   )
 }
@@ -40,25 +40,25 @@ function AlertCard({ alert, selected, onSelect, onStatus, busy }) {
   return (
     <div
       onClick={() => onSelect(alert.id)}
-      className={`cursor-pointer rounded-2xl border p-4 transition ${
-        selected ? 'border-teal-400/50 bg-teal-400/10' : 'border-white/10 bg-slate-900/50 hover:bg-white/5'
-      } ${alert.status === 'active' ? 'shadow-lg shadow-red-900/30 ring-1 ring-red-500/40' : ''}`}
+      className={`cursor-pointer rounded-lg border p-4 transition-colors duration-[120ms] ${
+        selected ? 'border-accent bg-paper-2' : 'border-rule bg-paper hover:border-muted'
+      } ${alert.status === 'active' ? 'border-l-4 border-l-signal' : ''}`}
     >
       <div className="flex items-start gap-3">
-        <div className={`rounded-xl border p-2 ${type.className}`}><Icon className="h-5 w-5" /></div>
+        <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${alert.status === 'active' ? 'text-signal' : 'text-muted'}`} aria-hidden />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="font-semibold text-white">{type.label}</p>
+            <p className="font-semibold text-ink">{type.label}</p>
             <StatusBadge status={alert.status} />
-            <span className="ml-auto text-xs text-slate-400" title={formatDateTime(alert.created_at)}>{timeAgo(alert.created_at)}</span>
+            <span className="ml-auto text-xs text-muted" title={formatDateTime(alert.created_at)}>{timeAgo(alert.created_at)}</span>
           </div>
-          <p className="mt-1 text-sm text-slate-200">{alert.user.full_name} · <span className="font-mono">{alert.user.reg_no}</span></p>
-          <p className="text-xs text-slate-400">{alert.user.department}</p>
-          {alert.location_note && <p className="mt-2 flex items-start gap-1 text-sm text-amber-200"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />{alert.location_note}</p>}
-          <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-slate-400">
-            <span className="font-mono">{alert.latitude.toFixed(5)}, {alert.longitude.toFixed(5)}</span>
+          <p className="mt-1 text-sm text-ink">{alert.user.full_name}, <span className="tabular-nums">{alert.user.reg_no}</span></p>
+          <p className="text-xs text-muted">{alert.user.department}</p>
+          {alert.location_note && <p className="mt-2 flex items-start gap-1 text-sm text-ink"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />{alert.location_note}</p>}
+          <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted">
+            <span className="font-mono tabular-nums">{alert.latitude.toFixed(5)}, {alert.longitude.toFixed(5)}</span>
             <a href={mapsUrl} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}
-              className="flex items-center gap-1 text-teal-300 hover:underline">Directions <ExternalLink className="h-3 w-3" /></a>
+              className="link flex items-center gap-1">Directions <ExternalLink className="h-3 w-3" /></a>
             {alert.resolved_at && <span>Resolved {timeAgo(alert.resolved_at)}</span>}
           </div>
         </div>
@@ -66,11 +66,11 @@ function AlertCard({ alert, selected, onSelect, onStatus, busy }) {
       {alert.status !== 'resolved' && (
         <div className="mt-3 flex gap-2" onClick={(e) => e.stopPropagation()}>
           {alert.status === 'active' && (
-            <button className="btn flex-1 bg-amber-500 py-1.5 text-slate-950 hover:bg-amber-400" disabled={busy} onClick={() => onStatus(alert, 'dispatched')}>
+            <button type="button" className="btn btn-primary flex-1" disabled={busy} onClick={() => onStatus(alert, 'dispatched')}>
               <Truck className="h-4 w-4" /> Dispatch
             </button>
           )}
-          <button className="btn flex-1 bg-emerald-600 py-1.5 text-white hover:bg-emerald-500" disabled={busy} onClick={() => onStatus(alert, 'resolved')}>
+          <button type="button" className="btn btn-ghost flex-1" disabled={busy} onClick={() => onStatus(alert, 'resolved')}>
             <CheckCheck className="h-4 w-4" /> Resolve
           </button>
         </div>
@@ -136,31 +136,30 @@ export default function SecurityDashboard() {
   return (
     <div>
       <PageHeader
-        icon={Siren}
         title="Emergency Control Room"
         subtitle="Live SOS alerts from students across campus"
         actions={
           <>
             <ConnectionPill status={emergency.status} />
             {emergency.soundOn ? (
-              <button className="btn btn-ghost" onClick={emergency.disableSound}><BellRing className="h-4 w-4 text-emerald-300" /> Siren on</button>
+              <button type="button" className="btn btn-ghost" onClick={emergency.disableSound}><BellRing className="h-4 w-4" /> Siren on</button>
             ) : (
-              <button className="btn btn-danger animate-pulse" onClick={emergency.enableSound}><BellOff className="h-4 w-4" /> Enable siren</button>
+              <button type="button" className="btn btn-danger" onClick={emergency.enableSound}><BellOff className="h-4 w-4" /> Enable siren</button>
             )}
           </>
         }
       />
       {!emergency.soundOn && (
-        <p className="mb-4 text-sm text-amber-200/90">
+        <p className="mb-4 text-sm text-ink">
           Browsers block sound until you click. Press <b>Enable siren</b> once so new SOS alerts play an audio alarm.
         </p>
       )}
       <ErrorBanner message={error} onClose={() => setError(null)} />
 
       <div className="mb-4 grid grid-cols-3 gap-3">
-        <Stat label="Active" value={stats.active} className={stats.active ? 'text-red-400' : 'text-white'} />
-        <Stat label="Dispatched" value={stats.dispatched} className="text-amber-300" />
-        <Stat label="Resolved today" value={stats.resolvedToday} className="text-emerald-300" />
+        <Stat label="Active" value={stats.active} className={stats.active ? 'text-signal' : 'text-ink'} />
+        <Stat label="Dispatched" value={stats.dispatched} className="text-ink" />
+        <Stat label="Resolved today" value={stats.resolvedToday} className="text-ink" />
       </div>
 
       <div className="grid gap-4 xl:grid-cols-5">
@@ -170,9 +169,8 @@ export default function SecurityDashboard() {
         <div className="xl:col-span-2">
           <div className="mb-3 flex gap-2">
             {Object.entries(FILTERS).map(([key, f]) => (
-              <button key={key} onClick={() => setFilter(key)}
-                className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${filter === key ? 'border-[#dc2626] bg-[#dc2626] text-white!' : 'border-[#18354f]/20 bg-white! text-[#18354f] hover:border-[#18354f]/50'}`}>
-                {f.label} ({alerts.filter(f.test).length})
+              <button type="button" key={key} onClick={() => setFilter(key)} aria-pressed={filter === key} className="tab">
+                {f.label} <span className="tabular-nums">({alerts.filter(f.test).length})</span>
               </button>
             ))}
           </div>

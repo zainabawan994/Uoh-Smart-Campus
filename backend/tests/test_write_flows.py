@@ -3,13 +3,10 @@
 Run (backend must be running on 8001):  python -m tests.test_write_flows
 Leaves one RESOLVED test SOS alert behind, because alerts have no delete endpoint.
 """
-import asyncio
-import json
 import os
 import uuid
 
 import httpx
-import websockets
 
 BASE = os.environ.get("API", "http://127.0.0.1:8001")
 SEED = {"admin": ("A00-0001", "Admin@123"), "student": ("F23-0382", "Student@123"),
@@ -26,18 +23,6 @@ def ok(r, code=200):
     assert r.status_code == code, f"{r.request.method} {r.request.url.path} -> {r.status_code} {r.text[:200]}"
     return r.json() if r.content else None
 
-
-async def chat_roundtrip(token):
-    url = BASE.replace("http", "ws") + f"/ws/chat?token={token}"
-    async with websockets.connect(url) as ws:
-        assert json.loads(await ws.recv())["type"] == "history"
-        text = f"e2e test {uuid.uuid4().hex[:6]}"
-        await ws.send(json.dumps({"message": text}))
-        for _ in range(5):
-            msg = json.loads(await ws.recv())
-            if msg.get("message") == text:
-                return
-        raise AssertionError("chat message was not echoed back")
 
 
 def main():
@@ -60,9 +45,29 @@ def main():
         ok(c.post(f"/api/posts/{post['id']}/like", headers=H["student"][0]))
         com = ok(c.post(f"/api/posts/{post['id']}/comments", json={"comment_text": "hi"}, headers=H["student"][0]), 201)
         ok(c.post(f"/api/posts/{post['id']}/comments", json={"comment_text": "reply", "parent_id": com["id"]}, headers=H["admin"][0]), 201)
+        thread = ok(c.get(f"/api/posts/{post['id']}/comments", headers=H["student"][0]))
+        assert [x["comment_text"] for x in thread] == ["hi", "reply"] and thread[1]["parent_id"] == com["id"], thread
+        page = ok(c.get("/api/posts", params={"limit": 50}, headers=H["student"][0]))
+        mine = next(p for p in page if p["id"] == post["id"])
+        assert mine["comments_count"] == 2 and "comments" not in mine, mine
+        older = ok(c.get("/api/posts", params={"before": mine["created_at"], "limit": 50}, headers=H["student"][0]))
+        assert all(p["created_at"] < mine["created_at"] for p in older) and post["id"] not in {p["id"] for p in older}
         ok(c.post("/api/posts", data={"content": "x", "category": "announcement"}, headers=H["student"][0]), 403)
         ok(c.delete(f"/api/posts/{post['id']}", headers=H["student"][0]))
         print("feed post / like / comment / reply / delete: ok")
+
+        # A student's own timetable: class timetable by default, saved rows replace it, delete goes back.
+        S = H["student"][0]
+        assert ok(c.get("/api/timetable/mine", headers=S))["source"] == "class"
+        rows = [{"day_of_week": "monday", "subject_name": "My Lab", "teacher_name": "", "room_no": "", "start_time": "09:00", "end_time": "11:00"}]
+        ok(c.put("/api/timetable/mine", json=rows, headers=S))
+        mine = ok(c.get("/api/timetable/mine", params={"day": "Monday"}, headers=S))
+        assert mine["source"] == "personal" and [r["subject_name"] for r in mine["rows"]] == ["My Lab"], mine
+        ok(c.put("/api/timetable/mine", json=[{**rows[0], "end_time": "08:00"}], headers=S), 422)
+        ok(c.post("/api/timetable/mine/read", files={"file": ("t.xls", b"\xd0\xcf\x11\xe0old", "application/vnd.ms-excel")}, headers=S), 422)
+        ok(c.delete("/api/timetable/mine", headers=S))
+        assert ok(c.get("/api/timetable/mine", headers=S))["source"] == "class"
+        print("personal timetable save / show / delete: ok")
 
         # SOS: student raises, security dispatches and resolves.
         alert = ok(c.post("/api/emergency/sos", json={
@@ -95,8 +100,6 @@ def main():
         ok(c.post("/api/events/import", json={"url": "https://www.facebook.com/x"}, headers=H["student"][0]), 403)
         print("event import guards: ok")
 
-        asyncio.run(chat_roundtrip(H["student"][1]))
-        print("live chat send / receive: ok")
     print("ALL WRITE FLOWS OK")
 
 

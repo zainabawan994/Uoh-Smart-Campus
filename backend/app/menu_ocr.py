@@ -1,13 +1,12 @@
-"""Read a photographed cafe menu with Claude vision and return structured items."""
-import base64
+"""Read a photographed cafe menu with Gemini and return structured items."""
 import json
 
-import anthropic
+from google import genai
+from google.genai import errors, types
 
 from app.config import settings
 from app.models import CafeCategory
 
-MODEL = "claude-opus-5-5"
 SCHEMA = {
     "type": "object",
     "properties": {
@@ -42,37 +41,37 @@ class MenuExtractionError(Exception):
     pass
 
 
-async def extract_menu(data: bytes, media_type: str) -> list[dict]:
-    if not settings.ANTHROPIC_API_KEY:
-        raise MenuExtractionError("Menu reading is not configured. Set ANTHROPIC_API_KEY in backend/.env.")
-    if "your-key" in settings.ANTHROPIC_API_KEY or not settings.ANTHROPIC_API_KEY.startswith("sk-ant-"):
+async def read_json(parts: list, schema: dict) -> dict:
+    """Ask Gemini to read a photo, PDF or text and answer in JSON matching schema. Shared with the timetable reader."""
+    key = settings.GEMINI_API_KEY.strip()
+    if not key or "your-key" in key:
         # A Windows/OS environment variable overrides backend/.env, so a leftover placeholder there wins.
-        raise MenuExtractionError(
-            "ANTHROPIC_API_KEY is a placeholder, not a real key. Fix it in backend/.env "
-            "and remove or correct any ANTHROPIC_API_KEY Windows environment variable."
-        )
-    client = anthropic.AsyncAnthropic(api_key=settings.ANTHROPIC_API_KEY)
+        raise MenuExtractionError("Reading photos and files is not configured. Set GEMINI_API_KEY in backend/.env.")
+    client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=120_000))  # ms; a stuck request must not hang the upload
     try:
-        response = await client.beta.messages.create(
-            model=MODEL,
-            max_tokens=16000,
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
-            messages=[{"role": "user", "content": [
-                {"type": "image", "source": {"type": "base64", "media_type": media_type,
-                                             "data": base64.standard_b64encode(data).decode()}},
-                {"type": "text", "text": PROMPT},
-            ]}],
+        response = await client.aio.models.generate_content(
+            model=settings.GEMINI_MODEL,
+            contents=parts,
+            config=types.GenerateContentConfig(response_mime_type="application/json", response_json_schema=schema),
         )
-    except anthropic.APIStatusError as exc:
-        raise MenuExtractionError(f"Menu reader error ({exc.status_code}). Try a clearer or smaller photo.") from exc
-    except anthropic.APIConnectionError as exc:
-        raise MenuExtractionError("Could not reach the menu reader service. Check the internet connection.") from exc
-    if response.stop_reason != "end_turn":
-        raise MenuExtractionError("The menu could not be read from this photo. Try a clearer photo.")
-    text = next(b.text for b in response.content if b.type == "text")
-    items = json.loads(text)["items"]
+    except errors.ClientError as exc:
+        if exc.code in (401, 403) or "API key" in str(exc):
+            raise MenuExtractionError("GEMINI_API_KEY was rejected. Check the key in backend/.env.") from exc
+        if exc.code == 429:
+            raise MenuExtractionError("The Gemini quota is used up for now. Try again in a minute.") from exc
+        raise MenuExtractionError("This file could not be read. Try a clearer photo or a smaller file.") from exc
+    except errors.APIError as exc:
+        raise MenuExtractionError(f"The reader service had an error ({exc.code}). Try again in a minute.") from exc
+    except OSError as exc:  # network down, DNS, timeouts
+        raise MenuExtractionError("Could not reach the reader service. Check the internet connection.") from exc
+    try:
+        return json.loads(response.text or "")
+    except json.JSONDecodeError as exc:
+        raise MenuExtractionError("Nothing could be read from this file. Try a clearer photo or another format.") from exc
+
+
+async def extract_menu(data: bytes, media_type: str) -> list[dict]:
+    items = (await read_json([types.Part.from_bytes(data=data, mime_type=media_type), PROMPT], SCHEMA))["items"]
     # Keep only sane rows; the manager reviews everything before publishing.
     return [
         {"item_name": i["item_name"].strip()[:120], "category": i["category"], "price": round(i["price"], 2)}

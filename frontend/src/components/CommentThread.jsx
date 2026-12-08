@@ -39,7 +39,7 @@ function CommentForm({ postId, parentId, onAdded, onCancel, autoFocus }) {
         </button>
         {onCancel && <button type="button" className="btn btn-ghost px-3 py-1.5" onClick={onCancel}>Cancel</button>}
       </div>
-      {error && <p className="mt-1 text-xs text-red-300">{error}</p>}
+      {error && <p className="mt-1 text-xs text-signal">{error}</p>}
     </form>
   )
 }
@@ -61,24 +61,24 @@ function CommentNode({ node, depth, postId, onAdded, onDeleted }) {
   }
 
   return (
-    <div className={depth > 0 ? 'mt-3 border-l border-white/10 pl-3 sm:pl-4' : 'mt-3'}>
+    <div className={depth > 0 ? 'mt-3 border-l border-rule pl-3 sm:pl-4' : 'mt-3'}>
       <div className="flex gap-2">
         <Avatar name={c.user.full_name} className="h-7 w-7 text-[11px]" />
         <div className="min-w-0 flex-1">
-          <div className="rounded-xl bg-white/5 px-3 py-2">
+          <div className="rounded-xl bg-paper-2 px-3 py-2">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-semibold text-slate-100">{c.user.full_name}</span>
+              <span className="font-semibold text-ink">{c.user.full_name}</span>
               <span className={`rounded px-1.5 py-0.5 text-[10px] ${departmentColor(c.user.department)}`}>{c.user.department}</span>
-              <span className="text-slate-500">{timeAgo(c.created_at)}</span>
+              <span className="text-muted">{timeAgo(c.created_at)}</span>
             </div>
-            <p className="mt-1 text-sm break-words whitespace-pre-wrap text-slate-200">{c.comment_text}</p>
+            <p className="mt-1 text-sm break-words whitespace-pre-wrap text-ink">{c.comment_text}</p>
           </div>
-          <div className="mt-1 flex gap-3 pl-1 text-xs text-slate-400">
-            <button onClick={() => setReplying((r) => !r)} className="flex items-center gap-1 hover:text-teal-300">
+          <div className="mt-1 flex gap-3 pl-1 text-xs text-muted">
+            <button onClick={() => setReplying((r) => !r)} className="flex items-center gap-1 hover:text-ink">
               <CornerDownRight className="h-3 w-3" /> Reply
             </button>
             {canDelete && (
-              <button onClick={remove} className="flex items-center gap-1 hover:text-red-300">
+              <button onClick={remove} className="flex items-center gap-1 hover:text-signal">
                 <Trash2 className="h-3 w-3" /> Delete
               </button>
             )}
@@ -133,7 +133,7 @@ export default function CommentThread({ postId, comments, onChange }) {
   }
 
   return (
-    <div className="border-t border-white/10 pt-2">
+    <div className="border-t border-rule pt-2">
       {tree.map((node) => (
         <CommentNode key={node.comment.id} node={node} depth={0} postId={postId} onAdded={added} onDeleted={deleted} />
       ))}

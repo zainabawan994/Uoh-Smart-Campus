@@ -1,66 +1,64 @@
 import { useCallback, useEffect, useState } from 'react'
-import {
-  Briefcase, CalendarDays, ExternalLink, FileText, GraduationCap, Hammer, Link2, Megaphone, Mic,
-  Music, RefreshCw, Search, Trophy, Volleyball,
-} from 'lucide-react'
+import { CalendarDays, Link2, RefreshCw, Search } from 'lucide-react'
 import api, { errorMessage } from '../api/client'
-import { EmptyState, ErrorBanner, PageLoader, Spinner } from '../components/ui'
+import { EmptyState, ErrorBanner, PageLoader, Spinner, PageHeader } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
-import { THEMES, gradient } from '../lib/constants'
 import { formatDateTime } from '../lib/format'
 
 const PAGE_SIZE = 18
 
 // Keys match backend app/scraper.py CATEGORIES (+ "news" for everything else).
 const CATEGORIES = {
-  workshop: { label: 'Workshops', icon: Hammer, color: '#7c3aed' },
-  seminar: { label: 'Seminars & Talks', icon: Mic, color: '#0284c7' },
-  competition: { label: 'Competitions', icon: Trophy, color: '#d97706' },
-  sports: { label: 'Sports', icon: Volleyball, color: '#059669' },
-  cultural: { label: 'Cultural', icon: Music, color: '#db2777' },
-  career: { label: 'Jobs & Careers', icon: Briefcase, color: '#0d9488' },
-  admissions: { label: 'Admissions', icon: GraduationCap, color: '#4f46e5' },
-  tender: { label: 'Tenders', icon: FileText, color: '#475569' },
-  news: { label: 'News', icon: Megaphone, color: '#2563eb' },
+  workshop: { label: 'Workshops' },
+  seminar: { label: 'Seminars & Talks' },
+  competition: { label: 'Competitions' },
+  sports: { label: 'Sports' },
+  cultural: { label: 'Cultural' },
+  career: { label: 'Jobs & Careers' },
+  admissions: { label: 'Admissions' },
+  tender: { label: 'Tenders' },
+  news: { label: 'News' },
 }
 const PLATFORMS = {
   uoh: 'uoh.edu.pk', facebook: 'Facebook', instagram: 'Instagram', linkedin: 'LinkedIn', web: 'Website',
 }
 
-function EventCard({ event }) {
+const whenOf = (event) => event.event_date || `Posted ${new Date(event.scraped_at).toLocaleDateString('en-PK', { day: 'numeric', month: 'long', year: 'numeric' })}`
+
+// Events arrive newest first; consecutive ones on the same date share one heading.
+function byDay(events) {
+  const days = []
+  for (const event of events) {
+    const when = whenOf(event)
+    if (days.at(-1)?.when === when) days.at(-1).items.push(event)
+    else days.push({ when, items: [event] })
+  }
+  return days
+}
+
+// One notice: the headline, then its kind and source on one quiet line. A photo only when the source has one.
+function EventRow({ event }) {
   const category = CATEGORIES[event.category] || CATEGORIES.news
-  const Icon = category.icon
   const [imageOk, setImageOk] = useState(Boolean(event.image_url))
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-[#18354f]/12 bg-white transition hover:-translate-y-0.5 hover:border-[#18354f]/30 hover:shadow-lg">
-      <div className="relative h-36 overflow-hidden" style={{ background: `linear-gradient(135deg, ${category.color}, ${category.color}b3)` }}>
-        {imageOk
-          ? <img src={event.image_url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setImageOk(false)} className="h-full w-full object-cover" />
-          : <Icon className="absolute -right-4 -bottom-6 h-32 w-32 text-white/15!" aria-hidden />}
-        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white! px-2.5 py-1 text-xs font-bold shadow" style={{ color: category.color }}>
-          <Icon className="h-3.5 w-3.5" /> {category.label}
-        </span>
+    <li className="flex gap-6 py-5">
+      <div className="min-w-0 flex-1">
+        <h3 className="max-w-none font-serif text-[1.2rem] leading-snug font-normal text-ink">
+          <a href={event.source_url} target="_blank" rel="noopener noreferrer" className="rounded-sm decoration-1 underline-offset-4 hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-focus">{event.title}</a>
+        </h3>
+        {event.summary && event.summary !== event.event_date && <p className="mt-1.5 line-clamp-2 max-w-[65ch] text-sm leading-6 text-ink-2">{event.summary}</p>}
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted" title={`Found ${formatDateTime(event.scraped_at)}`}>
+          <span className="badge-neutral rounded-sm px-1.5 py-0.5 font-semibold">{category.label}</span>
+          via {PLATFORMS[event.platform] || 'Website'}
+        </p>
       </div>
-      <div className="flex flex-1 flex-col p-4">
-        <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[#bc2f36]">
-          <CalendarDays className="h-3.5 w-3.5" /> {event.event_date || `Posted ${new Date(event.scraped_at).toLocaleDateString('en-PK', { day: 'numeric', month: 'short' })}`}
-        </div>
-        <h2 className="line-clamp-2 font-bold leading-snug text-[#18354f]">{event.title}</h2>
-        {event.summary && <p className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-[#18354f]/70">{event.summary}</p>}
-        <div className="mt-4 flex items-center justify-between border-t border-[#18354f]/10 pt-3 text-xs">
-          <span className="text-[#18354f]/55" title={`Found ${formatDateTime(event.scraped_at)}`}>via {PLATFORMS[event.platform] || 'Website'}</span>
-          <a href={event.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-[#18354f] hover:underline">
-            Details <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-        </div>
-      </div>
-    </article>
+      {imageOk && <img src={event.image_url} alt="" width="144" height="96" loading="lazy" referrerPolicy="no-referrer" onError={() => setImageOk(false)} className="h-24 w-36 shrink-0 rounded-md object-cover max-sm:h-16 max-sm:w-20" />}
+    </li>
   )
 }
 
-function Chip({ active, onClick, children, color = THEMES.events.accent }) {
-  return <button onClick={onClick} aria-pressed={active} style={active ? { background: color, borderColor: color } : undefined}
-    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition ${active ? 'text-white!' : 'border-[#18354f]/15 bg-white! text-[#18354f] hover:border-[#18354f]/40'}`}>
+function Chip({ active, onClick, children }) {
+  return <button type="button" onClick={onClick} aria-pressed={active} className="tab inline-flex shrink-0 items-center gap-1.5">
     {children}
   </button>
 }
@@ -125,49 +123,38 @@ export default function EventsPage() {
   }
 
   return (
-    <div>
-      <section className="relative mb-6 overflow-hidden rounded-2xl px-6 py-7 shadow-lg sm:px-8" style={{ background: gradient(THEMES.events) }}>
-        <CalendarDays className="absolute -right-6 -bottom-8 h-44 w-44 text-white/10!" aria-hidden />
-        <div className="relative flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-white!">Events & Opportunities</h1>
-            <p className="mt-1 max-w-xl text-sm text-white/75!">Workshops, seminars, competitions, sports, jobs and notices from uoh.edu.pk, Facebook, Instagram and LinkedIn in one place.</p>
-          </div>
-          {isAdmin && <button className="btn bg-white! text-[#18354f]! hover:opacity-90" onClick={sync} disabled={syncing}>
-            {syncing ? <Spinner className="h-4 w-4" /> : <RefreshCw className="h-4 w-4" />} Find new events
-          </button>}
-        </div>
-      </section>
+    <div className="mx-auto max-w-4xl">
+      <PageHeader title="Events & Opportunities"
+        subtitle="Workshops, seminars, competitions, sports, jobs and notices from uoh.edu.pk, Facebook, Instagram and LinkedIn in one place."
+        actions={isAdmin && <button type="button" className="btn btn-primary" onClick={sync} disabled={syncing}>
+          {syncing ? <Spinner className="h-4 w-4" /> : <RefreshCw className="h-4 w-4" />} Find new events
+        </button>} />
 
-      {isAdmin && <form onSubmit={importLink} className="mb-5 flex flex-wrap gap-2 rounded-xl border border-dashed border-[#18354f]/25 p-3">
-        <div className="relative min-w-60 flex-1"><Link2 className="absolute top-2.5 left-3 h-4 w-4 text-[#18354f]/55" />
+      {isAdmin && <form onSubmit={importLink} className="glass mb-5 flex flex-wrap gap-2 p-3">
+        <div className="relative min-w-60 flex-1"><Link2 className="absolute top-2.5 left-3 h-4 w-4 text-muted" />
           <input className="input pl-9" type="url" required placeholder="Paste a public Facebook, Instagram or LinkedIn post link…" value={link} onChange={(e) => setLink(e.target.value)} />
         </div>
         <button className="btn btn-primary" disabled={importing}>{importing && <Spinner className="h-4 w-4" />} Add event</button>
       </form>}
 
       <ErrorBanner message={error} onClose={() => setError(null)} />
-      {notice && <div className="mb-4 rounded-md border border-[#18354f]/20 bg-[#18354f]/5 px-4 py-2 text-sm text-[#18354f]">{notice}</div>}
+      {notice && <div className="mb-4 rounded-md border border-rule bg-paper-2 px-4 py-2 text-sm text-ink">{notice}</div>}
 
       <div className="mb-6 space-y-3">
         <form onSubmit={(e) => { e.preventDefault(); setSearch(query.trim()) }} className="flex gap-2">
-          <div className="relative flex-1"><Search className="absolute top-2.5 left-3 h-4 w-4 text-[#18354f]/55" /><input className="input pl-9" placeholder="Search events…" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
-          <button className="btn btn-ghost">Search</button>
+          <div className="relative flex-1"><Search className="absolute top-2.5 left-3 h-4 w-4 text-muted" /><input className="input pl-9" placeholder="Search events…" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
+          <select className="input w-auto shrink-0" value={platform} onChange={(e) => setPlatform(e.target.value)} aria-label="Source">
+            <option value="">All sources</option>
+            {Object.entries(PLATFORMS).filter(([key]) => key !== 'web').map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          </select>
+          <button type="submit" className="btn btn-ghost">Search</button>
           {search && <button type="button" className="btn btn-ghost" onClick={() => { setQuery(''); setSearch('') }}>Clear</button>}
         </form>
         <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
           <Chip active={!category} onClick={() => setCategory('')}>All types</Chip>
           {Object.entries(CATEGORIES).filter(([key]) => key !== 'news').map(([key, c]) => {
-            const Icon = c.icon
-            return <Chip key={key} color={c.color} active={category === key} onClick={() => setCategory(key)}><Icon className="h-4 w-4" style={category === key ? undefined : { color: c.color }} /> {c.label}</Chip>
+            return <Chip key={key} active={category === key} onClick={() => setCategory(key)}>{c.label}</Chip>
           })}
-        </div>
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 text-sm [scrollbar-width:none]">
-          <span className="shrink-0 font-semibold text-[#18354f]/60">Source:</span>
-          <Chip active={!platform} onClick={() => setPlatform('')}>All</Chip>
-          {Object.entries(PLATFORMS).filter(([key]) => key !== 'web').map(([key, label]) => (
-            <Chip key={key} active={platform === key} onClick={() => setPlatform(key)}>{label}</Chip>
-          ))}
         </div>
       </div>
 
@@ -175,8 +162,13 @@ export default function EventsPage() {
         <EmptyState icon={CalendarDays} title="No events found">{category || platform || search ? 'Try another filter.' : 'Ask an admin to find new events.'}</EmptyState>
       ) : (
         <>
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{events.map((event) => <EventCard key={event.id} event={event} />)}</div>
-          {more && <button className="btn btn-ghost mt-6 w-full" onClick={loadMore}>Load more</button>}
+          <div className="glass px-6 py-2 sm:px-10">{byDay(events).map(({ when, items }, i) => (
+            <section key={`${i}-${when}`} className="pt-6 pb-1">
+              <h2 className="max-w-none border-b-2 border-ink pb-2 font-sans text-sm font-semibold text-ink">{when}</h2>
+              <ul className="divide-y divide-rule">{items.map((event) => <EventRow key={event.id} event={event} />)}</ul>
+            </section>
+          ))}</div>
+          {more && <button type="button" className="btn btn-ghost mt-6 w-full" onClick={loadMore}>Load more</button>}
         </>
       )}
     </div>

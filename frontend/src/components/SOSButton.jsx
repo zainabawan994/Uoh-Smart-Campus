@@ -5,6 +5,12 @@ import { ALERT_TYPES, CAMPUS_CENTER } from '../lib/constants'
 import { ErrorBanner, Modal, Spinner, StatusBadge } from './ui'
 
 const GPS_TIMEOUT_MS = 10000
+const HINTS = {
+  medical: 'Injury, fainting or sudden illness',
+  security: 'A threat, fight or theft',
+  fire: 'Fire or smoke',
+  harassment: 'Someone is harassing you',
+}
 
 /** Resolve to the browser position, or the campus centre if GPS is denied or unavailable. */
 function getLocation() {
@@ -85,40 +91,42 @@ export default function SOSButton() {
   return (
     <>
       <button
+        type="button"
         onClick={() => setOpen(true)}
-        className="fixed right-5 bottom-5 z-[900] flex h-16 w-16 items-center justify-center rounded-full bg-[#bc2f36] font-bold text-white! shadow-[0_6px_20px_rgba(188,47,54,0.28)] transition hover:scale-105 focus-visible:ring-4 focus-visible:ring-[#bc2f36]/25 focus-visible:outline-none"
+        className="fixed right-4 bottom-4 z-[900] flex items-center gap-3 rounded-full bg-signal py-2 pr-5 pl-2 text-signal-ink shadow-[var(--shadow-sos)] transition-transform duration-[120ms] hover:-translate-y-0.5 hover:bg-signal-2 active:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-signal sm:right-6 sm:bottom-6"
         aria-label="Send emergency SOS"
       >
-        <span className="sos-ring absolute inset-0 rounded-full bg-red-500" aria-hidden />
-        <span className="relative flex flex-col items-center leading-none">
-          <Siren className="h-6 w-6" />
-          <span className="mt-0.5 text-[11px] tracking-widest">SOS</span>
+        <span className="sos-ring absolute inset-0 rounded-full" aria-hidden />
+        <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-signal-ink text-signal"><Siren className="h-5 w-5" aria-hidden /></span>
+        <span className="relative flex flex-col items-start leading-tight">
+          <span className="text-lg font-bold">SOS</span>
+          <span className="text-xs">Emergency</span>
         </span>
       </button>
 
       <Modal open={open} onClose={busy ? undefined : close} title={phase === 'sent' ? 'SOS sent' : 'Emergency SOS'}>
         {phase === 'sent' && alert ? (
           <div className="space-y-4 text-center">
-            <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-400" />
-            <p className="text-slate-200">
+            <CheckCircle2 className="mx-auto h-14 w-14 text-ok" aria-hidden />
+            <p className="text-ink">
               Campus security has received your <b>{ALERT_TYPES[alert.alert_type].label}</b> alert.
             </p>
-            <div className="flex items-center justify-center gap-2 text-sm text-slate-400">
+            <div className="flex items-center justify-center gap-2 text-sm text-muted">
               Status: <StatusBadge status={alert.status} />
             </div>
             {!gpsAccurate && (
-              <p className="rounded-md border border-[#18354f]/20 bg-[#18354f]/5 px-3 py-2 text-sm text-[#18354f]">
+              <p className="rounded-md border border-rule bg-paper-2 px-3 py-2 text-sm text-ink">
                 Your exact GPS location was not available. Stay where you are and keep your phone reachable.
               </p>
             )}
-            <button className="btn btn-ghost w-full" onClick={close}>Close</button>
+            <button type="button" className="btn btn-ghost w-full" onClick={close}>Close</button>
           </div>
         ) : (
 
           <div className="space-y-4">
             <ErrorBanner message={error} />
-            <p className="text-sm text-slate-400">Choose the type of emergency. Your location is shared with campus security.</p>
-            <div className="grid grid-cols-2 gap-3">
+            <p className="text-sm text-ink-2">What is happening? Your location goes to campus security with the alert.</p>
+            <div className="overflow-hidden rounded-md border border-rule divide-y divide-rule" role="group" aria-label="Type of emergency">
               {Object.entries(ALERT_TYPES).map(([key, t]) => {
                 const Icon = t.icon
                 const selected = type === key
@@ -128,14 +136,21 @@ export default function SOSButton() {
                     type="button"
                     disabled={busy}
                     onClick={() => setType(key)}
-                    className={`flex flex-col items-center gap-2 rounded-md border p-4 text-sm font-semibold transition ${
-                      selected ? 'badge-signal ring-2 ring-[#bc2f36]/25' : 'border-[#18354f]/20 bg-white text-[#18354f] hover:bg-[#18354f]/5'
+                    className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus disabled:opacity-55 ${
+                      selected ? 'bg-signal-wash' : 'bg-paper hover:bg-paper-2'
                     }`}
-                    style={undefined}
                     aria-pressed={selected}
                   >
-                    <Icon className="h-8 w-8" style={{ color: t.color }} />
-                    {t.label}
+                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${selected ? 'bg-signal text-signal-ink' : 'bg-signal-wash text-signal'}`}>
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className={`block font-semibold ${selected ? 'text-signal-2' : 'text-ink'}`}>{t.label}</span>
+                      <span className="block text-xs text-muted">{HINTS[key]}</span>
+                    </span>
+                    <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${selected ? 'border-signal bg-signal' : 'border-rule'}`} aria-hidden>
+                      {selected && <span className="h-2 w-2 rounded-full bg-signal-ink" />}
+                    </span>
                   </button>
                 )
               })}
@@ -152,9 +167,9 @@ export default function SOSButton() {
                 onChange={(e) => setNote(e.target.value)}
               />
             </div>
-            <button className="btn btn-danger w-full py-3 text-base" disabled={!type || busy} onClick={send}>
+            <button type="button" className="btn btn-danger min-h-12 w-full text-base" disabled={!type || busy} onClick={send}>
               {busy ? <Spinner className="h-5 w-5" /> : <MapPin className="h-5 w-5" />}
-              {phase === 'locating' ? 'Getting your location…' : phase === 'sending' ? 'Sending…' : 'Send SOS now'}
+              {phase === 'locating' ? 'Getting your location…' : phase === 'sending' ? 'Sending…' : type ? `Send ${ALERT_TYPES[type].label} SOS now` : 'Choose what is happening'}
             </button>
           </div>
         )}

@@ -1,0 +1,31 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "brand",
+  "axes": "light/roman-serif/cool",
+  "nav": "sidebar, UoH navy field with official lockup",
+  "footer": "none (app shell)",
+  "hero": "none (app scope)",
+  "imagery": "official UoH logo and seal",
+  "photos": [],
+  "entry": "/",
+  "signature": "the university seal and navy; red only for emergencies",
+  "sections": [
+   "home",
+   "security",
+   "feed",
+   "chat",
+   "timetable",
+   "cafe",
+   "events",
+   "admin",
+   "auth"
+  ],
+  "waived": [],
+  "prompt": "campus portal for University of Haripur students, security, cafe staff and admins",
+  "date": "2026-12-08"
+ }
+]

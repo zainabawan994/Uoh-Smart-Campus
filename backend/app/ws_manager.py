@@ -1,7 +1,6 @@
-"""WebSocket connection managers for emergency alerts, live chat and cafe updates."""
+"""WebSocket connection managers for emergency alerts and cafe updates."""
 import asyncio
 import logging
-from collections import deque
 from typing import Any
 
 from fastapi import WebSocket
@@ -54,30 +53,12 @@ class ConnectionManager:
         if dead:
             log.info("[%s] dropped %d stale connections", self.name, len(dead))
 
-    def online_users(self) -> list[dict[str, Any]]:
-        """Unique connected users (one entry per user even with several tabs open)."""
-        seen: dict[str, dict[str, Any]] = {}
-        for info in self._connections.values():
-            if info.get("id"):
-                seen[info["id"]] = info
-        return list(seen.values())
 
     @property
     def count(self) -> int:
         return len(self._connections)
 
 
-class ChatManager(ConnectionManager):
-    """Chat keeps the last N messages in memory so new clients see recent history."""
-
-    def __init__(self, history_size: int = 100) -> None:
-        super().__init__("chat")
-        self.history: deque[dict[str, Any]] = deque(maxlen=history_size)
-
-    async def broadcast_presence(self) -> None:
-        await self.broadcast({"type": "presence", "users": self.online_users()})
-
 
 emergency_manager = ConnectionManager("emergency")
-chat_manager = ChatManager()
 cafe_manager_ws = ConnectionManager("cafe")

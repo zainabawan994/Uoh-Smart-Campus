@@ -8,7 +8,6 @@ import { WebSocketProvider } from './context/WebSocketContext'
 
 const AdminPage = lazy(() => import('./pages/admin/AdminPage'))
 const CafePage = lazy(() => import('./pages/CafePage'))
-const ChatPage = lazy(() => import('./pages/ChatPage'))
 const EventsPage = lazy(() => import('./pages/EventsPage'))
 const FeedPage = lazy(() => import('./pages/FeedPage'))
 const HomePage = lazy(() => import('./pages/HomePage'))
@@ -21,7 +20,7 @@ const TimetablePage = lazy(() => import('./pages/TimetablePage'))
 export default function App() {
   const { user } = useAuth()
   return (
-    // Keyed by user so chat history and alerts are cleared when someone else signs in.
+    // Keyed by user so alerts are cleared when someone else signs in.
     <WebSocketProvider key={user?.id || 'anonymous'}>
       <Suspense fallback={<PageLoader />}>
         <Routes>
@@ -29,7 +28,6 @@ export default function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
             <Route index element={<HomePage />} />
-            <Route path="chat" element={<ChatPage />} />
             <Route path="cafe" element={<CafePage />} />
             <Route path="events" element={<EventsPage />} />
             <Route element={<ProtectedRoute roles={['student']} />}>

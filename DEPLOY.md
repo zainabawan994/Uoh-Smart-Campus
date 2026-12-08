@@ -1,7 +1,7 @@
 # Deploying UoH Smart Campus (Railway or Render)
 
 The whole app ships as **one Docker image** (`Dockerfile` in this folder). The backend serves the website, the API
-and the live WebSockets from a single HTTPS domain, so the login cookie, live chat, SOS alerts and cafe updates
+and the live WebSockets from a single HTTPS domain, so the login cookie, SOS alerts and cafe updates
 work with no extra configuration.
 
 You need three things on the platform:
@@ -21,7 +21,7 @@ You need three things on the platform:
 | `ENVIRONMENT` | `production` |
 | `COOKIE_SECURE` | `true` |
 | `ADMIN_PASSWORD` | Password for the first admin **A00-0001** (created on first start if no admin exists). At least 8 characters with a letter and a number, and must not contain "admin" or the ID. |
-| `ANTHROPIC_API_KEY` | Your Claude API key, for "Scan menu photo" |
+| `GEMINI_API_KEY` | Your Gemini API key, for "Scan menu photo" and students' timetable uploads |
 | `SCRAPE_INTERVAL_HOURS` | Optional, default `6` |
 
 `PORT` is set by the platform automatically. `CORS_ORIGINS` is not needed: the app trusts its own domain.
@@ -60,7 +60,7 @@ Railway keeps the database, volume and app in one project, and can deploy straig
 1. Push this folder to a GitHub repository.
 2. On render.com: **New → Blueprint**, pick the repository. `render.yaml` creates the web service, the
    PostgreSQL database and a 1 GB disk at `/data`, and generates `SECRET_KEY`.
-3. Fill in `ADMIN_PASSWORD` and `ANTHROPIC_API_KEY` when asked, then apply.
+3. Fill in `ADMIN_PASSWORD` and `GEMINI_API_KEY` when asked, then apply.
 4. Open the `https://….onrender.com` address and sign in as **A00-0001**.
 
 Note: a persistent disk needs a paid instance type on Render, and free instances go to sleep when idle (live
@@ -79,9 +79,8 @@ features and the event scraper stop while asleep). Check Render's current pricin
 
 ## Things to know
 
-- **Keep exactly one instance/replica.** Live chat, SOS alerts and cafe updates are shared in memory inside the one
+- **Keep exactly one instance/replica.** SOS alerts and cafe updates are shared in memory inside the one
   process; two replicas would split users and run the event scraper twice.
-- **Live chat history resets on restart/redeploy.** Posts, alerts, menus and everything else are in the database.
 - The app needs **HTTPS** for the SOS button's GPS location; both platforms provide it on their domains.
-- **Checks before going live:** sign in, open Live Chat (the "Live" badge should show), and send a test SOS from a
+- **Checks before going live:** sign in and send a test SOS from a
   student account while a Security account has the Control Room open.

@@ -43,7 +43,7 @@ export default function RegisterPage() {
       wide
       title="Create student account"
       subtitle="Register with your University of Haripur details."
-      footer={<>Already registered? <Link to="/login" className="font-semibold text-[#18354f] underline-offset-2 hover:underline">Sign in</Link></>}
+      footer={<>Already registered? <Link to="/login" className="link">Sign in</Link></>}
     >
       <ErrorBanner message={error} />
       <form onSubmit={submit} className="grid grid-cols-2 gap-4">
@@ -85,8 +85,8 @@ export default function RegisterPage() {
           <label className="label" htmlFor="confirm">Confirm password</label>
           <PasswordInput id="confirm" required autoComplete="new-password" value={form.confirm} onChange={set('confirm')} />
         </div>
-        <p className="col-span-2 -mt-2 text-xs text-[#18354f]/55">At least 8 characters with a letter and a number. Not your registration ID.</p>
-        <button className="btn btn-primary col-span-2 py-2.5" disabled={busy}>
+        <p className="col-span-2 -mt-2 text-xs text-muted">At least 8 characters with a letter and a number. Not your registration ID.</p>
+        <button type="submit" className="btn btn-primary col-span-2" disabled={busy}>
           {busy ? <Spinner className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />} Create account
         </button>
       </form>

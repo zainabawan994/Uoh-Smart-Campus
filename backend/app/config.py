@@ -23,8 +23,9 @@ class Settings(BaseSettings):
     # Comma-separated public pages (Facebook, Instagram, LinkedIn, society sites) scanned for events.
     EVENT_SOURCES: str = ""
 
-    # Used to read photographed menus (cafe manager upload).
-    ANTHROPIC_API_KEY: str = ""
+    # Gemini reads photographed menus (cafe manager) and uploaded timetables (students).
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-3.5-flash"
 
     UPLOAD_DIR: str = "uploads"
     MAX_UPLOAD_MB: int = 5

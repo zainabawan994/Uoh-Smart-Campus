@@ -24,6 +24,6 @@ COPY --from=web /web/dist /app/frontend/dist
 RUN mkdir -p /data/uploads
 
 EXPOSE 8000
-# Exactly one worker: live chat/SOS/cafe updates and the event scheduler live in process memory.
+# Exactly one worker: SOS/cafe updates and the event scheduler live in process memory.
 # --proxy-headers: trust the platform's HTTPS proxy so login throttling sees each user's real IP.
 CMD uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1 --proxy-headers --forwarded-allow-ips="*"

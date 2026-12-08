@@ -1,6 +1,6 @@
 # UoH Smart Campus & Emergency Portal
 
-A full-stack portal for the University of Haripur, Khyber Pakhtunkhwa: GPS-based emergency SOS alerts, a security control room and live map, campus feed, real-time chat, timetable, cafeteria menu, official UoH events, and role-based administration.
+A full-stack portal for the University of Haripur, Khyber Pakhtunkhwa: GPS-based emergency SOS alerts, a security control room and live map, campus feed, timetable, cafeteria menu, official UoH events, and role-based administration.
 
 ## Stack
 
@@ -16,7 +16,7 @@ UOH CAMPUS/
 │   ├── app/
 │   │   ├── main.py, config.py, database.py, models.py, schemas.py
 │   │   ├── auth.py, ws_manager.py, scraper.py
-│   │   └── routers/             auth, users, emergency, posts, chat,
+│   │   └── routers/             auth, users, emergency, posts,
 │   │                            timetable, cafe and events
 │   ├── create_db.py
 │   ├── seed.py
@@ -93,7 +93,7 @@ Cafe managers and admins upload one JPG, PNG, GIF or WEBP image per menu item fr
 
 ## Roles
 
-- **Student:** SOS, feed, chat, timetable, cafe menu and events
+- **Student:** SOS, feed, timetable (or upload their own as PDF, photo, Excel or CSV), cafe menu and events
 - **Security:** emergency control room, live map, siren, dispatch and resolution controls
 - **Cafe manager:** image-first menu CRUD, owner photo upload/replacement/removal, and live availability controls
 - **Admin:** all role checks, timetable/CSV management, event synchronization, user roles and moderation

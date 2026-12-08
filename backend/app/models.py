@@ -205,6 +205,23 @@ class Timetable(Base):
     )
 
 
+class PersonalTimetable(Base):
+    """A student's own uploaded timetable. Shown only to them, in place of their class timetable."""
+
+    __tablename__ = "personal_timetables"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    day_of_week: Mapped[str] = mapped_column(String(10), nullable=False)
+    subject_name: Mapped[str] = mapped_column(String(150), nullable=False)
+    teacher_name: Mapped[str] = mapped_column(String(120), nullable=False, default="")
+    room_no: Mapped[str] = mapped_column(String(30), nullable=False, default="")
+    start_time: Mapped[time] = mapped_column(Time, nullable=False)
+    end_time: Mapped[time] = mapped_column(Time, nullable=False)
+
+
 class CafeMenuItem(Base):
     __tablename__ = "cafe_menu"
 

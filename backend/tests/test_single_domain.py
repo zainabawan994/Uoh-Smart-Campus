@@ -4,7 +4,6 @@ Run against a backend started with the built frontend present:
     API=http://127.0.0.1:8010 python -m tests.test_single_domain
 """
 import asyncio
-import json
 import os
 
 import httpx
@@ -32,10 +31,11 @@ def main():
         session = r.cookies["uoh_session"]
 
     async def ws(origin):
-        url = BASE.replace("http", "ws") + "/ws/chat"
+        url = BASE.replace("http", "ws") + "/ws/cafe"
         async with websockets.connect(url, additional_headers={"Cookie": f"uoh_session={session}", "Origin": origin}) as s:
             try:
-                return json.loads(await s.recv()).get("type") == "history"
+                await s.send("ping")
+                return await s.recv() == "pong"
             except websockets.ConnectionClosed:
                 return False
 

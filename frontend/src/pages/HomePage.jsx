@@ -1,147 +1,130 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight, CalendarClock, Coffee, GraduationCap, Megaphone, MessagesSquare, Newspaper, ShieldCheck, Siren,
-} from 'lucide-react'
 import api from '../api/client'
 import { useAuth } from '../context/AuthContext'
 import { useRealtime } from '../context/WebSocketContext'
-import { CAFE_CATEGORIES, POST_CATEGORIES, ROLES, THEMES, gradient, themeFor } from '../lib/constants'
-import { formatPKR, formatTime, todayName } from '../lib/format'
-
-const roleActions = {
-  student: [
-    ['/feed', 'Campus Feed', 'Post, find lost items and ask for study help', Newspaper],
-    ['/chat', 'Live Chat', 'Talk to students and campus staff', MessagesSquare],
-    ['/timetable', 'My Timetable', 'See today’s classes and rooms', CalendarClock],
-    ['/cafe', 'Cafe Menu', 'Check live availability and PKR prices', Coffee],
-    ['/events', 'Events', 'Workshops, seminars, sports and jobs', Megaphone],
-  ],
-  security: [
-    ['/security', 'Emergency Control Room', 'Monitor live SOS alerts and campus map', Siren],
-    ['/chat', 'Live Chat', 'Coordinate with the campus community', MessagesSquare],
-    ['/cafe', 'Cafe Menu', 'View today’s cafeteria menu', Coffee],
-    ['/events', 'Events', 'Workshops, seminars and university news', Megaphone],
-  ],
-  cafe_manager: [
-    ['/cafe', 'Manage Cafe Menu', 'Add items, prices and live availability', Coffee],
-    ['/chat', 'Live Chat', 'Connect with students and staff', MessagesSquare],
-    ['/events', 'Events', 'Workshops, seminars and university news', Megaphone],
-  ],
-  admin: [
-    ['/admin', 'Administration', 'Manage users, roles and campus records', ShieldCheck],
-    ['/security', 'Emergency Control Room', 'Monitor and respond to SOS alerts', Siren],
-    ['/timetable', 'Manage Timetable', 'Add, edit or upload class schedules', CalendarClock],
-    ['/events', 'Events', 'Find events and add them from social links', Megaphone],
-    ['/cafe', 'Cafe Menu', 'Manage cafeteria items and availability', Coffee],
-  ],
-}
-
+import { CAFE_CATEGORIES, ROLES } from '../lib/constants'
+import { formatPKR, formatTime, nextClass, todayName } from '../lib/format'
 
 function greeting() {
   const h = new Date().getHours()
   return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'
 }
 
-function ActionCard({ item }) {
-  const [to, title, text, Icon] = item
-  const color = themeFor(to).accent
-  return (
-    <Link to={to} className="glass group relative overflow-hidden p-5 transition hover:-translate-y-0.5 hover:shadow-lg">
-      <span className="absolute inset-x-0 top-0 h-1" style={{ background: color }} />
-      <div className="flex items-start justify-between">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: `${color}1a`, color }}><Icon className="h-5 w-5" /></div>
-        <ArrowRight className="h-4 w-4 text-[#18354f]/35 transition group-hover:translate-x-1" />
-      </div>
-      <h2 className="mt-4 font-bold text-[#18354f]">{title}</h2>
-      <p className="mt-1 text-sm text-[#18354f]/60">{text}</p>
-    </Link>
-  )
+// One column of the sheet: a small head, a link out, then hairline rows.
+function Column({ title, to, linkLabel, children }) {
+  return <section className="min-w-0 px-6 py-5 first:pl-0 last:pr-0 max-md:px-0 md:[&:not(:first-child)]:border-l md:border-rule">
+    <div className="mb-1 flex items-baseline justify-between gap-3">
+      <h2 className="font-sans text-sm font-semibold text-ink-2">{title}</h2>
+      <Link to={to} className="link text-sm">{linkLabel}</Link>
+    </div>
+    <ul className="divide-y divide-rule">{children}</ul>
+  </section>
 }
 
-function Stat({ value, label, alert }) {
-  return <div className="rounded-xl px-4 py-3 text-center" style={{ background: alert ? 'rgb(188 47 54 / 0.9)' : 'rgb(255 255 255 / 0.12)' }}>
-    <p className="text-2xl font-bold text-white!">{value}</p><p className="text-xs text-white/75!">{label}</p>
-  </div>
+function Lead({ label, children, to, action, danger }) {
+  return <section className="grid gap-x-8 gap-y-3 border-b border-rule py-7 md:grid-cols-[9rem_minmax(0,1fr)_auto] md:items-baseline">
+    <p className={`text-sm font-semibold ${danger ? 'text-signal' : 'text-muted'}`}>{label}</p>
+    <div className="min-w-0">{children}</div>
+    {to && <Link to={to} className={`btn ${danger ? 'btn-danger' : 'btn-ghost'} justify-self-start`}>{action}</Link>}
+  </section>
 }
 
 export default function HomePage() {
   const { user } = useAuth()
-  const { chat, emergency } = useRealtime()
-  const [preview, setPreview] = useState({ timetable: [], menu: [], events: [], posts: [] })
+  const { emergency } = useRealtime()
+  const [preview, setPreview] = useState({ timetable: [], menu: [], events: [] })
   const isStudent = user.role === 'student'
 
   useEffect(() => {
     let cancelled = false
     const requests = [
-      isStudent ? api.get('/api/timetable', { params: { day: todayName() } }) : Promise.resolve({ data: [] }),
+      isStudent ? api.get('/api/timetable/mine', { params: { day: todayName() } }).then((r) => ({ data: r.data.rows })) : Promise.resolve({ data: [] }),
       api.get('/api/cafe/menu', { params: { available_only: true } }),
       api.get('/api/events', { params: { limit: 3 } }),
-      isStudent ? api.get('/api/posts', { params: { limit: 3 } }) : Promise.resolve({ data: [] }),
     ]
     Promise.allSettled(requests).then((results) => {
       if (cancelled) return
       const data = results.map((r) => (r.status === 'fulfilled' ? r.value.data : []))
-      setPreview({ timetable: data[0], menu: data[1], events: data[2], posts: data[3] })
+      setPreview({ timetable: data[0], menu: data[1], events: data[2] })
     })
     return () => { cancelled = true }
   }, [isStudent])
 
   const role = ROLES[user.role]
   const activeAlerts = emergency.alerts.filter((a) => a.status === 'active').length
+  const firstName = user.full_name.split(' ').find((w) => !/^(dr|mr|mrs|ms|prof|engr|sir)\.?$/i.test(w)) || user.full_name
+  const dateline = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
+  const next = isStudent ? nextClass(preview.timetable) : null
+
   return (
-    <div>
-      <section className="page-banner relative overflow-hidden rounded-2xl p-6 shadow-lg sm:p-8" style={{ background: gradient(THEMES.home) }}>
-        <GraduationCap className="pointer-events-none absolute -right-8 -bottom-10 h-52 w-52 text-white/10!" aria-hidden />
-        <div className="relative flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <span className="inline-block rounded-full px-3 py-1 text-xs font-semibold text-white!" style={{ background: 'rgb(255 255 255 / 0.14)' }}>{role.label} portal</span>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight text-white! sm:text-4xl">{greeting()}, {user.full_name.split(' ').find((w) => !/^(dr|mr|mrs|ms|prof|engr|sir)\.?$/i.test(w)) || user.full_name}</h1>
-            <p className="mt-1 text-white/75!">{user.department} · {user.reg_no}{isStudent ? ` · Semester ${user.semester}${user.section}` : ''}</p>
-          </div>
-          <div className="flex gap-3">
-            <Stat value={chat.online.length} label="Online now" />
-            {isStudent && <Stat value={preview.timetable.length} label="Classes today" />}
-            <Stat value={preview.menu.length} label="Cafe items" />
-            {(user.role === 'security' || user.role === 'admin') && <Stat value={activeAlerts} label="Active SOS" alert={activeAlerts > 0} />}
-          </div>
+    <article className="glass px-6 sm:px-10">
+      <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 border-b-2 border-ink pt-8 pb-5">
+        <div className="min-w-0">
+          <p className="text-sm text-muted">{dateline}</p>
+          <h1 className="mt-1 max-w-none font-serif text-[2.074rem] leading-tight font-bold text-ink sm:text-[2.488rem]">{greeting()}, {firstName}</h1>
         </div>
-      </section>
+        <p className="text-sm text-muted">
+          {role.label}, {user.department}, <span className="tabular-nums">{user.reg_no}</span>{isStudent ? `, semester ${user.semester}${user.section}` : ''}
+        </p>
+      </header>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {(roleActions[user.role] || roleActions.student).map((item) => <ActionCard key={item[0]} item={item} />)}
-      </div>
+      {isStudent && (next ? (
+        <Lead label={next.now ? 'In class now' : next.today ? 'Next class' : `Next class, ${todayName()}`}
+          to="/timetable" action="Full timetable">
+          <p className="font-serif text-[1.728rem] leading-tight font-bold text-ink">
+            <span className="tabular-nums">{formatTime(next.row.start_time)}</span>, {next.row.subject_name}
+          </p>
+          <p className="mt-1 text-muted">{[next.row.room_no && `Room ${next.row.room_no}`, next.row.teacher_name, 'until '].filter(Boolean).join(', ')}<span className="tabular-nums">{formatTime(next.row.end_time)}</span></p>
+        </Lead>
+      ) : (
+        <Lead label="Classes" to="/timetable" action="Full timetable">
+          <p className="font-serif text-[1.728rem] leading-tight font-bold text-ink">No more classes today.</p>
+        </Lead>
+      ))}
+      {(user.role === 'security' || user.role === 'admin') && (
+        <Lead label="Emergency" danger={activeAlerts > 0} to="/security" action="Open Control Room">
+          <p className={`font-serif text-[1.728rem] leading-tight font-bold ${activeAlerts ? 'text-signal' : 'text-ink'}`}>
+            {activeAlerts ? <><span className="tabular-nums">{activeAlerts}</span> active SOS {activeAlerts === 1 ? 'alert' : 'alerts'}</> : 'All clear on campus.'}
+          </p>
+        </Lead>
+      )}
+      {user.role === 'cafe_manager' && (
+        <Lead label="Cafe" to="/cafe" action="Manage menu">
+          <p className="font-serif text-[1.728rem] leading-tight font-bold text-ink"><span className="tabular-nums">{preview.menu.length}</span> items available now</p>
+        </Lead>
+      )}
 
-      <div className={`mt-5 grid gap-4 md:grid-cols-2 ${isStudent ? 'xl:grid-cols-3' : ''}`}>
+      <div className={`grid grid-cols-[minmax(0,1fr)] pb-3 md:grid-cols-2 ${isStudent ? 'xl:grid-cols-3' : ''}`}>
         {isStudent && (
-          <section className="glass p-5">
-            <div className="mb-3 flex items-center justify-between"><h2 className="font-bold text-[#18354f]">Today’s classes</h2><Link to="/timetable" className="text-xs font-semibold text-[#24507a] hover:underline">View all</Link></div>
-            {preview.timetable.length ? preview.timetable.slice(0, 4).map((t) => (
-              <div key={t.id} className="mb-2 flex items-center gap-3 rounded-xl bg-[#f3f6fa] p-3 text-sm">
-                <span className="w-16 font-medium text-teal-300">{formatTime(t.start_time)}</span>
-                <div className="min-w-0"><p className="truncate text-slate-200">{t.subject_name}</p><p className="text-xs text-slate-500">{t.room_no}</p></div>
-              </div>
-            )) : <p className="text-sm text-slate-500">No classes scheduled for {todayName()}.</p>}
-          </section>
+          <Column title={`Today, ${todayName()}`} to="/timetable" linkLabel="Timetable">
+            {preview.timetable.length ? preview.timetable.map((t) => (
+              <li key={t.id} className={`flex gap-4 py-3 text-sm ${next?.row.id === t.id ? 'font-semibold' : ''}`}>
+                <span className="w-16 shrink-0 tabular-nums text-ink">{formatTime(t.start_time)}</span>
+                <div className="min-w-0"><p className="truncate text-ink">{t.subject_name}</p><p className="text-xs font-normal text-muted">{t.room_no}</p></div>
+              </li>
+            )) : <li className="py-3 text-sm text-muted">No classes scheduled for {todayName()}.</li>}
+          </Column>
         )}
-        <section className="glass p-5">
-          <div className="mb-3 flex items-center justify-between"><h2 className="font-bold text-[#18354f]">Cafe available now</h2><Link to="/cafe" className="text-xs font-semibold text-[#24507a] hover:underline">Full menu</Link></div>
-          {preview.menu.slice(0, 4).map((item) => (
-            <div key={item.id} className="mb-2 flex items-center justify-between gap-2 rounded-xl bg-[#f3f6fa] p-3 text-sm">
-              <div><p className="text-slate-200">{item.item_name}</p><p className="text-xs text-slate-500">{CAFE_CATEGORIES[item.category]?.label}</p></div>
-              <span className="font-medium text-amber-300">{formatPKR(item.price)}</span>
-            </div>
+        <Column title="Cafe now" to="/cafe" linkLabel="Full menu">
+          {preview.menu.slice(0, 5).map((item) => (
+            <li key={item.id} className="flex items-baseline justify-between gap-3 py-3 text-sm">
+              <div className="min-w-0"><p className="truncate text-ink">{item.item_name}</p><p className="text-xs text-muted">{CAFE_CATEGORIES[item.category]?.label}</p></div>
+              <span className="shrink-0 tabular-nums text-ink">{formatPKR(item.price)}</span>
+            </li>
           ))}
-        </section>
-        <section className="glass p-5">
-          <div className="mb-3 flex items-center justify-between"><h2 className="font-bold text-[#18354f]">Latest events</h2><Link to="/events" className="text-xs font-semibold text-[#24507a] hover:underline">View all</Link></div>
+        </Column>
+        <Column title="University notices" to="/events" linkLabel="All events">
           {preview.events.map((event) => (
-            <a key={event.id} href={event.source_url} target="_blank" rel="noreferrer" className="mb-2 block rounded-xl bg-[#f3f6fa] p-3 text-sm hover:bg-[#e8eef5]">
-              <p className="line-clamp-2 text-slate-200">{event.title}</p><p className="mt-1 text-xs text-slate-500">{event.event_date || 'University update'}</p>
-            </a>
+            <li key={event.id}>
+              <a href={event.source_url} target="_blank" rel="noreferrer" className="group block rounded-sm py-3 text-sm focus-visible:outline-2 focus-visible:outline-focus">
+                <p className="line-clamp-2 text-ink group-hover:text-accent group-hover:underline">{event.title}</p>
+                <p className="mt-1 text-xs text-muted">{event.event_date || 'University update'}</p>
+              </a>
+            </li>
           ))}
-        </section>
+        </Column>
       </div>
-    </div>
+    </article>
   )
 }

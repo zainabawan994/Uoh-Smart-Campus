@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Search, ShieldCheck, Trash2, Users } from 'lucide-react'
+import { Search, Trash2, Users } from 'lucide-react'
 import api, { errorMessage } from '../../api/client'
 import { Avatar, ErrorBanner, PageHeader, PageLoader, RoleBadge } from '../../components/ui'
 import { useAuth } from '../../context/AuthContext'
@@ -56,30 +56,30 @@ export default function AdminPage() {
   }
 
   return <div>
-    <PageHeader icon={ShieldCheck} title="Administration" subtitle="Manage campus users, roles and access" />
+    <PageHeader title="Administration" subtitle="Manage campus users, roles and access" />
     <ErrorBanner message={error} onClose={() => setError(null)} />
     <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
-      <div className="glass p-4"><p className="text-xs text-slate-400 uppercase">All users</p><p className="mt-1 text-2xl font-bold text-white">{total}</p></div>
-      {roleOrder.map((r) => <div key={r} className="glass p-4"><p className="text-xs text-slate-400 uppercase">{ROLES[r].label}</p><p className="mt-1 text-2xl font-bold text-white">{stats[r] || 0}</p></div>)}
+      <div className="glass p-4"><p className="text-sm text-muted">All users</p><p className="mt-1 text-[1.728rem] leading-none font-bold tabular-nums text-ink">{total}</p></div>
+      {roleOrder.map((r) => <div key={r} className="glass p-4"><p className="text-sm text-muted">{ROLES[r].label}</p><p className="mt-1 text-[1.728rem] leading-none font-bold tabular-nums text-ink">{stats[r] || 0}</p></div>)}
     </div>
     <div className="glass mb-4 grid gap-3 p-4 sm:grid-cols-[1fr_220px]">
-      <label className="relative"><Search className="absolute top-2.5 left-3 h-4 w-4 text-slate-500" /><input className="input pl-9" placeholder="Search name, registration ID or email…" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+      <label className="relative"><Search className="absolute top-2.5 left-3 h-4 w-4 text-muted" /><input className="input pl-9" placeholder="Search name, registration ID or email…" value={query} onChange={(e) => setQuery(e.target.value)} /></label>
       <select className="input" value={role} onChange={(e) => setRole(e.target.value)}><option value="">All roles</option>{roleOrder.map((r) => <option key={r} value={r}>{ROLES[r].label}</option>)}</select>
     </div>
 
-    {loading ? <PageLoader /> : users.length === 0 ? <div className="glass p-10 text-center text-slate-400"><Users className="mx-auto mb-2 h-9 w-9" />No matching users.</div> : (
+    {loading ? <PageLoader /> : users.length === 0 ? <div className="glass p-10 text-center text-muted"><Users className="mx-auto mb-2 h-9 w-9" />No matching users.</div> : (
       <div className="glass overflow-x-auto">
         <table className="w-full min-w-[850px] text-left text-sm">
-          <thead className="border-b border-white/10 bg-white/5 text-xs text-slate-400 uppercase"><tr><th className="px-4 py-3">User</th><th className="px-4 py-3">Department</th><th className="px-4 py-3">Class</th><th className="px-4 py-3">Joined</th><th className="px-4 py-3">Role</th><th className="px-4 py-3 text-right">Action</th></tr></thead>
-          <tbody className="divide-y divide-white/10">{users.map((account) => {
+          <thead className="border-b border-rule bg-paper-2 text-sm text-muted"><tr><th className="px-4 py-3">User</th><th className="px-4 py-3">Department</th><th className="px-4 py-3">Class</th><th className="px-4 py-3">Joined</th><th className="px-4 py-3">Role</th><th className="px-4 py-3 text-right">Action</th></tr></thead>
+          <tbody className="divide-y divide-rule">{users.map((account) => {
             const self = account.id === currentUser.id
-            return <tr key={account.id} className="hover:bg-white/[0.03]">
-              <td className="px-4 py-3"><div className="flex items-center gap-3"><Avatar name={account.full_name} /><div><p className="font-medium text-white">{account.full_name}</p><p className="text-xs text-slate-500">{account.reg_no} · {account.email}</p></div></div></td>
-              <td className="px-4 py-3 text-slate-300">{account.department}</td>
-              <td className="px-4 py-3 text-slate-400">Sem {account.semester}{account.section}</td>
-              <td className="px-4 py-3 text-slate-400">{formatDateTime(account.created_at)}</td>
+            return <tr key={account.id} className="hover:bg-paper-2">
+              <td className="px-4 py-3"><div className="flex items-center gap-3"><Avatar name={account.full_name} /><div><p className="font-medium text-ink">{account.full_name}</p><p className="text-xs text-muted">{account.reg_no}, {account.email}</p></div></div></td>
+              <td className="px-4 py-3 text-ink">{account.department}</td>
+              <td className="px-4 py-3 text-muted">Sem {account.semester}{account.section}</td>
+              <td className="px-4 py-3 text-muted">{formatDateTime(account.created_at)}</td>
               <td className="px-4 py-3">{self ? <RoleBadge role={account.role} /> : <select className="input min-w-36 py-1.5" value={account.role} disabled={busyId === account.id} onChange={(e) => changeRole(account, e.target.value)}>{roleOrder.map((r) => <option key={r} value={r}>{ROLES[r].label}</option>)}</select>}</td>
-              <td className="px-4 py-3 text-right"><button className="rounded-lg p-2 text-slate-500 hover:bg-red-500/10 hover:text-red-300 disabled:opacity-30" disabled={self || busyId === account.id} onClick={() => remove(account)} title={self ? 'You cannot delete your own account' : 'Delete user'}><Trash2 className="h-4 w-4" /></button></td>
+              <td className="px-4 py-3 text-right"><button className="rounded-lg p-2 text-muted hover:bg-signal-wash hover:text-signal disabled:opacity-30" disabled={self || busyId === account.id} onClick={() => remove(account)} title={self ? 'You cannot delete your own account' : 'Delete user'}><Trash2 className="h-4 w-4" /></button></td>
             </tr>
           })}</tbody>
         </table>

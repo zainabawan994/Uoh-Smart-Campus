@@ -1,17 +1,25 @@
-"""Class timetables: student views, admin form entry and CSV bulk upload."""
+"""Class timetables (student views, admin form entry, CSV bulk upload) and students' own uploaded timetables."""
 import csv
 import io
+import time as clock
+from collections import defaultdict, deque
 from typing import Optional
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, Body, Depends, File, HTTPException, Query, UploadFile, status
 from pydantic import ValidationError
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import get_current_user, require_roles
 from app.database import get_db
-from app.models import Timetable, User, UserRole
-from app.schemas import DAYS, CSVUploadResult, MessageResponse, TimetableCreate, TimetableOut, TimetableUpdate
+from app.config import settings
+from app.menu_ocr import MenuExtractionError
+from app.models import PersonalTimetable, Timetable, User, UserRole
+from app.schemas import (
+    DAYS, CSVUploadResult, MessageResponse, MySchedule, PersonalRow, PersonalRowOut, TimetableCreate, TimetableOut,
+    TimetableRead, TimetableUpdate,
+)
+from app.timetable_reader import read_timetable
 
 router = APIRouter(prefix="/api/timetable", tags=["timetable"])
 admin_only = require_roles(UserRole.admin)
@@ -21,6 +29,10 @@ CSV_COLUMNS = [
     "subject_name", "teacher_name", "room_no", "start_time", "end_time",
 ]
 MAX_CSV_BYTES = 1024 * 1024
+MAX_PERSONAL_ROWS = 150
+READS_PER_HOUR = 10
+# shortcut: per-process memory (the app runs one worker); move to the database if it ever runs several
+_reads: dict = defaultdict(deque)
 
 
 def _normalize_day(day: Optional[str]) -> Optional[str]:
@@ -73,6 +85,72 @@ async def class_options(db: AsyncSession = Depends(get_db), _: User = Depends(ge
     return [{"department": d, "semester": s, "section": sec} for d, s, sec in rows]
 
 
+# ---------------- A student's own timetable ----------------
+@router.get("/mine", response_model=MySchedule)
+async def my_schedule(day: Optional[str] = None, db: AsyncSession = Depends(get_db), user: User = Depends(get_current_user)):
+    """The student's uploaded timetable if they have one, otherwise their class timetable."""
+    day = _normalize_day(day)
+    stmt = select(PersonalTimetable).where(PersonalTimetable.user_id == user.id)
+    if (await db.execute(stmt.limit(1))).first():
+        source = "personal"
+    else:
+        source = "class"
+        stmt = select(Timetable).where(
+            Timetable.department == user.department, Timetable.semester == user.semester, Timetable.section == user.section
+        )
+    model = PersonalTimetable if source == "personal" else Timetable
+    if day:
+        stmt = stmt.where(model.day_of_week == day)
+    rows = (await db.execute(stmt)).scalars().all()
+    rows = sorted(rows, key=lambda r: (DAYS.index(r.day_of_week), r.start_time))
+    return MySchedule(source=source, rows=[PersonalRowOut.model_validate(r) for r in rows])
+
+
+@router.post("/mine/read", response_model=TimetableRead)
+async def read_my_file(file: UploadFile = File(...), user: User = Depends(get_current_user)):
+    """Read a PDF, photo, Excel or CSV timetable. Nothing is saved; the student reviews the rows first."""
+    recent = _reads[user.id]
+    now = clock.monotonic()
+    while recent and now - recent[0] > 3600:
+        recent.popleft()
+    if len(recent) >= READS_PER_HOUR:
+        raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "You have read 10 files in the last hour. Try again later.")
+    max_bytes = settings.MAX_UPLOAD_MB * 1024 * 1024
+    data = await file.read(max_bytes + 1)
+    if len(data) > max_bytes:
+        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, f"The file must be under {settings.MAX_UPLOAD_MB} MB")
+    recent.append(now)
+    who = f"{user.department}, semester {user.semester}, section {user.section}" if user.semester else user.department
+    try:
+        rows, skipped = await read_timetable(data, who)
+    except MenuExtractionError as exc:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc)) from exc
+    if not rows:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "No classes were found in this file. Try a clearer photo or another format.")
+    return TimetableRead(rows=rows, skipped=skipped)
+
+
+@router.put("/mine", response_model=MessageResponse)
+async def save_mine(
+    rows: list[PersonalRow] = Body(..., max_length=MAX_PERSONAL_ROWS),
+    db: AsyncSession = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    """Replace the student's own timetable with the reviewed rows."""
+    if not rows:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Add at least one class, or switch back to the class timetable")
+    await db.execute(delete(PersonalTimetable).where(PersonalTimetable.user_id == user.id))
+    db.add_all(PersonalTimetable(user_id=user.id, **r.model_dump()) for r in rows)
+    await db.flush()
+    return MessageResponse(detail=f"Saved {len(rows)} classes")
+
+
+@router.delete("/mine", response_model=MessageResponse)
+async def delete_mine(db: AsyncSession = Depends(get_db), user: User = Depends(get_current_user)):
+    await db.execute(delete(PersonalTimetable).where(PersonalTimetable.user_id == user.id))
+    return MessageResponse(detail="Back to your class timetable")
+
+
 @router.post("", response_model=TimetableOut, status_code=status.HTTP_201_CREATED)
 async def create_entry(data: TimetableCreate, db: AsyncSession = Depends(get_db), _: User = Depends(admin_only)):
     entry = Timetable(**data.model_dump())
@@ -81,7 +159,7 @@ async def create_entry(data: TimetableCreate, db: AsyncSession = Depends(get_db)
     return entry
 
 
-@router.put("/{entry_id}", response_model=TimetableOut)
+@router.put("/{entry_id:int}", response_model=TimetableOut)
 async def update_entry(
     entry_id: int, data: TimetableUpdate, db: AsyncSession = Depends(get_db), _: User = Depends(admin_only)
 ):
@@ -94,7 +172,7 @@ async def update_entry(
     return entry
 
 
-@router.delete("/{entry_id}", response_model=MessageResponse)
+@router.delete("/{entry_id:int}", response_model=MessageResponse)
 async def delete_entry(entry_id: int, db: AsyncSession = Depends(get_db), _: User = Depends(admin_only)):
     entry = await db.get(Timetable, entry_id)
     if entry is None:

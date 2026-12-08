@@ -3,7 +3,6 @@
 Note: adds 6 failed logins for a non-existent account from this machine; they expire after 15 minutes.
 """
 import asyncio
-import json
 import os
 import time
 import uuid
@@ -87,11 +86,12 @@ def main():
         session = c.post("/api/auth/login", json={"identifier": STUDENT[0], "password": STUDENT[1]}).cookies["uoh_session"]
 
         async def ws_ok(origin):
-            url = BASE.replace("http", "ws") + "/ws/chat"
+            url = BASE.replace("http", "ws") + "/ws/cafe"
             headers = {"Cookie": f"uoh_session={session}", "Origin": origin}
             async with websockets.connect(url, additional_headers=headers) as ws:
                 try:
-                    return json.loads(await ws.recv()).get("type") == "history"
+                    await ws.send("ping")
+                    return await ws.recv() == "pong"
                 except websockets.ConnectionClosed:
                     return False
         assert asyncio.run(ws_ok("http://localhost:5173")) is True

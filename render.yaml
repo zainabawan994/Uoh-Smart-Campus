@@ -21,7 +21,7 @@ services:
         value: production
       - key: COOKIE_SECURE
         value: "true"
-      - key: ANTHROPIC_API_KEY
+      - key: GEMINI_API_KEY
         sync: false   # paste it in the dashboard
       - key: ADMIN_PASSWORD     # first admin (A00-0001) is created from this on first start
         sync: false

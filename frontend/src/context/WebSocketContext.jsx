@@ -10,32 +10,10 @@ function sortAlerts(list) {
   return [...list].sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
 }
 
-/**
- * Two app-wide sockets:
- *  - /ws/chat for every signed-in user (messages + who is online)
- *  - /ws/emergency for security staff and admins (live SOS alerts + siren)
- */
+/** App-wide socket: /ws/emergency for security staff and admins (live SOS alerts + siren). */
 export function WebSocketProvider({ children }) {
   const { user } = useAuth()
   const isResponder = user?.role === 'security' || user?.role === 'admin'
-
-  // ---------------- Live chat ----------------
-  const [messages, setMessages] = useState([])
-  const [online, setOnline] = useState([])
-  const [chatError, setChatError] = useState(null)
-
-  const onChat = useCallback((data) => {
-    if (data.type === 'history') setMessages(data.messages)
-    else if (data.type === 'presence') setOnline(data.users)
-    else if (data.type === 'message') setMessages((prev) => [...prev.slice(-199), data])
-    else if (data.type === 'error') {
-      setChatError(data.detail)
-      setTimeout(() => setChatError(null), 3000)
-    }
-  }, [])
-  const chat = useSocket('/ws/chat', { enabled: Boolean(user), onMessage: onChat })
-  const chatSend = chat.send
-  const sendChat = useCallback((text) => chatSend({ message: text }), [chatSend])
 
   // ------------- Emergency alerts -------------
   const [alerts, setAlerts] = useState([])
@@ -98,10 +76,6 @@ export function WebSocketProvider({ children }) {
 
   const dismissLatest = useCallback(() => setLatestAlert(null), [])
 
-  const chatValue = useMemo(
-    () => ({ status: chat.status, messages, online, error: chatError, send: sendChat }),
-    [chat.status, messages, online, chatError, sendChat],
-  )
   const emergencyValue = useMemo(
     () => ({
       status: emergency.status, alerts, latestAlert, dismissLatest,
@@ -109,7 +83,7 @@ export function WebSocketProvider({ children }) {
     }),
     [emergency.status, alerts, latestAlert, dismissLatest, upsertAlerts, soundOn, enableSound, disableSound],
   )
-  const value = useMemo(() => ({ chat: chatValue, emergency: emergencyValue }), [chatValue, emergencyValue])
+  const value = useMemo(() => ({ emergency: emergencyValue }), [emergencyValue])
 
   return <WebSocketContext.Provider value={value}>{children}</WebSocketContext.Provider>
 }

@@ -78,7 +78,7 @@ class UserOut(ORMModel):
 
 
 class UserBrief(ORMModel):
-    """Embedded author info for alerts, posts, comments, chat."""
+    """Embedded author info for alerts, posts and comments."""
 
     id: uuid.UUID
     reg_no: str
@@ -158,7 +158,7 @@ class PostOut(ORMModel):
     likes_count: int
     created_at: datetime
     user: UserBrief
-    comments: list[CommentOut] = []
+    comments_count: int = 0
     liked_by_me: bool = False
 
 
@@ -168,30 +168,11 @@ class LikeResult(BaseModel):
     likes_count: int
 
 
-# ----------------------------- Live Chat -------------------------------- #
-class ChatMessageIn(BaseModel):
-    message: str = Field(..., min_length=1, max_length=1000)
-
-
-class ChatMessageOut(BaseModel):
-    type: str = "message"
-    sender_id: uuid.UUID
-    sender_name: str
-    reg_no: str
-    department: str
-    message: str
-    timestamp: datetime
-
-
 # ------------------------------ Timetable ------------------------------- #
-class TimetableBase(BaseModel):
-    department: str = Field(..., min_length=2, max_length=100)
-    semester: int = Field(..., ge=1, le=12)
-    section: str = Field(..., min_length=1, max_length=10)
+class ClassSlot(BaseModel):
+    """One period: day and times, validated the same way for class and personal timetables."""
+
     day_of_week: str
-    subject_name: str = Field(..., min_length=1, max_length=150)
-    teacher_name: str = Field(..., min_length=1, max_length=120)
-    room_no: str = Field(..., min_length=1, max_length=30)
     start_time: time
     end_time: time
 
@@ -203,16 +184,25 @@ class TimetableBase(BaseModel):
             raise ValueError(f"day_of_week must be one of {', '.join(DAYS)}")
         return v
 
-    @field_validator("section")
-    @classmethod
-    def upper_section(cls, v: str) -> str:
-        return v.strip().upper()
-
     @model_validator(mode="after")
     def check_times(self):
         if self.end_time <= self.start_time:
             raise ValueError("end_time must be after start_time")
         return self
+
+
+class TimetableBase(ClassSlot):
+    department: str = Field(..., min_length=2, max_length=100)
+    semester: int = Field(..., ge=1, le=12)
+    section: str = Field(..., min_length=1, max_length=10)
+    subject_name: str = Field(..., min_length=1, max_length=150)
+    teacher_name: str = Field(..., min_length=1, max_length=120)
+    room_no: str = Field(..., min_length=1, max_length=30)
+
+    @field_validator("section")
+    @classmethod
+    def upper_section(cls, v: str) -> str:
+        return v.strip().upper()
 
 
 class TimetableCreate(TimetableBase):
@@ -225,6 +215,28 @@ class TimetableUpdate(TimetableBase):
 
 class TimetableOut(ORMModel, TimetableBase):
     id: int
+
+
+class PersonalRow(ClassSlot):
+    """A row of a student's own timetable. Teacher and room may be blank when the file doesn't show them."""
+
+    subject_name: str = Field(..., min_length=1, max_length=150)
+    teacher_name: str = Field("", max_length=120)
+    room_no: str = Field("", max_length=30)
+
+
+class PersonalRowOut(ORMModel, PersonalRow):
+    id: int
+
+
+class MySchedule(BaseModel):
+    source: str  # "personal" (the student's upload) or "class" (the official class timetable)
+    rows: list[PersonalRowOut]
+
+
+class TimetableRead(BaseModel):
+    rows: list[PersonalRow]
+    skipped: int  # rows the reader found but that failed validation
 
 
 class CSVUploadResult(BaseModel):

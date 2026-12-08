@@ -1,11 +1,12 @@
 """Campus social feed: posts with image upload, likes and nested comments."""
 import uuid
+from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
 import aiofiles
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -59,10 +60,8 @@ def _delete_image(image_url: Optional[str]) -> None:
 
 
 def _post_query():
-    return select(CampusPost).options(
-        selectinload(CampusPost.user),
-        selectinload(CampusPost.comments).selectinload(PostComment.user),
-    )
+    # Comments are not loaded here: a busy post could carry thousands. The feed shows a count; the thread loads on open.
+    return select(CampusPost).options(selectinload(CampusPost.user))
 
 
 async def _to_out(db: AsyncSession, posts: list[CampusPost], user: User) -> list[PostOut]:
@@ -74,10 +73,16 @@ async def _to_out(db: AsyncSession, posts: list[CampusPost], user: User) -> list
         )
     )
     liked_ids = set(liked.scalars().all())
+    counts = dict((await db.execute(
+        select(PostComment.post_id, func.count())
+        .where(PostComment.post_id.in_([p.id for p in posts]))
+        .group_by(PostComment.post_id)
+    )).all())
     out = []
     for p in posts:
         item = PostOut.model_validate(p)
         item.liked_by_me = p.id in liked_ids
+        item.comments_count = counts.get(p.id, 0)
         out.append(item)
     return out
 
@@ -85,12 +90,15 @@ async def _to_out(db: AsyncSession, posts: list[CampusPost], user: User) -> list
 @router.get("", response_model=list[PostOut])
 async def list_posts(
     category: Optional[PostCategory] = None,
-    skip: int = Query(0, ge=0),
+    before: Optional[datetime] = Query(None, description="created_at of the last post already shown (next page)"),
     limit: int = Query(20, ge=1, le=100),
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    stmt = _post_query().order_by(CampusPost.created_at.desc()).offset(skip).limit(limit)
+    # Cursor paging: stays fast deep into the feed, and new posts can't shift the next page into duplicates.
+    stmt = _post_query().order_by(CampusPost.created_at.desc()).limit(limit)
+    if before:
+        stmt = stmt.where(CampusPost.created_at < before)
     if category:
         stmt = stmt.where(CampusPost.category == category)
     posts = (await db.execute(stmt)).scalars().all()
@@ -183,6 +191,24 @@ async def toggle_like(
         .returning(CampusPost.likes_count)
     )
     return LikeResult(post_id=post_id, liked=liked, likes_count=max(new_count.scalar_one(), 0))
+
+
+@router.get("/{post_id:uuid}/comments", response_model=list[CommentOut])
+async def list_comments(
+    post_id: uuid.UUID,
+    limit: int = Query(500, ge=1, le=500),
+    db: AsyncSession = Depends(get_db),
+    _: User = Depends(get_current_user),
+):
+    # shortcut: only the oldest 500 comments of a post (replies always come after their parent), add paging if a post outgrows it
+    result = await db.execute(
+        select(PostComment)
+        .options(selectinload(PostComment.user))
+        .where(PostComment.post_id == post_id)
+        .order_by(PostComment.created_at, PostComment.id)
+        .limit(limit)
+    )
+    return result.scalars().all()
 
 
 @router.post("/{post_id:uuid}/comments", response_model=CommentOut, status_code=status.HTTP_201_CREATED)

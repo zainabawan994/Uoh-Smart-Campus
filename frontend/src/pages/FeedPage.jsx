@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Newspaper } from 'lucide-react'
 import api, { errorMessage } from '../api/client'
 import CreatePost from '../components/CreatePost'
 import PostCard from '../components/PostCard'
@@ -23,7 +22,7 @@ export default function FeedPage() {
   const [error, setError] = useState(null)
 
   const fetchPage = useCallback(
-    (skip) => api.get('/api/posts', { params: { category: category || undefined, skip, limit: PAGE_SIZE } }).then((r) => r.data),
+    (before) => api.get('/api/posts', { params: { category: category || undefined, before, limit: PAGE_SIZE } }).then((r) => r.data),
     [category],
   )
 
@@ -31,7 +30,7 @@ export default function FeedPage() {
     let cancelled = false
     setLoading(true)
     setError(null)
-    fetchPage(0)
+    fetchPage()
       .then((data) => {
         if (cancelled) return
         setPosts(data)
@@ -47,7 +46,7 @@ export default function FeedPage() {
   const loadMore = async () => {
     setLoadingMore(true)
     try {
-      const data = await fetchPage(posts.length)
+      const data = await fetchPage(posts.at(-1)?.created_at)
       setPosts((prev) => {
         const seen = new Set(prev.map((p) => p.id))
         return [...prev, ...data.filter((p) => !seen.has(p.id))]
@@ -68,13 +67,12 @@ export default function FeedPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <PageHeader icon={Newspaper} title="Campus Feed" subtitle="Lost & found, study help and campus updates" />
+      <PageHeader title="Campus Feed" subtitle="Lost & found, study help and campus updates" />
       <CreatePost onCreated={created} />
 
       <div className="mb-4 flex flex-wrap gap-2">
         {TABS.map((t) => (
-          <button key={t.key} onClick={() => setCategory(t.key)}
-            className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition ${category === t.key ? 'border-[#7c3aed] bg-[#7c3aed] text-white!' : 'border-[#18354f]/20 bg-white! text-[#18354f] hover:border-[#18354f]/50'}`}>
+          <button type="button" key={t.key} onClick={() => setCategory(t.key)} aria-pressed={category === t.key} className="tab">
             {t.label}
           </button>
         ))}
