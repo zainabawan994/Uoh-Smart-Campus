@@ -281,6 +281,7 @@ class EventOut(ORMModel):
     event_date: Optional[str]
     source_url: str
     image_url: Optional[str] = None
+    society: Optional[str] = None
     scraped_at: datetime
 
     @computed_field
@@ -298,6 +299,17 @@ class EventOut(ORMModel):
 
 class EventImport(BaseModel):
     url: str = Field(..., min_length=8, max_length=1000)
+    society: Optional[str] = Field(None, max_length=100)
+
+
+class EventCreate(BaseModel):
+    """An event typed in by hand, e.g. a society's event that was never posted online."""
+
+    title: str = Field(..., min_length=3, max_length=500)
+    summary: Optional[str] = Field(None, max_length=3000)
+    event_date: Optional[str] = Field(None, max_length=100)
+    society: Optional[str] = Field(None, max_length=100)
+    link: Optional[str] = Field(None, max_length=1000, pattern=r"^https://")  # https only: it becomes a clickable href
 
 
 class SyncResult(BaseModel):

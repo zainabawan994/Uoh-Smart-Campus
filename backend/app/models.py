@@ -249,6 +249,7 @@ class ScrapedEvent(Base):
     event_date: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     source_url: Mapped[str] = mapped_column(String(1000), unique=True, nullable=False)
     image_url: Mapped[Optional[str]] = mapped_column(String(1000), nullable=True)
+    society: Mapped[Optional[str]] = mapped_column(String(100), nullable=True, index=True)  # e.g. Computing Society
     scraped_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False, index=True
     )

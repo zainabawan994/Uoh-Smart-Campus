@@ -51,6 +51,7 @@ async def init_db() -> None:
         await conn.execute(
             text("ALTER TABLE scraped_events ADD COLUMN IF NOT EXISTS image_url VARCHAR(1000)")
         )
+        await conn.execute(text("ALTER TABLE scraped_events ADD COLUMN IF NOT EXISTS society VARCHAR(100)"))
 
 
 async def close_db() -> None:

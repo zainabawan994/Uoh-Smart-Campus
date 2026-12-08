@@ -104,6 +104,16 @@ def main():
         ok(c.post("/api/events/import", json={"url": "https://www.facebook.com/x"}, headers=H["student"][0]), 403)
         print("event import guards: ok")
 
+        # Manual society event: admin adds, it filters by society, students cannot add, admin deletes.
+        ev = ok(c.post("/api/events", json={"title": "E2E Society Meetup", "society": "E2E Society", "event_date": "Friday"}, headers=H["admin"][0]), 201)
+        assert ev["platform"] == "manual" and ev["society"] == "E2E Society", ev
+        assert [e["id"] for e in ok(c.get("/api/events", params={"society": "E2E Society"}, headers=H["student"][0]))] == [ev["id"]]
+        assert "E2E Society" in ok(c.get("/api/events/societies", headers=H["student"][0]))
+        ok(c.post("/api/events", json={"title": "x" * 5}, headers=H["student"][0]), 403)
+        ok(c.post("/api/events", json={"title": "Bad link", "link": "javascript:alert(1)"}, headers=H["admin"][0]), 422)
+        ok(c.delete(f"/api/events/{ev['id']}", headers=H["admin"][0]))
+        print("manual society event add / filter / delete: ok")
+
     print("ALL WRITE FLOWS OK")
 
 

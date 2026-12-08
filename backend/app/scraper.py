@@ -145,6 +145,8 @@ def _host_matches(url: str, hosts: tuple[str, ...]) -> bool:
 
 
 def platform_of(url: str) -> str:
+    if url.startswith("manual:"):  # typed in by an admin, no source page
+        return "manual"
     for platform, hosts in PLATFORMS.items():
         if _host_matches(url, hosts):
             return platform
