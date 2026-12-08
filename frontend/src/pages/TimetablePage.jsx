@@ -72,7 +72,7 @@ function MyTimetableUpload({ onClose, onSaved }) {
     e.preventDefault(); if (!file) return; setBusy(true); setError(null)
     const form = new FormData(); form.append('file', file)
     try {
-      const res = await api.post('/api/timetable/mine/read', form)
+      const res = await api.post('/api/timetable/mine/read', form, { timeout: 130000 }) // photos and PDFs go to Gemini, which can take a minute
       setRows(res.data.rows.map((r) => ({ ...r, start_time: r.start_time.slice(0, 5), end_time: r.end_time.slice(0, 5) })))
       setSkipped(res.data.skipped)
     } catch (err) { setError(errorMessage(err)) } finally { setBusy(false) }

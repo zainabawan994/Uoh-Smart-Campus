@@ -122,7 +122,7 @@ async def read_my_file(file: UploadFile = File(...), user: User = Depends(get_cu
     recent.append(now)
     who = f"{user.department}, semester {user.semester}, section {user.section}" if user.semester else user.department
     try:
-        rows, skipped = await read_timetable(data, who)
+        rows, skipped = await read_timetable(data, who, user.semester, user.section)
     except MenuExtractionError as exc:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(exc)) from exc
     if not rows:

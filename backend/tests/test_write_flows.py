@@ -65,6 +65,10 @@ def main():
         assert mine["source"] == "personal" and [r["subject_name"] for r in mine["rows"]] == ["My Lab"], mine
         ok(c.put("/api/timetable/mine", json=[{**rows[0], "end_time": "08:00"}], headers=S), 422)
         ok(c.post("/api/timetable/mine/read", files={"file": ("t.xls", b"\xd0\xcf\x11\xe0old", "application/vnd.ms-excel")}, headers=S), 422)
+        # A day-across grid is read without Gemini (no API key needed).
+        grid = b'Time,Monday,Tuesday\n8:30-9:30,"Anatomy\nDr. A\nRoom 12",-\n1:30-2:30,-,Physics\n'
+        got = ok(c.post("/api/timetable/mine/read", files={"file": ("t.csv", grid, "text/csv")}, headers=S))["rows"]
+        assert [(r["day_of_week"], r["subject_name"], r["room_no"], r["start_time"][:5]) for r in got] == [("Monday", "Anatomy", "12", "08:30"), ("Tuesday", "Physics", "", "13:30")], got
         ok(c.delete("/api/timetable/mine", headers=S))
         assert ok(c.get("/api/timetable/mine", headers=S))["source"] == "class"
         print("personal timetable save / show / delete: ok")
