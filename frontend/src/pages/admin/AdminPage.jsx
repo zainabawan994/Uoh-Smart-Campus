@@ -45,6 +45,15 @@ export default function AdminPage() {
       const counts = (await api.get('/api/users/stats')).data; setStats(counts)
     } catch (err) { setError(errorMessage(err)) } finally { setBusyId(null) }
   }
+  const setSociety = async (account) => {
+    const name = window.prompt(`Society ${account.full_name} represents (leave empty to remove):`, account.society || '')
+    if (name === null) return
+    setBusyId(account.id)
+    try {
+      const res = await api.patch(`/api/users/${account.id}/society`, { society: name.trim() || null })
+      setUsers((prev) => prev.map((u) => u.id === account.id ? res.data : u))
+    } catch (err) { setError(errorMessage(err)) } finally { setBusyId(null) }
+  }
   const remove = async (account) => {
     if (!window.confirm(`Permanently delete ${account.full_name} and their posts, comments and alerts?`)) return
     setBusyId(account.id)
@@ -70,7 +79,7 @@ export default function AdminPage() {
     {loading ? <PageLoader /> : users.length === 0 ? <div className="glass p-10 text-center text-muted"><Users className="mx-auto mb-2 h-9 w-9" />No matching users.</div> : (
       <div className="glass overflow-x-auto">
         <table className="w-full min-w-[850px] text-left text-sm">
-          <thead className="border-b border-rule bg-paper-2 text-sm text-muted"><tr><th className="px-4 py-3">User</th><th className="px-4 py-3">Department</th><th className="px-4 py-3">Class</th><th className="px-4 py-3">Joined</th><th className="px-4 py-3">Role</th><th className="px-4 py-3 text-right">Action</th></tr></thead>
+          <thead className="border-b border-rule bg-paper-2 text-sm text-muted"><tr><th className="px-4 py-3">User</th><th className="px-4 py-3">Department</th><th className="px-4 py-3">Class</th><th className="px-4 py-3">Joined</th><th className="px-4 py-3">Role</th><th className="px-4 py-3">Society rep</th><th className="px-4 py-3 text-right">Action</th></tr></thead>
           <tbody className="divide-y divide-rule">{users.map((account) => {
             const self = account.id === currentUser.id
             return <tr key={account.id} className="hover:bg-paper-2">
@@ -79,6 +88,7 @@ export default function AdminPage() {
               <td className="px-4 py-3 text-muted">Sem {account.semester}{account.section}</td>
               <td className="px-4 py-3 text-muted">{formatDateTime(account.created_at)}</td>
               <td className="px-4 py-3">{self ? <RoleBadge role={account.role} /> : <select className="input min-w-36 py-1.5" value={account.role} disabled={busyId === account.id} onChange={(e) => changeRole(account, e.target.value)}>{roleOrder.map((r) => <option key={r} value={r}>{ROLES[r].label}</option>)}</select>}</td>
+              <td className="px-4 py-3"><button type="button" className="rounded-sm text-sm text-accent underline-offset-4 hover:underline disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-focus" disabled={busyId === account.id} onClick={() => setSociety(account)}>{account.society || 'Make rep'}</button></td>
               <td className="px-4 py-3 text-right"><button className="rounded-lg p-2 text-muted hover:bg-signal-wash hover:text-signal disabled:opacity-30" disabled={self || busyId === account.id} onClick={() => remove(account)} title={self ? 'You cannot delete your own account' : 'Delete user'}><Trash2 className="h-4 w-4" /></button></td>
             </tr>
           })}</tbody>

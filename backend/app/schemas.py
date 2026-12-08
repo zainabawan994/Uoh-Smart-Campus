@@ -74,6 +74,7 @@ class UserOut(ORMModel):
     semester: int
     section: str
     role: UserRole
+    society: Optional[str] = None
     created_at: datetime
 
 
@@ -88,6 +89,10 @@ class UserBrief(ORMModel):
 
 class UserRoleUpdate(BaseModel):
     role: UserRole
+
+
+class UserSocietyUpdate(BaseModel):
+    society: Optional[str] = Field(None, max_length=100)  # empty or null removes the rep
 
 
 class Token(BaseModel):

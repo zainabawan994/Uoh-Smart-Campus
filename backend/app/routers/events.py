@@ -92,10 +92,13 @@ async def list_societies(db: AsyncSession = Depends(get_db), _: User = Depends(g
 
 
 @router.post("", response_model=EventOut, status_code=status.HTTP_201_CREATED)
-async def create_event(data: EventCreate, db: AsyncSession = Depends(get_db), _: User = Depends(require_roles(UserRole.admin))):
+async def create_event(data: EventCreate, db: AsyncSession = Depends(get_db), user: User = Depends(get_current_user)):
+    if user.role != UserRole.admin and not user.society:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Only admins and society reps can add events")
+    society = (data.society or "").strip() or None if user.role == UserRole.admin else user.society  # a rep posts only for their own society
     event = ScrapedEvent(
         title=data.title.strip(), summary=(data.summary or "").strip() or None, event_date=(data.event_date or "").strip() or None,
-        society=(data.society or "").strip() or None, source_url=data.link or f"manual:{uuid.uuid4()}",
+        society=society, source_url=data.link or f"manual:{uuid.uuid4()}",
         scraped_at=datetime.now(timezone.utc),
     )
     db.add(event)
@@ -108,10 +111,12 @@ async def create_event(data: EventCreate, db: AsyncSession = Depends(get_db), _:
 
 
 @router.delete("/{event_id}", response_model=MessageResponse)
-async def delete_event(event_id: int, db: AsyncSession = Depends(get_db), _: User = Depends(require_roles(UserRole.admin))):
+async def delete_event(event_id: int, db: AsyncSession = Depends(get_db), user: User = Depends(get_current_user)):
     event = await db.get(ScrapedEvent, event_id)
     if event is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Event not found")
+    if user.role != UserRole.admin and (not user.society or event.society != user.society):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "You can only remove your own society's events")
     await db.delete(event)
     await db.commit()
     return MessageResponse(detail="Event deleted")

@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.auth import require_roles
 from app.database import get_db
 from app.models import User, UserRole
-from app.schemas import MessageResponse, UserOut, UserRoleUpdate
+from app.schemas import MessageResponse, UserOut, UserRoleUpdate, UserSocietyUpdate
 
 router = APIRouter(prefix="/api/users", tags=["users (admin)"])
 admin_only = require_roles(UserRole.admin)
@@ -33,6 +33,17 @@ async def list_users(
     if role:
         stmt = stmt.where(User.role == role)
     return (await db.execute(stmt)).scalars().all()
+
+
+@router.patch("/{user_id}/society", response_model=UserOut)
+async def set_society(user_id: uuid.UUID, data: UserSocietyUpdate, db: AsyncSession = Depends(get_db), _: User = Depends(admin_only)):
+    """Make a user the rep of a society (they can then add and remove that society's events)."""
+    user = await db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "User not found")
+    user.society = (data.society or "").strip() or None
+    await db.flush()
+    return user
 
 
 @router.patch("/{user_id}/role", response_model=UserOut)

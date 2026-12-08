@@ -77,6 +77,7 @@ class User(Base):
         _enum(UserRole, "user_role"), nullable=False, default=UserRole.student, index=True
     )
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    society: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)  # set = this user is that society's rep
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )

@@ -61,8 +61,8 @@ function EventRow({ event, onDelete }) {
 }
 
 // Admins type in an event that was never posted online, such as a society meeting.
-function AddEventForm({ societies, onClose, onSaved }) {
-  const [form, setForm] = useState({ title: '', event_date: '', society: '', summary: '', link: '' })
+function AddEventForm({ societies, mySociety, onClose, onSaved }) {
+  const [form, setForm] = useState({ title: '', event_date: '', society: mySociety || '', summary: '', link: '' })
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }))
@@ -78,7 +78,7 @@ function AddEventForm({ societies, onClose, onSaved }) {
     <label className="block text-sm font-medium text-ink">Event name<input className="input mt-1" required minLength="3" maxLength="500" value={form.title} onChange={set('title')} /></label>
     <div className="grid gap-3 sm:grid-cols-2">
       <label className="block text-sm font-medium text-ink">Date and time<input className="input mt-1" maxLength="100" placeholder="12 December, 2:00 PM" value={form.event_date} onChange={set('event_date')} /></label>
-      <label className="block text-sm font-medium text-ink">Society<input className="input mt-1" list="society-names" maxLength="100" placeholder="Computing Society" value={form.society} onChange={set('society')} /></label>
+      <label className="block text-sm font-medium text-ink">Society<input className="input mt-1" list="society-names" maxLength="100" placeholder="Computing Society" readOnly={!!mySociety} value={form.society} onChange={set('society')} /></label>
     </div>
     <label className="block text-sm font-medium text-ink">Details<textarea className="input mt-1 min-h-24" maxLength="3000" placeholder="Venue, who can join, how to register" value={form.summary} onChange={set('summary')} /></label>
     <label className="block text-sm font-medium text-ink">Link (optional)<input className="input mt-1" type="url" pattern="https://.*" maxLength="1000" placeholder="https://forms.gle/…" value={form.link} onChange={set('link')} /></label>
@@ -99,6 +99,7 @@ function Chip({ active, onClick, children }) {
 export default function EventsPage() {
   const { user } = useAuth()
   const isAdmin = user.role === 'admin'
+  const canAdd = isAdmin || !!user.society  // society reps add their own society's events
   const [query, setQuery] = useState('')
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('')
@@ -171,14 +172,14 @@ export default function EventsPage() {
     <div className="mx-auto max-w-4xl">
       <PageHeader title="Events & Opportunities"
         subtitle="Workshops, seminars, competitions, sports, jobs and notices from uoh.edu.pk, Facebook, Instagram and LinkedIn in one place."
-        actions={isAdmin && <div className="flex flex-wrap gap-2">
-          <button type="button" className="btn btn-ghost" onClick={sync} disabled={syncing}>
+        actions={canAdd && <div className="flex flex-wrap gap-2">
+          {isAdmin && <button type="button" className="btn btn-ghost" onClick={sync} disabled={syncing}>
             {syncing ? <Spinner className="h-4 w-4" /> : <RefreshCw className="h-4 w-4" />} Find new events
-          </button>
+          </button>}
           <button type="button" className="btn btn-primary" onClick={() => setAddOpen(true)}><Plus className="h-4 w-4" /> Add an event</button>
         </div>} />
       <Modal open={addOpen} onClose={() => setAddOpen(false)} title="Add an event">
-        {addOpen && <AddEventForm societies={societies} onClose={() => setAddOpen(false)} onSaved={(e) => { setNotice(`Added: ${e.title}`); reload() }} />}
+        {addOpen && <AddEventForm societies={societies} mySociety={isAdmin ? null : user.society} onClose={() => setAddOpen(false)} onSaved={(e) => { setNotice(`Added: ${e.title}`); reload() }} />}
       </Modal>
 
       {isAdmin && <form onSubmit={importLink} className="glass mb-5 flex flex-wrap gap-2 p-3">
@@ -222,7 +223,7 @@ export default function EventsPage() {
           <div className="glass px-6 py-2 sm:px-10">{byDay(events).map(({ when, items }, i) => (
             <section key={`${i}-${when}`} className="pt-6 pb-1">
               <h2 className="max-w-none border-b-2 border-ink pb-2 font-sans text-sm font-semibold text-ink">{when}</h2>
-              <ul className="divide-y divide-rule">{items.map((event) => <EventRow key={event.id} event={event} onDelete={isAdmin ? remove : null} />)}</ul>
+              <ul className="divide-y divide-rule">{items.map((event) => <EventRow key={event.id} event={event} onDelete={isAdmin || (user.society && event.society === user.society) ? remove : null} />)}</ul>
             </section>
           ))}</div>
           {more && <button type="button" className="btn btn-ghost mt-6 w-full" onClick={loadMore}>Load more</button>}
