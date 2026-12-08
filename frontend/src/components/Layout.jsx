@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext'
 import { useRealtime } from '../context/WebSocketContext'
 import { ALERT_TYPES, APP_NAME } from '../lib/constants'
 import ChangePassword from './ChangePassword'
+import ClassReminders from './ClassReminders'
 import SOSButton from './SOSButton'
 import { Avatar, Modal, RoleBadge } from './ui'
 
@@ -65,7 +66,7 @@ export default function Layout() {
     <header className="sidebar sticky top-0 z-40 flex items-center justify-between px-4 py-3 lg:hidden"><Brand compact /><button type="button" onClick={() => setMenuOpen(true)} className="side-action rounded p-2" aria-label="Open menu"><Menu className="h-6 w-6" /></button></header>
     {menuOpen && <div className="fixed inset-0 z-50 lg:hidden"><div className="absolute inset-0 bg-ink/55" onClick={() => setMenuOpen(false)} /><aside className="sidebar absolute inset-y-0 left-0 w-72"><button type="button" onClick={() => setMenuOpen(false)} className="side-action absolute top-4 right-4 z-10 rounded p-1" aria-label="Close menu"><X className="h-5 w-5" /></button>{sidebar}</aside></div>}
     <main className={`mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-10 ${user.role === 'student' ? 'pb-28' : 'pb-8'}`}>{(user.role === 'security' || user.role === 'admin') && <NewAlertBanner />}<Outlet /></main>
-    {user.role === 'student' && <SOSButton />}
+    {user.role === 'student' && <><SOSButton /><ClassReminders /></>}
     <Modal open={passwordOpen} onClose={() => setPasswordOpen(false)} title="Change password">
       {passwordOpen && <ChangePassword onClose={() => setPasswordOpen(false)} />}
     </Modal>

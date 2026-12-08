@@ -38,3 +38,24 @@ export function playSiren(seconds = 4) {
   osc.stop(t + seconds)
   return true
 }
+
+/** Soft two-note chime for class reminders, repeated `times`. Returns false when audio is still locked. */
+export function playChime(times = 3) {
+  if (!audioReady()) return false
+  const t = ctx.currentTime
+  for (let i = 0; i < times * 2; i++) {
+    const start = t + i * 0.45
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.type = 'sine'
+    osc.frequency.value = i % 2 ? 660 : 880
+    gain.gain.setValueAtTime(0.0001, start)
+    gain.gain.exponentialRampToValueAtTime(0.25, start + 0.03)
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.4)
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+    osc.start(start)
+    osc.stop(start + 0.42)
+  }
+  return true
+}

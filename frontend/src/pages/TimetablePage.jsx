@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { FileUp, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Bell, BellOff, FileUp, Pencil, Plus, Trash2 } from 'lucide-react'
 import api, { errorMessage } from '../api/client'
 import { ErrorBanner, Modal, PageHeader, PageLoader, Spinner } from '../components/ui'
+import { remindersOn, setReminders } from '../components/ClassReminders'
 import { useAuth } from '../context/AuthContext'
 import { DAYS } from '../lib/constants'
 import { formatTime, nextClass, todayName } from '../lib/format'
@@ -157,6 +158,8 @@ export default function TimetablePage() {
   const [selected, setSelected] = useState(admin ? '' : 'mine')
   const [source, setSource] = useState(null)
   const [uploadOpen, setUploadOpen] = useState(false)
+  const [reminders, setRemindersState] = useState(remindersOn)
+  const toggleReminders = async () => { await setReminders(!reminders); setRemindersState(!reminders) }
   const [day, setDay] = useState(todayName())
   const [entries, setEntries] = useState([])
   const [loading, setLoading] = useState(true)
@@ -199,7 +202,9 @@ export default function TimetablePage() {
 
   return <div>
     <PageHeader title={admin ? 'Timetable Management' : 'Class Timetable'} subtitle={admin ? 'Create, edit and bulk-upload class schedules' : `${user.department}, semester ${user.semester}${user.section}`}
-      actions={admin && <><button className="btn btn-ghost" onClick={() => setCsvOpen(true)}><FileUp className="h-4 w-4" /> Upload CSV</button><button className="btn btn-primary" onClick={add}><Plus className="h-4 w-4" /> Add entry</button></>} />
+      actions={!admin ? <button type="button" className={`btn ${reminders ? 'btn-primary' : 'btn-ghost'}`} onClick={toggleReminders} aria-pressed={reminders}>
+        {reminders ? <Bell className="h-4 w-4" aria-hidden /> : <BellOff className="h-4 w-4" aria-hidden />} {reminders ? 'Class reminders on' : 'Remind me before class'}
+      </button> : <><button className="btn btn-ghost" onClick={() => setCsvOpen(true)}><FileUp className="h-4 w-4" /> Upload CSV</button><button className="btn btn-primary" onClick={add}><Plus className="h-4 w-4" /> Add entry</button></>} />
     <ErrorBanner message={error} onClose={() => setError(null)} />
     <div className="mb-5 space-y-3">
       <select className="input w-auto max-w-full" value={selected} onChange={(e) => setSelected(e.target.value)} aria-label="Class">

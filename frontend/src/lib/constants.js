@@ -52,7 +52,7 @@ export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Sa
 export const DEPARTMENTS = [
   'Computer Science', 'Information Technology', 'Software Engineering', 'Agriculture',
   'Environmental Sciences', 'Forestry & Wildlife Management', 'Food Science & Technology',
-  'Microbiology', 'Medical Laboratory Technology', 'Chemistry', 'Physics', 'Mathematics',
+  'Microbiology', 'Medical Laboratory Technology', 'Radiology', 'Chemistry', 'Physics', 'Mathematics',
   'Management Sciences', 'Economics', 'English', 'Education', 'Psychology', 'Law',
   'Islamic & Religious Studies',
 ]

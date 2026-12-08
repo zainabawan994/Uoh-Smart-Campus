@@ -65,3 +65,12 @@ export function nextClass(rows, now = new Date()) {
   const row = rows.find((r) => r.end_time > clock)
   return row ? { row, now: row.start_time <= clock, today: true } : null
 }
+
+/** When each of today's classes should ring: `leadMin` before it starts, or now if that moment passed but the class hasn't started. */
+export function reminderTimes(rows, now = new Date(), leadMin = 10) {
+  const at = (hhmm) => { const d = new Date(now); d.setHours(Number(hhmm.slice(0, 2)), Number(hhmm.slice(3, 5)), 0, 0); return d }
+  return rows
+    .map((row) => ({ row, start: at(row.start_time) }))
+    .filter(({ start }) => start > now)
+    .map(({ row, start }) => ({ row, at: new Date(Math.max(start - leadMin * 60000, now.getTime())) }))
+}
