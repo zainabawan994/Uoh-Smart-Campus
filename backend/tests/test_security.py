@@ -34,7 +34,7 @@ def main():
 
         # Security headers present.
         h = c.get("/api/health").headers
-        for name in ("x-content-type-options", "x-frame-options", "referrer-policy"):
+        for name in ("x-content-type-options", "x-frame-options", "referrer-policy", "content-security-policy"):
             assert name in h, name
         print("security headers: ok")
 

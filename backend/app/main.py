@@ -72,6 +72,10 @@ app = FastAPI(
     description="University of Haripur, KP, Pakistan: SOS alerts, social feed, timetable, cafeteria and events.",
     version="1.0.0",
     lifespan=lifespan,
+    # The API map helps attackers more than users once deployed.
+    docs_url=None if settings.ENVIRONMENT == "production" else "/docs",
+    redoc_url=None if settings.ENVIRONMENT == "production" else "/redoc",
+    openapi_url=None if settings.ENVIRONMENT == "production" else "/openapi.json",
 )
 
 app.middleware("http")(security_headers_middleware)
@@ -112,4 +116,5 @@ if (DIST / "index.html").is_file():
         file = (DIST / full_path).resolve()
         if full_path and file.is_file() and DIST in file.parents:
             return FileResponse(file)
-        return FileResponse(DIST / "index.html")
+        # Always revalidate the page, so a new deploy's scripts load instead of a cached old app.
+        return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
