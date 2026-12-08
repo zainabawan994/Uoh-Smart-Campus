@@ -36,6 +36,8 @@ async def scheduled_event_sync() -> None:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     if settings.SECRET_KEY in ("change-me", "change-me-to-a-long-random-string"):
+        if settings.ENVIRONMENT == "production":  # anyone could forge login tokens with the public default
+            raise RuntimeError("SECRET_KEY is the public default. Set a long random SECRET_KEY.")
         log.warning("SECRET_KEY is the default value. Set a random SECRET_KEY in .env before deploying.")
     Path(settings.UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
     await init_db()
