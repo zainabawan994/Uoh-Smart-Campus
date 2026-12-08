@@ -3,6 +3,7 @@
 Run (backend must be running on 8001):  python -m tests.test_write_flows
 Leaves one RESOLVED test SOS alert behind, because alerts have no delete endpoint.
 """
+import json
 import os
 import uuid
 
@@ -81,6 +82,17 @@ def main():
         ok(c.patch(f"/api/emergency/alerts/{alert['id']}/status", json={"status": "resolved"}, headers=H["security"][0]))
         ok(c.patch(f"/api/emergency/alerts/{alert['id']}/status", json={"status": "resolved"}, headers=H["student"][0]), 403)
         print("SOS raise / dispatch / resolve: ok")
+
+        # Every signed-in user hears about an SOS so people nearby can help, but never who sent it.
+        from websockets.sync.client import connect
+        with connect(BASE.replace("http", "ws") + "/ws/campus?token=" + H["cafe"][1]) as ws:
+            assert json.loads(ws.recv())["type"] == "snapshot"
+            sos = ok(c.post("/api/emergency/sos", json={"alert_type": "fire", "latitude": 33.99, "longitude": 72.91, "location_note": "E2E TEST - ignore"}, headers=H["student"][0]), 201)
+            msg = json.loads(ws.recv(timeout=10))
+            assert msg["type"] == "help" and msg["alert"]["id"] == sos["id"] and "user" not in msg["alert"], msg
+            ok(c.patch(f"/api/emergency/alerts/{sos['id']}/status", json={"status": "resolved"}, headers=H["security"][0]))
+            assert json.loads(ws.recv(timeout=10))["alert"]["status"] == "resolved"
+        print("SOS help request to everyone, without the name: ok")
 
         # Cafe: manager creates, toggles, edits, deletes; students cannot.
         item = ok(c.post("/api/cafe/menu", json={"item_name": "E2E Tea", "category": "beverages", "price": 50}, headers=H["cafe"][0]), 201)

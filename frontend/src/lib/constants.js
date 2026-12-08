@@ -50,10 +50,13 @@ export const CAFE_CATEGORIES = {
 export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
 export const DEPARTMENTS = [
-  'Computer Science', 'Information Technology', 'Software Engineering', 'Agriculture',
+  'Computer Science', 'Information Technology', 'Software Engineering', 'Artificial Intelligence',
+  'Data Science', 'Cyber Security', 'Telecommunication & Networking', 'Robotics & Intelligent Systems', 'Agriculture',
   'Environmental Sciences', 'Forestry & Wildlife Management', 'Food Science & Technology',
   'Microbiology', 'Medical Laboratory Technology', 'Radiology', 'Chemistry', 'Physics', 'Mathematics',
-  'Management Sciences', 'Economics', 'English', 'Education', 'Psychology', 'Law',
+  'Management Sciences', 'Business Administration', 'Accounting & Finance', 'Banking & Finance', 'Business Analytics',
+  'Public Administration & Governance', 'Tourism & Hospitality Management', 'Mathematics (M.Phil/Ph.D)', 'Statistics (M.Phil)',
+  'Economics', 'English', 'Education', 'Psychology', 'Law',
   'Islamic & Religious Studies',
 ]
 

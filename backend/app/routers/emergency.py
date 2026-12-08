@@ -12,7 +12,7 @@ from app.auth import get_current_user, get_ws_user, require_roles
 from app.database import AsyncSessionLocal, get_db
 from app.models import AlertStatus, EmergencyAlert, User, UserRole
 from app.schemas import AlertOut, AlertStatusUpdate, SOSCreate
-from app.ws_manager import emergency_manager
+from app.ws_manager import campus_ws, emergency_manager
 
 router = APIRouter(prefix="/api/emergency", tags=["emergency"])
 ws_router = APIRouter(tags=["websockets"])
@@ -74,6 +74,7 @@ async def send_sos(
     await db.commit()  # persist before notifying the control room
 
     await emergency_manager.broadcast({"type": "new_alert", "alert": out.model_dump()})
+    await campus_ws.broadcast({"type": "help", "alert": _public(out)})
     return out
 
 
@@ -130,7 +131,39 @@ async def update_status(
     await db.commit()
 
     await emergency_manager.broadcast({"type": "alert_updated", "alert": out.model_dump()})
+    await campus_ws.broadcast({"type": "help", "alert": _public(out)})
     return out
+
+
+def _public(alert: AlertOut) -> dict:
+    """What every user sees of an SOS: what and where, never who (name, ID, phone stay with security)."""
+    return alert.model_dump(include={"id", "alert_type", "latitude", "longitude", "location_note", "status", "created_at"})
+
+
+@ws_router.websocket("/ws/campus")
+async def campus_ws_endpoint(websocket: WebSocket, token: Optional[str] = None):
+    """Any signed-in user: open SOS alerts nearby people can help with."""
+    user = await get_ws_user(websocket, token)
+    if user is None:
+        await websocket.accept()
+        await websocket.close(code=4401, reason="Sign in first")
+        return
+    await campus_ws.connect(websocket, user)
+    try:
+        async with AsyncSessionLocal() as db:
+            result = await db.execute(
+                select(EmergencyAlert).options(selectinload(EmergencyAlert.user))
+                .where(EmergencyAlert.status != AlertStatus.resolved).order_by(EmergencyAlert.created_at.desc())
+            )
+            open_alerts = [_public(AlertOut.model_validate(a)) for a in result.scalars().all()]
+        await campus_ws.send(websocket, {"type": "snapshot", "alerts": open_alerts})
+        while True:
+            if await websocket.receive_text() == "ping":
+                await websocket.send_text("pong")
+    except WebSocketDisconnect:
+        pass
+    finally:
+        await campus_ws.disconnect(websocket)
 
 
 @ws_router.websocket("/ws/emergency")

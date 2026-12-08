@@ -49,6 +49,18 @@ function NewAlertBanner() {
   </div>
 }
 
+// Open SOS alerts for everyone who is not security staff, so people nearby can go and help.
+function HelpBanner() {
+  const { help } = useRealtime(); const [hidden, setHidden] = useState([])
+  const shown = help.filter((a) => !hidden.includes(a.id))
+  if (!shown.length) return null
+  return <div className="mb-6 space-y-2">{shown.map((a) => <div key={a.id} role="alert" className="flex flex-wrap items-center gap-3 rounded-md border border-signal-rule border-l-4 border-l-signal bg-signal-wash px-4 py-3 text-signal-2">
+    <Siren className="h-5 w-5 shrink-0" aria-hidden /><span className="flex-1 text-sm"><b>Someone needs help: {ALERT_TYPES[a.alert_type]?.label || 'Emergency'}</b>{a.location_note ? `, ${a.location_note}` : ''}{a.status === 'dispatched' ? '. Security is on the way.' : ''}</span>
+    <a href={`https://www.google.com/maps?q=${a.latitude},${a.longitude}`} target="_blank" rel="noopener noreferrer" className="btn btn-danger">Show location</a>
+    <button type="button" onClick={() => setHidden((h) => [...h, a.id])} className="rounded p-1 hover:bg-signal-rule focus-visible:outline-2 focus-visible:outline-signal" aria-label="Dismiss"><X className="h-4 w-4" /></button>
+  </div>)}</div>
+}
+
 export default function Layout() {
   const { user, logout } = useAuth(); const { emergency } = useRealtime(); const [menuOpen, setMenuOpen] = useState(false); const [passwordOpen, setPasswordOpen] = useState(false); const location = useLocation()
   const activeAlerts = emergency.alerts.filter((a) => a.status === 'active').length
@@ -65,7 +77,7 @@ export default function Layout() {
     <aside className="sidebar fixed inset-y-0 left-0 z-40 hidden w-64 lg:block">{sidebar}</aside>
     <header className="sidebar sticky top-0 z-40 flex items-center justify-between px-4 py-3 lg:hidden"><Brand compact /><button type="button" onClick={() => setMenuOpen(true)} className="side-action rounded p-2" aria-label="Open menu"><Menu className="h-6 w-6" /></button></header>
     {menuOpen && <div className="fixed inset-0 z-50 lg:hidden"><div className="absolute inset-0 bg-ink/55" onClick={() => setMenuOpen(false)} /><aside className="sidebar absolute inset-y-0 left-0 w-72"><button type="button" onClick={() => setMenuOpen(false)} className="side-action absolute top-4 right-4 z-10 rounded p-1" aria-label="Close menu"><X className="h-5 w-5" /></button>{sidebar}</aside></div>}
-    <main className={`mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-10 ${user.role === 'student' ? 'pb-28' : 'pb-8'}`}>{(user.role === 'security' || user.role === 'admin') && <NewAlertBanner />}<Outlet /></main>
+    <main className={`mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-10 ${user.role === 'student' ? 'pb-28' : 'pb-8'}`}>{user.role === 'security' || user.role === 'admin' ? <NewAlertBanner /> : <HelpBanner />}<Outlet /></main>
     {user.role === 'student' && <><SOSButton /><ClassReminders /></>}
     <Modal open={passwordOpen} onClose={() => setPasswordOpen(false)} title="Change password">
       {passwordOpen && <ChangePassword onClose={() => setPasswordOpen(false)} />}

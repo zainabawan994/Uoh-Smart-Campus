@@ -61,4 +61,5 @@ class ConnectionManager:
 
 
 emergency_manager = ConnectionManager("emergency")
+campus_ws = ConnectionManager("campus")  # every signed-in user: help requests without the sender's name
 cafe_manager_ws = ConnectionManager("cafe")

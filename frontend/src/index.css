@@ -57,7 +57,7 @@
 :root { font-synthesis: none; }
 html, body, #root { min-height: 100%; }
 body { background: var(--color-paper-2); }
-a { color: inherit; }
+@layer base { a { color: inherit; } }  /* layered, so .btn colours on links win */
 h1, h2, h3 { letter-spacing: -0.01em; }
 
 @layer components {

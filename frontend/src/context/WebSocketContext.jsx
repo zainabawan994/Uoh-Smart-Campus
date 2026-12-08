@@ -55,6 +55,19 @@ export function WebSocketProvider({ children }) {
   )
   const emergency = useSocket('/ws/emergency', { enabled: isResponder, onMessage: onEmergency })
 
+  // ------------- Help requests: everyone else sees open SOS alerts (what and where, not who) -------------
+  const [help, setHelp] = useState([])
+  const onCampus = useCallback((data) => {
+    if (data.type === 'snapshot') setHelp(data.alerts)
+    else if (data.type === 'help') {
+      setHelp((prev) => [data.alert, ...prev.filter((a) => a.id !== data.alert.id)].filter((a) => a.status !== 'resolved'))
+      if (data.alert.status === 'active' && 'Notification' in window && Notification.permission === 'granted') {
+        new Notification(`Someone needs help: ${ALERT_TYPES[data.alert.alert_type]?.label || 'Emergency'}`, { body: data.alert.location_note || 'Open the app for the location', tag: data.alert.id })
+      }
+    }
+  }, [])
+  useSocket('/ws/campus', { enabled: !!user && !isResponder, onMessage: onCampus })
+
   /** Must be called from a click: browsers block audio until the user interacts. */
   const enableSound = useCallback(async () => {
     unlockAudio()
@@ -83,7 +96,7 @@ export function WebSocketProvider({ children }) {
     }),
     [emergency.status, alerts, latestAlert, dismissLatest, upsertAlerts, soundOn, enableSound, disableSound],
   )
-  const value = useMemo(() => ({ emergency: emergencyValue }), [emergencyValue])
+  const value = useMemo(() => ({ emergency: emergencyValue, help }), [emergencyValue, help])
 
   return <WebSocketContext.Provider value={value}>{children}</WebSocketContext.Provider>
 }
