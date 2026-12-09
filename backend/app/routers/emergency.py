@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, WebSocket, WebSocketDisconnect, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -20,6 +20,7 @@ ws_router = APIRouter(tags=["websockets"])
 
 security_staff = require_roles(UserRole.security)
 DUPLICATE_WINDOW = timedelta(seconds=30)
+FALSE_ALARMS_TO_BLOCK = 2  # a user with this many false alarms is blocked from SOS automatically
 CAMPUS_CENTER = (33.9946, 72.9106)  # same as frontend/src/lib/constants.js
 CAMPUS_RADIUS_M = 1000  # campus plus GPS error margin
 
@@ -167,6 +168,15 @@ async def update_status(
     if data.status == AlertStatus.resolved:
         alert.resolved_at = datetime.now(timezone.utc)
         alert.closed_by = _who(staff)
+        if data.false_alarm:
+            alert.false_alarm = True
+            await db.flush()
+            count = await db.scalar(
+                select(func.count()).select_from(EmergencyAlert)
+                .where(EmergencyAlert.user_id == alert.user_id, EmergencyAlert.false_alarm.is_(True))
+            )
+            if count >= FALSE_ALARMS_TO_BLOCK:
+                alert.user.sos_blocked = True
     await db.flush()
     out = AlertOut.model_validate(alert)
     await db.commit()

@@ -109,6 +109,7 @@ class EmergencyAlert(Base):
     location_note: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     contact_phone: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
     accuracy_m: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)  # GPS accuracy radius reported by the phone
+    false_alarm: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
     closed_by_reporter: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
     status: Mapped[AlertStatus] = mapped_column(
         _enum(AlertStatus, "alert_status"), nullable=False, default=AlertStatus.active

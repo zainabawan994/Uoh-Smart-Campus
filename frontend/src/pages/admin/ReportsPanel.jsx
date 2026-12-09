@@ -13,6 +13,7 @@ const FILTERS = {
   resolved: { label: 'Closed', test: (a) => a.status === 'resolved' },
   expired: { label: 'Expired', test: isExpired },
   reporter: { label: 'Closed by reporter', test: (a) => a.closed_by_reporter },
+  false: { label: 'False alarms', test: (a) => a.false_alarm },
 }
 const when = (iso) => (iso ? formatDateTime(iso) : '—')
 
@@ -61,7 +62,7 @@ export default function ReportsPanel() {
               {a.location_note && <p className="text-xs text-muted">{a.location_note}</p>}
               <a className="link text-xs" href={`https://www.google.com/maps?q=${a.latitude},${a.longitude}`} target="_blank" rel="noopener noreferrer">{a.latitude.toFixed(5)}, {a.longitude.toFixed(5)}</a>{a.accuracy_m != null && <span className="text-xs text-muted"> ±{a.accuracy_m} m</span>}
             </td>
-            <td className="px-4 py-3">{isExpired(a) ? <span className="rounded-md border px-2 py-0.5 text-xs font-semibold badge-signal">Expired</span> : <StatusBadge status={a.status} />}</td>
+            <td className="px-4 py-3">{a.false_alarm ? <span className="rounded-md border px-2 py-0.5 text-xs font-semibold badge-signal">False alarm</span> : isExpired(a) ? <span className="rounded-md border px-2 py-0.5 text-xs font-semibold badge-signal">Expired</span> : <StatusBadge status={a.status} />}</td>
             <td className="px-4 py-3 text-muted">{when(a.created_at)}</td>
             <td className="px-4 py-3 text-muted">{when(a.dispatched_at)}</td>
             <td className="px-4 py-3 text-muted">{isExpired(a) ? `Expired ${when(new Date(new Date(a.created_at).getTime() + EXPIRE_MS).toISOString())}` : when(a.resolved_at)}</td>

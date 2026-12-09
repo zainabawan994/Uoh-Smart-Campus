@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { BellOff, BellRing, CheckCheck, ExternalLink, MapPin, Siren, Truck, Wifi, WifiOff } from 'lucide-react'
+import { Ban, BellOff, BellRing, CheckCheck, ExternalLink, MapPin, Siren, Truck, Wifi, WifiOff } from 'lucide-react'
 import api, { errorMessage } from '../api/client'
 import EmergencyMap from '../components/EmergencyMap'
 import { EmptyState, ErrorBanner, PageHeader, Spinner, StatusBadge } from '../components/ui'
@@ -60,6 +60,7 @@ function AlertCard({ alert, selected, onSelect, onStatus, busy }) {
             {' · '}{alert.user.email}
           </p>
           {alert.user.sos_blocked && <p className="mt-1 text-xs font-semibold text-signal">Reporter is now blocked from SOS</p>}
+          {alert.false_alarm && <p className="mt-1 text-xs font-semibold text-signal">Marked as a false alarm</p>}
           {alert.closed_by_reporter && <p className="mt-1 text-xs font-semibold text-muted">Closed by the reporter</p>}
           {alert.location_note && <p className="mt-2 flex items-start gap-1 text-sm text-ink"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />{alert.location_note}</p>}
           <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted">
@@ -80,6 +81,9 @@ function AlertCard({ alert, selected, onSelect, onStatus, busy }) {
           )}
           <button type="button" className="btn btn-ghost flex-1" disabled={busy} onClick={() => onStatus(alert, 'resolved')}>
             <CheckCheck className="h-4 w-4" /> Resolve
+          </button>
+          <button type="button" className="btn btn-ghost flex-1" disabled={busy} onClick={() => onStatus(alert, 'resolved', true)}>
+            <Ban className="h-4 w-4" /> False alarm
           </button>
         </div>
       )}
@@ -127,12 +131,15 @@ export default function SecurityDashboard() {
     resolvedToday: alerts.filter((a) => a.status === 'resolved' && new Date(a.resolved_at).toDateString() === today).length,
   }
 
-  const changeStatus = async (alert, status) => {
-    if (status === 'resolved' && !window.confirm(`Mark ${alert.user.full_name}'s alert as resolved?`)) return
+  const changeStatus = async (alert, status, falseAlarm = false) => {
+    const ask = falseAlarm
+      ? `Mark ${alert.user.full_name}'s alert as a FALSE ALARM? It goes on their record; a second one blocks them from SOS.`
+      : `Mark ${alert.user.full_name}'s alert as resolved?`
+    if (status === 'resolved' && !window.confirm(ask)) return
     setBusyId(alert.id)
     setError(null)
     try {
-      const res = await api.patch(`/api/emergency/alerts/${alert.id}/status`, { status })
+      const res = await api.patch(`/api/emergency/alerts/${alert.id}/status`, { status, false_alarm: falseAlarm })
       upsertAlerts([res.data])
     } catch (err) {
       setError(errorMessage(err))

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { CheckCircle2, MapPin, Siren } from 'lucide-react'
 import api, { errorMessage } from '../api/client'
 import { useAuth } from '../context/AuthContext'
@@ -6,6 +6,7 @@ import { ALERT_TYPES, DEPARTMENTS } from '../lib/constants'
 import { ErrorBanner, Modal, Spinner, StatusBadge } from './ui'
 
 const GPS_TIMEOUT_MS = 15000
+const HOLD_MS = 2000 // press and hold to send: stops taps by accident or for a joke
 const HINTS = {
   medical: 'Injury, fainting or sudden illness',
   security: 'A threat, fight or theft',
@@ -48,6 +49,20 @@ export default function SOSButton() {
     setOpen(false)
     if (phase === 'sent') reset()
   }, [phase, reset])
+
+  const [holding, setHolding] = useState(false)
+  const holdTimer = useRef(null)
+  const startHold = () => {
+    if (holdTimer.current) return
+    setHolding(true)
+    holdTimer.current = setTimeout(() => { holdTimer.current = null; setHolding(false); send() }, HOLD_MS)
+  }
+  const stopHold = () => {
+    clearTimeout(holdTimer.current)
+    holdTimer.current = null
+    setHolding(false)
+  }
+  useEffect(() => () => clearTimeout(holdTimer.current), [])
 
   const send = async () => {
     if (!type) return
@@ -204,9 +219,24 @@ export default function SOSButton() {
               <input id="sos-phone" type="tel" className="input" pattern="(\+92|0)3[0-9]{9}" title="Pakistani mobile number, e.g. 03001234567"
                 placeholder="03001234567" autoComplete="tel" value={phone} disabled={busy} onChange={(e) => setPhone(e.target.value)} />
             </div>
-            <button type="button" className="btn btn-danger min-h-12 w-full text-base" disabled={!type || !place || !note.trim() || busy} onClick={send}>
-              {busy ? <Spinner className="h-5 w-5" /> : <MapPin className="h-5 w-5" />}
-              {phase === 'locating' ? 'Getting your location…' : phase === 'sending' ? 'Sending…' : !type ? 'Choose what is happening' : !place || !note.trim() ? 'Tell us where you are' : `Send ${ALERT_TYPES[type].label} SOS now`}
+            <p className="rounded-md border border-signal-rule bg-signal-wash px-3 py-2 text-sm text-signal-2">
+              False alerts are recorded with your name and can get you blocked from SOS.
+            </p>
+            <button
+              type="button"
+              className="btn btn-danger relative min-h-12 w-full touch-none overflow-hidden text-base select-none"
+              disabled={!type || !place || !note.trim() || busy}
+              onPointerDown={startHold} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold}
+              onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); startHold() } }}
+              onKeyUp={(e) => { if (e.key === 'Enter' || e.key === ' ') stopHold() }}
+              onContextMenu={(e) => e.preventDefault()}
+            >
+              {/* fills left to right while held; it is the countdown, so it stays even with reduced motion */}
+              <span aria-hidden className="absolute inset-0 origin-left bg-signal-2" style={{ transform: `scaleX(${holding ? 1 : 0})`, transition: holding ? `transform ${HOLD_MS}ms linear` : 'none' }} />
+              <span className="relative flex items-center gap-2">
+                {busy ? <Spinner className="h-5 w-5" /> : <MapPin className="h-5 w-5" />}
+                {phase === 'locating' ? 'Getting your location…' : phase === 'sending' ? 'Sending…' : !type ? 'Choose what is happening' : !place || !note.trim() ? 'Tell us where you are' : holding ? 'Keep holding…' : `Hold 2 seconds to send ${ALERT_TYPES[type].label} SOS`}
+              </span>
             </button>
           </div>
         )}

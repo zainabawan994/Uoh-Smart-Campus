@@ -135,6 +135,7 @@ class SOSCreate(BaseModel):
 
 class AlertStatusUpdate(BaseModel):
     status: AlertStatus
+    false_alarm: bool = False  # only with status "resolved"
 
 
 class AlertOut(ORMModel):
@@ -148,6 +149,7 @@ class AlertOut(ORMModel):
     resolved_at: Optional[datetime]
     contact_phone: Optional[str] = None
     closed_by_reporter: bool = False
+    false_alarm: bool = False
     dispatched_at: Optional[datetime] = None
     accuracy_m: Optional[int] = None
     closed_by: Optional[str] = None
