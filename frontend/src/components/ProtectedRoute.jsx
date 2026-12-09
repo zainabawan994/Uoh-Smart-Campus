@@ -8,7 +8,8 @@ export default function ProtectedRoute({ roles, children }) {
   const location = useLocation()
 
   if (loading) return <PageLoader />
-  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />
+  // A logged-out visitor at the root sees the landing page; deeper links go to sign in and come back.
+  if (!user) return location.pathname === '/' ? <Navigate to="/welcome" replace /> : <Navigate to="/login" replace state={{ from: location.pathname }} />
   if (roles && user.role !== 'admin' && !roles.includes(user.role)) return <Navigate to="/" replace />
   return children ?? <Outlet />
 }

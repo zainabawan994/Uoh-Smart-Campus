@@ -11,6 +11,7 @@ const CafePage = lazy(() => import('./pages/CafePage'))
 const EventsPage = lazy(() => import('./pages/EventsPage'))
 const FeedPage = lazy(() => import('./pages/FeedPage'))
 const HomePage = lazy(() => import('./pages/HomePage'))
+const LandingPage = lazy(() => import('./pages/LandingPage'))
 const LoginPage = lazy(() => import('./pages/LoginPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const RegisterPage = lazy(() => import('./pages/RegisterPage'))
@@ -24,6 +25,7 @@ export default function App() {
     <WebSocketProvider key={user?.id || 'anonymous'}>
       <Suspense fallback={<PageLoader />}>
         <Routes>
+          <Route path="/welcome" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
