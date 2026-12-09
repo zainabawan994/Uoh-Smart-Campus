@@ -17,3 +17,5 @@ backend/uploads/
 .vscode/
 .claude/
 *.log
+.vercel
+.env*

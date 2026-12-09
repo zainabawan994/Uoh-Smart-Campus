@@ -1,17 +1,20 @@
 """FastAPI entry point. Run with:  uvicorn app.main:app --reload  (from the backend folder)."""
 import logging
+import os
+import secrets
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
-from fastapi import FastAPI, HTTPException, status
+from fastapi import Depends, FastAPI, HTTPException, Request, status
 from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import settings
-from app.database import AsyncSessionLocal, close_db, init_db
+from app.database import AsyncSessionLocal, close_db, get_db, init_db
 from app.routers import auth, cafe, emergency, events, posts, timetable, users
 from app.scraper import sync_events
 from app.security import RedactTokenFilter, ensure_first_admin, security_headers_middleware, staff_on_seed_passwords
@@ -39,7 +42,7 @@ async def lifespan(_: FastAPI):
         if settings.ENVIRONMENT == "production":  # anyone could forge login tokens with the public default
             raise RuntimeError("SECRET_KEY is the public default. Set a long random SECRET_KEY.")
         log.warning("SECRET_KEY is the default value. Set a random SECRET_KEY in .env before deploying.")
-    Path(settings.UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
+    Path(settings.resolved_upload_dir).mkdir(parents=True, exist_ok=True)
     await init_db()
     async with AsyncSessionLocal() as db:
         created = await ensure_first_admin(db)
@@ -52,20 +55,23 @@ async def lifespan(_: FastAPI):
             raise RuntimeError(message)
         log.warning(message)
 
-    scheduler.add_job(
-        scheduled_event_sync,
-        "interval",
-        hours=settings.SCRAPE_INTERVAL_HOURS,
-        next_run_time=datetime.now(timezone.utc) + timedelta(seconds=15),  # first sync shortly after boot
-        id="uoh_event_sync",
-        max_instances=1,
-        coalesce=True,
-        replace_existing=True,
-    )
-    scheduler.start()
-    log.info("Started. Event scraper runs every %d hours.", settings.SCRAPE_INTERVAL_HOURS)
+    on_vercel = bool(os.environ.get("VERCEL"))
+    if not on_vercel:
+        scheduler.add_job(
+            scheduled_event_sync,
+            "interval",
+            hours=settings.SCRAPE_INTERVAL_HOURS,
+            next_run_time=datetime.now(timezone.utc) + timedelta(seconds=15),  # first sync shortly after boot
+            id="uoh_event_sync",
+            max_instances=1,
+            coalesce=True,
+            replace_existing=True,
+        )
+        scheduler.start()
+        log.info("Started. Event scraper runs every %d hours.", settings.SCRAPE_INTERVAL_HOURS)
     yield
-    scheduler.shutdown(wait=False)
+    if not on_vercel and scheduler.running:
+        scheduler.shutdown(wait=False)
     await close_db()
 
 
@@ -89,8 +95,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-Path(settings.UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
-app.mount("/uploads", StaticFiles(directory=settings.UPLOAD_DIR), name="uploads")
+Path(settings.resolved_upload_dir).mkdir(parents=True, exist_ok=True)
+app.mount("/uploads", StaticFiles(directory=settings.resolved_upload_dir), name="uploads")
 
 for module in (auth, users, emergency, posts, timetable, cafe, events):
     app.include_router(module.router)
@@ -104,6 +110,16 @@ async def health():
         "status": "ok",
         "emergency_dashboards_connected": emergency_manager.count,
     }
+
+
+@app.api_route("/api/cron/events-sync", methods=["GET", "POST"], tags=["events"])
+async def cron_events_sync(request: Request, db: AsyncSession = Depends(get_db)):
+    """Scheduled event sync endpoint invoked by Vercel Schedules with CRON_SECRET."""
+    cron_secret = settings.CRON_SECRET or os.environ.get("CRON_SECRET", "")
+    auth_header = request.headers.get("authorization", "")
+    if not cron_secret or not secrets.compare_digest(auth_header, f"Bearer {cron_secret}"):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Unauthorized")
+    return await sync_events(db)
 
 
 DIST = Path(settings.FRONTEND_DIST).resolve()

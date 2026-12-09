@@ -8,7 +8,7 @@ try { localStorage.removeItem(LEGACY_TOKEN_KEY) } catch { /* storage blocked */ 
 const API_BASE = import.meta.env.VITE_API_URL || ''
 
 // The session lives in an httpOnly cookie that page scripts cannot read; the browser sends it.
-const api = axios.create({ baseURL: API_BASE, timeout: 20000, withCredentials: true })
+const api = axios.create({ baseURL: API_BASE, timeout: 45000, withCredentials: true })
 
 let unauthorizedHandler = null
 export function setUnauthorizedHandler(fn) {
@@ -29,7 +29,10 @@ api.interceptors.response.use(
 
 /** Turn an Axios/FastAPI error into a readable sentence. */
 export function errorMessage(err, fallback = 'Something went wrong. Please try again.') {
-  if (!err?.response) return 'Cannot reach the server. Check that the backend is running.'
+  if (!err?.response) {
+    if (err?.code === 'ECONNABORTED') return 'The request timed out. Please try again.'
+    return 'Cannot reach the server. Check that the backend is running.'
+  }
   // The Vite proxy answers 502/503/504 itself when FastAPI is down or restarting.
   if ([502, 503, 504].includes(err.response.status) && !err.response.data?.detail) {
     return 'The server is not responding. Make sure the backend is running, then try again.'

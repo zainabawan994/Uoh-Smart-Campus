@@ -1,25 +1,33 @@
 {
-  "framework": null,
-  "installCommand": "cd frontend && npm ci",
-  "buildCommand": "cd frontend && npm run build",
-  "outputDirectory": "frontend/dist",
-  "functions": {
-    "api/index.py": {
-      "maxDuration": 60
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "frontend",
+      "rewrites": [
+        { "source": "/(.*)", "destination": "/index.html" }
+      ]
+    },
+    "backend": {
+      "root": "backend",
+      "entrypoint": "app/main.py",
+      "functions": {
+        "app/main.py": {
+          "maxDuration": 300
+        }
+      }
     }
   },
   "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "/api/index?__p=/api/:path*"
-    },
-    {
-      "source": "/uploads/:path*",
-      "destination": "/api/index?__p=/uploads/:path*"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/ws/(.*)", "destination": { "service": "backend" } },
+    { "source": "/uploads/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ],
+  "schedules": {
+    "events-sync": {
+      "schedule": "0 */6 * * *",
+      "path": "/api/cron/events-sync",
+      "requestMethod": "GET"
     }
-  ]
+  }
 }

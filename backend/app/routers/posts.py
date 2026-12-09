@@ -1,10 +1,8 @@
 """Campus social feed: posts with image upload, likes and nested comments."""
 import uuid
 from datetime import datetime
-from pathlib import Path
 from typing import Optional
 
-import aiofiles
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -12,51 +10,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.auth import get_current_user
-from app.config import settings
 from app.database import get_db
 from app.models import CampusPost, PostCategory, PostComment, PostLike, User, UserRole
 from app.schemas import CommentCreate, CommentOut, LikeResult, MessageResponse, PostOut
+from app.uploads import delete_owned_image, save_image
 
 router = APIRouter(prefix="/api/posts", tags=["social feed"])
-
-# Detect the real file type from its first bytes rather than trusting the client.
-IMAGE_SIGNATURES = {
-    b"\xff\xd8\xff": ".jpg",
-    b"\x89PNG\r\n\x1a\n": ".png",
-    b"GIF87a": ".gif",
-    b"GIF89a": ".gif",
-}
-
-
-def _detect_image_ext(head: bytes) -> Optional[str]:
-    for sig, ext in IMAGE_SIGNATURES.items():
-        if head.startswith(sig):
-            return ext
-    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
-        return ".webp"
-    return None
-
-
-async def _save_image(image: UploadFile) -> str:
-    max_bytes = settings.MAX_UPLOAD_MB * 1024 * 1024
-    data = await image.read(max_bytes + 1)
-    if len(data) > max_bytes:
-        raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, f"Image must be under {settings.MAX_UPLOAD_MB} MB")
-    ext = _detect_image_ext(data[:16])
-    if ext is None:
-        raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Only JPG, PNG, GIF or WEBP images are allowed")
-    filename = f"{uuid.uuid4().hex}{ext}"
-    upload_dir = Path(settings.UPLOAD_DIR)
-    upload_dir.mkdir(parents=True, exist_ok=True)
-    async with aiofiles.open(upload_dir / filename, "wb") as f:
-        await f.write(data)
-    return f"/uploads/{filename}"
-
-
-def _delete_image(image_url: Optional[str]) -> None:
-    if image_url and image_url.startswith("/uploads/"):
-        path = Path(settings.UPLOAD_DIR) / Path(image_url).name
-        path.unlink(missing_ok=True)
 
 
 def _post_query():
@@ -117,7 +76,7 @@ async def create_post(
     if category == PostCategory.announcement and user.role != UserRole.admin:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Only admins can post announcements")
 
-    image_url = await _save_image(image) if image is not None and image.filename else None
+    image_url = await save_image(image, "posts") if image is not None and image.filename else None
     post = CampusPost(
         user_id=user.id,
         title=(title or "").strip() or None,
@@ -136,7 +95,7 @@ async def create_post(
         return out
     except Exception:
         await db.rollback()
-        _delete_image(image_url)
+        await delete_owned_image(image_url, "posts")
         raise
 
 
@@ -154,7 +113,7 @@ async def delete_post(
     image_url = post.image_url
     await db.delete(post)
     await db.commit()
-    _delete_image(image_url)
+    await delete_owned_image(image_url, "posts")
     return MessageResponse(detail="Post deleted")
 
 

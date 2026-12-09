@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Heart, MessageCircle, Trash2 } from 'lucide-react'
 import api, { errorMessage, mediaUrl } from '../api/client'
 import { useAuth } from '../context/AuthContext'
@@ -7,12 +7,23 @@ import { departmentColor, formatDateTime, timeAgo } from '../lib/format'
 import CommentThread from './CommentThread'
 import { Avatar, Spinner } from './ui'
 
+const COMMENTS_POLL_MS = 4000
+
+function sameComments(a, b) {
+  if (!a || !b || a.length !== b.length) return false
+  return a.every((c, i) => c.id === b[i].id && c.comment_text === b[i].comment_text)
+}
+
 export default function PostCard({ post, onChange, onDelete }) {
   const { user } = useAuth()
   const [showComments, setShowComments] = useState(false)
-  const [comments, setComments] = useState(null) // fetched the first time the thread is opened
+  const [comments, setComments] = useState(null) // fetched when the thread is opened and refreshed while open
   const [commentsError, setCommentsError] = useState(null)
   const [liking, setLiking] = useState(false)
+  const postRef = useRef(post)
+  postRef.current = post
+  const onChangeRef = useRef(onChange)
+  onChangeRef.current = onChange
   const category = POST_CATEGORIES[post.category]
   const canDelete = post.user.id === user.id || user.role === 'admin'
 
@@ -33,14 +44,41 @@ export default function PostCard({ post, onChange, onDelete }) {
   }
 
   useEffect(() => {
-    if (!showComments || comments) return
+    if (!showComments) return
     let cancelled = false
-    setCommentsError(null)
-    api.get(`/api/posts/${post.id}/comments`)
-      .then((res) => !cancelled && setComments(res.data))
-      .catch((err) => !cancelled && setCommentsError(errorMessage(err)))
-    return () => { cancelled = true }
-  }, [showComments, comments, post.id])
+    let inFlight = false
+
+    const loadComments = async (initial) => {
+      if (cancelled || inFlight || (!initial && document.hidden)) return
+      inFlight = true
+      if (initial) setCommentsError(null)
+      try {
+        const res = await api.get(`/api/posts/${post.id}/comments`)
+        if (cancelled) return
+        const fresh = res.data
+        setComments((prev) => (sameComments(prev, fresh) ? prev : fresh))
+        if (fresh.length !== postRef.current.comments_count) {
+          onChangeRef.current({ ...postRef.current, comments_count: fresh.length })
+        }
+      } catch (err) {
+        if (!cancelled && initial) setCommentsError(errorMessage(err))
+      } finally {
+        inFlight = false
+      }
+    }
+
+    loadComments(true)
+    const timer = setInterval(() => loadComments(false), COMMENTS_POLL_MS)
+    const onVisible = () => {
+      if (!document.hidden) loadComments(false)
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [showComments, post.id])
 
   const commentsChanged = (next) => {
     onChange({ ...post, comments_count: post.comments_count + next.length - comments.length })

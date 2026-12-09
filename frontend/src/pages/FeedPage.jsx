@@ -1,10 +1,22 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import api, { errorMessage } from '../api/client'
 import CreatePost from '../components/CreatePost'
 import PostCard from '../components/PostCard'
 import { EmptyState, ErrorBanner, PageHeader, PageLoader, Spinner } from '../components/ui'
 
 const PAGE_SIZE = 10
+const FEED_POLL_MS = 5000
+
+function samePosts(a, b) {
+  if (a.length !== b.length) return false
+  return a.every(
+    (p, i) =>
+      p.id === b[i].id &&
+      p.likes_count === b[i].likes_count &&
+      p.comments_count === b[i].comments_count &&
+      p.liked_by_me === b[i].liked_by_me,
+  )
+}
 const TABS = [
   { key: '', label: 'All' },
   { key: 'lost_and_found', label: 'Lost & Found' },
@@ -20,9 +32,12 @@ export default function FeedPage() {
   const [loadingMore, setLoadingMore] = useState(false)
   const [hasMore, setHasMore] = useState(false)
   const [error, setError] = useState(null)
+  const countRef = useRef(PAGE_SIZE)
+  countRef.current = posts.length
 
   const fetchPage = useCallback(
-    (before) => api.get('/api/posts', { params: { category: category || undefined, before, limit: PAGE_SIZE } }).then((r) => r.data),
+    (before, limit = PAGE_SIZE) =>
+      api.get('/api/posts', { params: { category: category || undefined, before, limit } }).then((r) => r.data),
     [category],
   )
 
@@ -40,6 +55,44 @@ export default function FeedPage() {
       .finally(() => !cancelled && setLoading(false))
     return () => {
       cancelled = true
+    }
+  }, [fetchPage])
+
+  useEffect(() => {
+    let cancelled = false
+    let inFlight = false
+    const syncLatest = async () => {
+      if (cancelled || inFlight || document.hidden) return
+      inFlight = true
+      try {
+        const limit = Math.min(100, Math.max(PAGE_SIZE, countRef.current))
+        const fresh = await fetchPage(undefined, limit)
+        if (cancelled) return
+        setPosts((prev) => {
+          const next =
+            prev.length <= limit
+              ? fresh
+              : [...fresh, ...prev.slice(limit).filter((p) => !new Set(fresh.map((x) => x.id)).has(p.id))]
+          return samePosts(prev, next) ? prev : next
+        })
+      } catch {
+        /* ignore transient background refresh errors */
+      } finally {
+        inFlight = false
+      }
+    }
+
+    const timer = setInterval(syncLatest, FEED_POLL_MS)
+    const onVisible = () => {
+      if (!document.hidden) syncLatest()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('focus', syncLatest)
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('focus', syncLatest)
     }
   }, [fetchPage])
 

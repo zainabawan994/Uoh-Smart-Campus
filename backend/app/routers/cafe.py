@@ -113,12 +113,12 @@ async def replace_item_image(
         await db.commit()
         committed = True
         await cafe_manager_ws.broadcast({"type": "item_updated", "item": out.model_dump(mode="json")})
-        delete_owned_image(old_url, "cafe")
+        await delete_owned_image(old_url, "cafe")
         return out
     except Exception:
         if not committed:
             await db.rollback()
-            delete_owned_image(new_url, "cafe")
+            await delete_owned_image(new_url, "cafe")
         raise
 
 
@@ -141,7 +141,7 @@ async def remove_item_image(
     out = CafeItemOut.model_validate(item)
     await db.commit()
     await cafe_manager_ws.broadcast({"type": "item_updated", "item": out.model_dump(mode="json")})
-    delete_owned_image(old_url, "cafe")
+    await delete_owned_image(old_url, "cafe")
     return out
 
 
@@ -161,7 +161,7 @@ async def delete_item(item_id: int, db: AsyncSession = Depends(get_db), _: User 
     await db.delete(item)
     await db.commit()
     await cafe_manager_ws.broadcast({"type": "item_deleted", "item_id": item_id})
-    delete_owned_image(image_url, "cafe")
+    await delete_owned_image(image_url, "cafe")
     return MessageResponse(detail="Menu item deleted")
 
 

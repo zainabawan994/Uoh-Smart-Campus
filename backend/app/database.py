@@ -1,3 +1,4 @@
+import os
 from typing import AsyncGenerator
 
 from sqlalchemy import text
@@ -6,12 +7,19 @@ from sqlalchemy.orm import DeclarativeBase
 
 from app.config import settings
 
+_on_vercel = bool(os.environ.get("VERCEL"))
+_connect_args = (
+    {"statement_cache_size": 0}
+    if (":6543" in settings.DATABASE_URL or "pooler." in settings.DATABASE_URL)
+    else {}
+)
 engine = create_async_engine(
     settings.DATABASE_URL,
     echo=settings.DB_ECHO,
     pool_pre_ping=True,
-    pool_size=10,
-    max_overflow=20,
+    pool_size=5 if _on_vercel else 10,
+    max_overflow=5 if _on_vercel else 20,
+    connect_args=_connect_args,
 )
 
 AsyncSessionLocal = async_sessionmaker(
@@ -42,6 +50,8 @@ async def init_db() -> None:
     from app import models  # noqa: F401  (registers models on Base.metadata)
 
     async with engine.begin() as conn:
+        # Serialize DDL across concurrent serverless cold starts so CREATE TYPE never races.
+        await conn.execute(text("SELECT pg_advisory_xact_lock(74829103)"))
         await conn.run_sync(Base.metadata.create_all)
         # create_all does not add columns to existing tables. Keep this idempotent
         # compatibility migration until a full Alembic migration chain is introduced.
