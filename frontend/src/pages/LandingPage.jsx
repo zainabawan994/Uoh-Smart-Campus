@@ -1,7 +1,7 @@
 import { Link, Navigate } from 'react-router-dom'
-import { CalendarDays, Coffee, Megaphone, MessagesSquare, Siren } from 'lucide-react'
+import { CalendarDays, Coffee, Megaphone, MessagesSquare } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import { ALERT_TYPES, APP_NAME } from '../lib/constants'
+import { APP_NAME } from '../lib/constants'
 
 const SOS_STEPS = [
   ['Choose what is happening', 'Medical, security, fire or harassment.'],
@@ -17,33 +17,6 @@ const DAY = [
   [Megaphone, 'Events', 'Workshops and society events from across the university.'],
 ]
 
-/** The app's own SOS sheet, drawn as a still picture of the real screen (not interactive). */
-function SosSheet() {
-  return (
-    <figure className="m-0 min-w-0">
-      <div inert className="rounded-lg border border-rule bg-paper p-5 text-ink shadow-[var(--shadow-modal)] sm:p-6" role="img" aria-label="The SOS screen: choose an emergency, give the room, send.">
-        <p className="font-semibold">Emergency SOS</p>
-        <div className="mt-4 divide-y divide-rule overflow-hidden rounded-md border border-rule">
-          {Object.entries(ALERT_TYPES).map(([key, t], i) => {
-            const Icon = t.icon
-            const on = i === 0
-            return <div key={key} className={`flex items-center gap-3 px-4 py-2.5 ${on ? 'bg-signal-wash' : 'bg-paper'}`}>
-              <span className={`flex h-8 w-8 items-center justify-center rounded-full ${on ? 'bg-signal text-signal-ink' : 'bg-signal-wash text-signal'}`}><Icon className="h-4 w-4" aria-hidden /></span>
-              <span className={`flex-1 text-sm font-semibold ${on ? 'text-signal-2' : ''}`}>{t.label}</span>
-            </div>
-          })}
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-          <p className="m-0 rounded-md border border-rule px-3 py-2">Computer Science</p>
-          <p className="m-0 rounded-md border border-rule px-3 py-2">Room 104, first floor</p>
-        </div>
-        <p className="btn btn-danger mt-4 min-h-12 w-full text-base"><Siren className="h-5 w-5" aria-hidden /> Send Medical SOS now</p>
-      </div>
-      <figcaption className="mt-3 text-sm text-on-navy-2">The SOS screen students see, one tap from every page.</figcaption>
-    </figure>
-  )
-}
-
 export default function LandingPage() {
   const { user } = useAuth()
   if (user) return <Navigate to="/" replace />
@@ -54,26 +27,21 @@ export default function LandingPage() {
   return <div className="min-h-screen bg-paper">
     <section className="sidebar">
       <header className={`${wrap} flex items-center justify-between gap-4 py-5`}>
-        <img src="/uoh-logo.png" alt="The University of Haripur" width="545" height="93" className="h-9 w-auto" />
-        <nav aria-label="Account" className="flex items-center gap-5">
+        <img src="/uoh-logo.png" alt="The University of Haripur" width="545" height="93" className="h-7 w-auto min-w-0 sm:h-9" />
+        <nav aria-label="Account" className="flex shrink-0 items-center gap-4 sm:gap-5">
           <Link to="/login" className={`${navLink} whitespace-nowrap`}>Sign in</Link>
-          <Link to="/register" className="btn btn-ghost hidden whitespace-nowrap sm:inline-flex">Create an account</Link>
+          <Link to="/register" className="btn btn-ghost whitespace-nowrap">Sign up</Link>
         </nav>
       </header>
 
-      <div className={`${wrap} grid items-center gap-12 pt-10 pb-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:pt-16`}>
+      <div className={`${wrap} pt-12 pb-24 lg:pt-20 lg:pb-28`}>
         <div className="min-w-0">
           <p className="text-sm text-on-navy-2">{APP_NAME}</p>
           <h1 className="mt-4 font-serif text-[clamp(2.4rem,5vw,3.8rem)] leading-[1.05] font-bold tracking-[var(--tracking-display)] text-on-navy [overflow-wrap:break-word]">
             Campus help, one tap away.
           </h1>
           <p className="mt-5 max-w-[34rem] text-lg text-on-navy-2">SOS, timetable, feed and cafe menu for University of Haripur students.</p>
-          <div className="mt-8 flex flex-wrap items-center gap-5">
-            <Link to="/register" className="btn btn-ghost min-h-12 px-6 text-base">Create an account</Link>
-            <Link to="/login" className={navLink}>I already have one, sign in</Link>
-          </div>
         </div>
-        <SosSheet />
       </div>
     </section>
 
@@ -105,24 +73,12 @@ export default function LandingPage() {
       </div>
     </section>
 
-    <section className={`${wrap} flex flex-wrap items-center justify-between gap-6 py-16`} aria-labelledby="join-head">
-      <div>
-        <h2 id="join-head" className="font-serif text-[1.728rem] leading-tight font-bold text-ink">Join with your registration ID</h2>
-        <p className="mt-2 text-ink-2">Students sign up in a minute. Staff accounts come from the admin.</p>
-      </div>
-      <Link to="/register" className="btn btn-primary min-h-12 px-6 text-base">Create an account</Link>
-    </section>
-
     <footer className="sidebar">
       <div className={`${wrap} flex flex-wrap items-center justify-between gap-6 py-8`}>
         <div className="flex items-center gap-3">
           <img src="/uoh-seal.png" alt="" width="40" height="40" className="h-10 w-10" />
           <p className="text-sm text-on-navy-2">The University of Haripur, Khyber Pakhtunkhwa</p>
         </div>
-        <nav aria-label="Footer" className="flex gap-5">
-          <Link to="/login" className={navLink}>Sign in</Link>
-          <Link to="/register" className={navLink}>Create an account</Link>
-        </nav>
       </div>
     </footer>
   </div>
