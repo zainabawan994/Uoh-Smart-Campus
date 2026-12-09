@@ -1,6 +1,7 @@
 from functools import lru_cache
+import os
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -29,6 +30,8 @@ class Settings(BaseSettings):
 
     UPLOAD_DIR: str = "uploads"
     MAX_UPLOAD_MB: int = 5
+    BLOB_READ_WRITE_TOKEN: str = ""
+    CRON_SECRET: str = ""
 
     DB_ECHO: bool = False
 
@@ -44,6 +47,16 @@ class Settings(BaseSettings):
     # Built frontend (frontend/dist). When present, the backend serves the whole site from one domain.
     FRONTEND_DIST: str = "../frontend/dist"
 
+    @model_validator(mode="before")
+    @classmethod
+    def fallback_postgres_url(cls, data: object) -> object:
+        """Accept Vercel/Supabase POSTGRES_URL when DATABASE_URL is not set explicitly."""
+        if isinstance(data, dict) and not data.get("DATABASE_URL") and not os.environ.get("DATABASE_URL"):
+            pg_url = os.environ.get("POSTGRES_URL") or os.environ.get("POSTGRES_URL_NON_POOLING")
+            if pg_url:
+                data = {**data, "DATABASE_URL": pg_url}
+        return data
+
     @field_validator("DATABASE_URL")
     @classmethod
     def use_asyncpg(cls, v: str) -> str:
@@ -51,10 +64,18 @@ class Settings(BaseSettings):
         for prefix in ("postgres://", "postgresql://"):
             if v.startswith(prefix):
                 v = "postgresql+asyncpg://" + v[len(prefix):]
-        # Neon and others add libpq options (sslmode, channel_binding) that asyncpg rejects; asyncpg spells it "ssl".
+        # Neon/Supabase add libpq or pooler options (sslmode, channel_binding, supa, pgbouncer) that asyncpg rejects.
         base, _, query = v.partition("?")
-        params = [q.replace("sslmode=", "ssl=", 1) for q in query.split("&") if q and not q.startswith("channel_binding=")]
+        ignored = ("channel_binding=", "supa=", "pgbouncer=")
+        params = [q.replace("sslmode=", "ssl=", 1) for q in query.split("&") if q and not q.startswith(ignored)]
         return base + ("?" + "&".join(params) if params else "")
+
+    @property
+    def resolved_upload_dir(self) -> str:
+        """Use /tmp/uploads on Vercel's read-only filesystem when no custom UPLOAD_DIR is set."""
+        if self.UPLOAD_DIR == "uploads" and os.environ.get("VERCEL"):
+            return "/tmp/uploads"
+        return self.UPLOAD_DIR
 
     @property
     def cors_origins_list(self) -> list[str]:

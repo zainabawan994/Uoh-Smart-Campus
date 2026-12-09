@@ -45,7 +45,7 @@ function CSVUpload({ onClose, onDone }) {
   const submit = async (e) => {
     e.preventDefault(); if (!file) return; setBusy(true); setError(null)
     const form = new FormData(); form.append('file', file)
-    try { const res = await api.post('/api/timetable/upload-csv', form); setResult(res.data); onDone() }
+    try { const res = await api.post('/api/timetable/upload-csv', form, { timeout: 120000 }); setResult(res.data); onDone() }
     catch (err) { setError(errorMessage(err)) } finally { setBusy(false) }
   }
   return <div className="space-y-4">

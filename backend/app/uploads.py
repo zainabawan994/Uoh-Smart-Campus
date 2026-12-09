@@ -1,5 +1,6 @@
 """Validated application-owned image storage helpers."""
 import logging
+import os
 import uuid
 from pathlib import Path
 from typing import Optional
@@ -16,6 +17,16 @@ IMAGE_SIGNATURES = {
     b"GIF87a": ".gif",
     b"GIF89a": ".gif",
 }
+IMAGE_MEDIA_TYPES = {
+    ".jpg": "image/jpeg",
+    ".png": "image/png",
+    ".gif": "image/gif",
+    ".webp": "image/webp",
+}
+
+
+def _blob_token() -> str:
+    return settings.BLOB_READ_WRITE_TOKEN or os.environ.get("BLOB_READ_WRITE_TOKEN", "")
 
 
 def _detect_image_ext(head: bytes) -> Optional[str]:
@@ -28,7 +39,7 @@ def _detect_image_ext(head: bytes) -> Optional[str]:
 
 
 async def save_image(image: UploadFile, namespace: str) -> str:
-    """Validate magic bytes and size, then save under an application namespace."""
+    """Validate magic bytes and size, then save to Vercel Blob or local disk."""
     if not namespace.isidentifier():
         raise ValueError("Invalid upload namespace")
     max_bytes = settings.MAX_UPLOAD_MB * 1024 * 1024
@@ -39,18 +50,40 @@ async def save_image(image: UploadFile, namespace: str) -> str:
     if extension is None:
         raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Only JPG, PNG, GIF or WEBP images are allowed")
 
-    directory = Path(settings.UPLOAD_DIR) / namespace
-    directory.mkdir(parents=True, exist_ok=True)
     filename = f"{uuid.uuid4().hex}{extension}"
+    if _blob_token():
+        from vercel import blob
+
+        uploaded = await blob.put_blob(
+            f"{namespace}/{filename}",
+            data,
+            access="public",
+            content_type=IMAGE_MEDIA_TYPES[extension],
+        )
+        return uploaded.url
+
+    directory = Path(settings.resolved_upload_dir) / namespace
+    directory.mkdir(parents=True, exist_ok=True)
     async with aiofiles.open(directory / filename, "wb") as output:
         await output.write(data)
     return f"/uploads/{namespace}/{filename}"
 
 
-def delete_owned_image(image_url: Optional[str], namespace: str) -> None:
-    """Delete only UUID-named images inside the requested application namespace."""
+async def delete_owned_image(image_url: Optional[str], namespace: str) -> None:
+    """Delete only application-owned images from Vercel Blob or local disk."""
+    if not image_url:
+        return
+    if image_url.startswith(("http://", "https://")) and ".blob.vercel-storage.com/" in image_url and _blob_token():
+        try:
+            from vercel import blob
+
+            await blob.delete_blob(image_url)
+        except Exception:
+            log.exception("Could not delete blob %s", image_url)
+        return
+
     prefix = f"/uploads/{namespace}/"
-    if not image_url or not image_url.startswith(prefix):
+    if not image_url.startswith(prefix):
         return
     filename = Path(image_url).name
     stem = Path(filename).stem
@@ -60,7 +93,7 @@ def delete_owned_image(image_url: Optional[str], namespace: str) -> None:
         log.warning("Refused to delete an unexpected upload name: %s", image_url)
         return
 
-    directory = (Path(settings.UPLOAD_DIR) / namespace).resolve()
+    directory = (Path(settings.resolved_upload_dir) / namespace).resolve()
     target = (directory / filename).resolve()
     if target.parent != directory:
         log.warning("Refused upload path outside namespace: %s", image_url)

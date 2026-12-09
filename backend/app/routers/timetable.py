@@ -7,7 +7,7 @@ from typing import Optional
 
 from fastapi import APIRouter, Body, Depends, File, HTTPException, Query, UploadFile, status
 from pydantic import ValidationError
-from sqlalchemy import delete, select
+from sqlalchemy import delete, insert, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth import get_current_user, require_roles
@@ -201,15 +201,16 @@ async def upload_csv(
     if missing:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, f"Missing columns: {', '.join(missing)}")
 
-    entries, errors = [], []
+    rows_to_insert, errors = [], []
     for line_no, row in enumerate(reader, start=2):  # line 1 is the header
         clean = {(k or "").strip(): (v or "").strip() for k, v in row.items()}
         try:
-            entries.append(Timetable(**TimetableCreate.model_validate(clean).model_dump()))
+            rows_to_insert.append(TimetableCreate.model_validate(clean).model_dump())
         except ValidationError as exc:
             reasons = "; ".join(e["msg"] for e in exc.errors())
             errors.append(f"Line {line_no}: {reasons}")
 
-    db.add_all(entries)
-    await db.flush()
-    return CSVUploadResult(inserted=len(entries), errors=errors[:50])
+    if rows_to_insert:
+        for start in range(0, len(rows_to_insert), 500):
+            await db.execute(insert(Timetable), rows_to_insert[start:start + 500])
+    return CSVUploadResult(inserted=len(rows_to_insert), errors=errors[:50])
