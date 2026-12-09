@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, computed_field, fie
 from app.models import AlertStatus, AlertType, CafeCategory, PostCategory, UserRole
 
 REG_NO_PATTERN = re.compile(r"^[A-Z]\d{2}-\d{3,5}$")  # e.g. F23-0382
+EMAIL_PATTERN = re.compile(r"^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$")  # EmailStr plus a real top-level domain (.pk, .com)
 PHONE_PATTERN = r"^(\+92|0)3\d{9}$"  # Pakistani mobile, e.g. 03001234567 or +923001234567
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 
@@ -33,6 +34,13 @@ class UserBase(BaseModel):
         if not REG_NO_PATTERN.match(v):
             raise ValueError("Registration ID must look like F23-0382")
         return v
+
+    @field_validator("email")
+    @classmethod
+    def validate_email(cls, v: str) -> str:
+        if not EMAIL_PATTERN.match(v):
+            raise ValueError("Enter a valid email, e.g. ali@uoh.edu.pk")
+        return v.lower()
 
     @field_validator("section")
     @classmethod

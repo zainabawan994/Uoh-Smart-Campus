@@ -57,7 +57,7 @@ export default function RegisterPage() {
         </div>
         <div className="col-span-2">
           <label className="label" htmlFor="email">Email</label>
-          <input id="email" type="email" className="input" required autoComplete="email" value={form.email} onChange={set('email')} />
+          <input id="email" type="email" className="input" required pattern="[^\s@]+@[^\s@]+\.[A-Za-z]{2,}" title="A valid email, e.g. ali@uoh.edu.pk" autoComplete="email" value={form.email} onChange={set('email')} />
         </div>
         <div className="col-span-2">
           <label className="label" htmlFor="phone">Phone number</label>
