@@ -1,4 +1,5 @@
 """Emergency SOS: REST endpoints plus the /ws/emergency real-time channel."""
+import math
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -19,6 +20,15 @@ ws_router = APIRouter(tags=["websockets"])
 
 security_staff = require_roles(UserRole.security)
 DUPLICATE_WINDOW = timedelta(seconds=30)
+CAMPUS_CENTER = (33.9946, 72.9106)  # same as frontend/src/lib/constants.js
+CAMPUS_RADIUS_M = 1000  # campus plus GPS error margin
+
+
+def _distance_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Haversine distance in metres."""
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    a = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+    return 2 * 6371000 * math.asin(math.sqrt(a))
 
 # Allowed status changes. Security may skip straight to resolved (e.g. false alarm).
 TRANSITIONS: dict[AlertStatus, set[AlertStatus]] = {
@@ -45,6 +55,11 @@ async def send_sos(
     db: AsyncSession = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
+    if user.sos_blocked:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "You are blocked from sending SOS alerts because of false reports. Call campus security directly.")
+    if _distance_m(data.latitude, data.longitude, *CAMPUS_CENTER) > CAMPUS_RADIUS_M:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Reports can only be sent from inside the University of Haripur campus.")
+
     # Guard against accidental double taps creating several alerts.
     since = datetime.now(timezone.utc) - DUPLICATE_WINDOW
     recent = await db.execute(
@@ -65,6 +80,8 @@ async def send_sos(
         latitude=data.latitude,
         longitude=data.longitude,
         location_note=(data.location_note or "").strip() or None,
+        contact_phone=data.contact_phone or user.phone,
+        accuracy_m=data.accuracy_m,
         status=AlertStatus.active,
     )
     db.add(alert)
@@ -108,12 +125,33 @@ async def my_alerts(db: AsyncSession = Depends(get_db), user: User = Depends(get
     return result.scalars().all()
 
 
+@router.post("/my/{alert_id}/close", response_model=AlertOut)
+async def close_my_alert(alert_id: uuid.UUID, db: AsyncSession = Depends(get_db), user: User = Depends(get_current_user)):
+    """The reporter closes their own case, e.g. they are fine now or nobody came."""
+    alert = await _load_alert(db, alert_id)
+    if alert is None or alert.user_id != user.id:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Alert not found")
+    if alert.status == AlertStatus.resolved:
+        raise HTTPException(status.HTTP_409_CONFLICT, "This case is already closed")
+    alert.status = AlertStatus.resolved
+    alert.resolved_at = datetime.now(timezone.utc)
+    alert.closed_by_reporter = True
+    alert.closed_by = _who(user)
+    await db.flush()
+    out = AlertOut.model_validate(alert)
+    await db.commit()
+
+    await emergency_manager.broadcast({"type": "alert_updated", "alert": out.model_dump()})
+    await campus_ws.broadcast({"type": "help", "alert": _public(out)})
+    return out
+
+
 @router.patch("/alerts/{alert_id}/status", response_model=AlertOut)
 async def update_status(
     alert_id: uuid.UUID,
     data: AlertStatusUpdate,
     db: AsyncSession = Depends(get_db),
-    _: User = Depends(security_staff),
+    staff: User = Depends(security_staff),
 ):
     alert = await _load_alert(db, alert_id)
     if alert is None:
@@ -124,8 +162,11 @@ async def update_status(
             f"Cannot change status from {alert.status.value} to {data.status.value}",
         )
     alert.status = data.status
+    if data.status == AlertStatus.dispatched:
+        alert.dispatched_at = datetime.now(timezone.utc)
     if data.status == AlertStatus.resolved:
         alert.resolved_at = datetime.now(timezone.utc)
+        alert.closed_by = _who(staff)
     await db.flush()
     out = AlertOut.model_validate(alert)
     await db.commit()
@@ -135,9 +176,13 @@ async def update_status(
     return out
 
 
+def _who(user: User) -> str:
+    return f"{user.full_name} ({user.reg_no}, {user.role.value})"[:160]
+
+
 def _public(alert: AlertOut) -> dict:
     """What every user sees of an SOS: what and where, never who (name, ID, phone stay with security)."""
-    return alert.model_dump(include={"id", "alert_type", "latitude", "longitude", "location_note", "status", "created_at"})
+    return alert.model_dump(include={"id", "alert_type", "latitude", "longitude", "accuracy_m", "location_note", "status", "created_at"})
 
 
 @ws_router.websocket("/ws/campus")

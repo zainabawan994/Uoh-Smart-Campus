@@ -8,7 +8,7 @@ import { DEPARTMENTS } from '../lib/constants'
 import AuthShell, { PasswordInput } from './AuthShell'
 
 const REG_NO = /^[A-Za-z]\d{2}-\d{3,5}$/
-const EMPTY = { reg_no: '', full_name: '', email: '', department: DEPARTMENTS[0], semester: 1, section: 'A', password: '', confirm: '' }
+const EMPTY = { reg_no: '', full_name: '', email: '', phone: '', department: DEPARTMENTS[0], semester: 1, section: 'A', password: '', confirm: '' }
 
 export default function RegisterPage() {
   const { user, register } = useAuth()
@@ -58,6 +58,10 @@ export default function RegisterPage() {
         <div className="col-span-2">
           <label className="label" htmlFor="email">Email</label>
           <input id="email" type="email" className="input" required autoComplete="email" value={form.email} onChange={set('email')} />
+        </div>
+        <div className="col-span-2">
+          <label className="label" htmlFor="phone">Phone number</label>
+          <input id="phone" type="tel" className="input" required pattern="(\+92|0)3[0-9]{9}" title="Pakistani mobile number, e.g. 03001234567" placeholder="03001234567" autoComplete="tel" value={form.phone} onChange={set('phone')} />
         </div>
         <div className="col-span-2">
           <label className="label" htmlFor="department">Department</label>

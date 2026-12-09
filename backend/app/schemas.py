@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, computed_field, fie
 from app.models import AlertStatus, AlertType, CafeCategory, PostCategory, UserRole
 
 REG_NO_PATTERN = re.compile(r"^[A-Z]\d{2}-\d{3,5}$")  # e.g. F23-0382
+PHONE_PATTERN = r"^(\+92|0)3\d{9}$"  # Pakistani mobile, e.g. 03001234567 or +923001234567
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 
 
@@ -43,6 +44,7 @@ class UserCreate(UserBase):
     """Public registration. Role is always 'student'; admins assign other roles."""
 
     password: str = Field(..., min_length=8, max_length=128)
+    phone: str = Field(..., pattern=PHONE_PATTERN, examples=["03001234567"])
 
     @model_validator(mode="after")
     def strong_password(self):
@@ -74,6 +76,8 @@ class UserOut(ORMModel):
     semester: int
     section: str
     role: UserRole
+    phone: Optional[str] = None
+    sos_blocked: bool = False
     society: Optional[str] = None
     created_at: datetime
 
@@ -89,6 +93,10 @@ class UserBrief(ORMModel):
 
 class UserRoleUpdate(BaseModel):
     role: UserRole
+
+
+class UserSosBlockUpdate(BaseModel):
+    blocked: bool
 
 
 class UserSocietyUpdate(BaseModel):
@@ -113,6 +121,8 @@ class SOSCreate(BaseModel):
     latitude: float = Field(..., ge=-90, le=90)
     longitude: float = Field(..., ge=-180, le=180)
     location_note: Optional[str] = Field(None, max_length=255)
+    contact_phone: Optional[str] = Field(None, pattern=PHONE_PATTERN)  # defaults to the account phone
+    accuracy_m: Optional[int] = Field(None, ge=0, le=100000)
 
 
 class AlertStatusUpdate(BaseModel):
@@ -128,7 +138,23 @@ class AlertOut(ORMModel):
     status: AlertStatus
     created_at: datetime
     resolved_at: Optional[datetime]
-    user: UserBrief
+    contact_phone: Optional[str] = None
+    closed_by_reporter: bool = False
+    dispatched_at: Optional[datetime] = None
+    accuracy_m: Optional[int] = None
+    closed_by: Optional[str] = None
+    user: "AlertUser"
+
+
+class AlertUser(UserBrief):
+    """Reporter details for security staff only (never sent in the public help feed), to follow up and spot spam."""
+
+    email: EmailStr
+    phone: Optional[str] = None
+    sos_blocked: bool = False
+    semester: int
+    section: str
+    created_at: datetime
 
 
 # ---------------------------- Social Feed ------------------------------- #

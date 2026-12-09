@@ -53,6 +53,13 @@ async def init_db() -> None:
         )
         await conn.execute(text("ALTER TABLE scraped_events ADD COLUMN IF NOT EXISTS society VARCHAR(100)"))
         await conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS society VARCHAR(100)"))
+        await conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS phone VARCHAR(20)"))
+        await conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS sos_blocked BOOLEAN NOT NULL DEFAULT false"))
+        await conn.execute(text("ALTER TABLE emergency_alerts ADD COLUMN IF NOT EXISTS contact_phone VARCHAR(20)"))
+        await conn.execute(text("ALTER TABLE emergency_alerts ADD COLUMN IF NOT EXISTS dispatched_at TIMESTAMPTZ"))
+        await conn.execute(text("ALTER TABLE emergency_alerts ADD COLUMN IF NOT EXISTS accuracy_m INTEGER"))
+        await conn.execute(text("ALTER TABLE emergency_alerts ADD COLUMN IF NOT EXISTS closed_by VARCHAR(160)"))
+        await conn.execute(text("ALTER TABLE emergency_alerts ADD COLUMN IF NOT EXISTS closed_by_reporter BOOLEAN NOT NULL DEFAULT false"))
 
 
 async def close_db() -> None:

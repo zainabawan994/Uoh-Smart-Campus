@@ -28,7 +28,7 @@ def main():
         # Weak signup password rejected by the API.
         r = c.post("/api/auth/register", json={
             "reg_no": "T99-9999", "full_name": "Weak", "email": "weak@example.com",
-            "department": "Computer Science", "semester": 1, "section": "A", "password": "aaaaaaaa"})
+            "department": "Computer Science", "semester": 1, "section": "A", "phone": "03001234567", "password": "aaaaaaaa"})
         assert r.status_code == 422, r.text
         print("weak signup password rejected: ok")
 

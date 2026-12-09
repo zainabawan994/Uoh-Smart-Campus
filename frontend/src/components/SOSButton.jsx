@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { CheckCircle2, MapPin, Siren } from 'lucide-react'
 import api, { errorMessage } from '../api/client'
-import { ALERT_TYPES, CAMPUS_CENTER } from '../lib/constants'
+import { useAuth } from '../context/AuthContext'
+import { ALERT_TYPES, DEPARTMENTS } from '../lib/constants'
 import { ErrorBanner, Modal, Spinner, StatusBadge } from './ui'
 
-const GPS_TIMEOUT_MS = 10000
+const GPS_TIMEOUT_MS = 15000
 const HINTS = {
   medical: 'Injury, fainting or sudden illness',
   security: 'A threat, fight or theft',
@@ -12,15 +13,14 @@ const HINTS = {
   harassment: 'Someone is harassing you',
 }
 
-/** Resolve to the browser position, or the campus centre if GPS is denied or unavailable. */
+/** Resolve to the browser position, or null if GPS is denied or unavailable (the server needs a real fix to check the user is on campus). */
 function getLocation() {
   return new Promise((resolve) => {
-    const fallback = () => resolve({ latitude: CAMPUS_CENTER[0], longitude: CAMPUS_CENTER[1], accurate: false })
-    if (!navigator.geolocation) return fallback()
+    if (!navigator.geolocation) return resolve(null)
     navigator.geolocation.getCurrentPosition(
-      (pos) => resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude, accurate: true }),
-      fallback,
-      { enableHighAccuracy: true, timeout: GPS_TIMEOUT_MS, maximumAge: 30000 },
+      (pos) => resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude, accuracy: pos.coords.accuracy }),
+      () => resolve(null),
+      { enableHighAccuracy: true, timeout: GPS_TIMEOUT_MS, maximumAge: 0 } // a fresh fix: a cached one can be from somewhere else,
     )
   })
 }
@@ -28,11 +28,13 @@ function getLocation() {
 export default function SOSButton() {
   const [open, setOpen] = useState(false)
   const [type, setType] = useState(null)
+  const { user } = useAuth()
+  const [place, setPlace] = useState(DEPARTMENTS.includes(user?.department) ? user.department : '')
   const [note, setNote] = useState('')
+  const [phone, setPhone] = useState(user?.phone || '')
   const [phase, setPhase] = useState('choose') // choose | locating | sending | sent
   const [error, setError] = useState(null)
   const [alert, setAlert] = useState(null)
-  const [gpsAccurate, setGpsAccurate] = useState(true)
 
   const reset = useCallback(() => {
     setType(null)
@@ -52,22 +54,45 @@ export default function SOSButton() {
     setError(null)
     setPhase('locating')
     const loc = await getLocation()
-    setGpsAccurate(loc.accurate)
+    if (!loc) {
+      setError('Turn on location access: reports can only be sent from inside the campus. Or call campus security directly.')
+      setPhase('choose')
+      return
+    }
     setPhase('sending')
-    const cleanNote = note.trim()
-    const location_note = loc.accurate ? cleanNote : `${cleanNote} [GPS unavailable: campus centre used]`.trim()
+    const location_note = `${place}, ${note.trim()}`
     try {
       const res = await api.post('/api/emergency/sos', {
         alert_type: type,
         latitude: loc.latitude,
         longitude: loc.longitude,
         location_note: location_note.slice(0, 255) || null,
+        contact_phone: phone.trim() || null,
+        accuracy_m: loc.accuracy == null ? null : Math.round(loc.accuracy),
       })
       setAlert(res.data)
       setPhase('sent')
     } catch (err) {
       setError(errorMessage(err, 'Could not send the SOS. Call campus security directly.'))
       setPhase('choose')
+    }
+  }
+
+  // Opening the SOS button shows a case that is still open, even after a page refresh, so it can be closed.
+  useEffect(() => {
+    if (!open || alert) return
+    api.get('/api/emergency/my').then((res) => {
+      const mine = res.data.find((a) => a.status !== 'resolved')
+      if (mine) { setAlert(mine); setPhase('sent') }
+    }).catch(() => { /* the form still works */ })
+  }, [open, alert])
+
+  const closeCase = async () => {
+    if (!window.confirm('Close this case? Security will see that you closed it.')) return
+    try {
+      setAlert((await api.post(`/api/emergency/my/${alert.id}/close`)).data)
+    } catch (err) {
+      setError(errorMessage(err, 'Could not close the case.'))
     }
   }
 
@@ -114,10 +139,9 @@ export default function SOSButton() {
             <div className="flex items-center justify-center gap-2 text-sm text-muted">
               Status: <StatusBadge status={alert.status} />
             </div>
-            {!gpsAccurate && (
-              <p className="rounded-md border border-rule bg-paper-2 px-3 py-2 text-sm text-ink">
-                Your exact GPS location was not available. Stay where you are and keep your phone reachable.
-              </p>
+            <ErrorBanner message={error} />
+            {alert.status !== 'resolved' && (
+              <button type="button" className="btn btn-danger w-full" onClick={closeCase}>Close my case (I am safe / no longer need help)</button>
             )}
             <button type="button" className="btn btn-ghost w-full" onClick={close}>Close</button>
           </div>
@@ -156,20 +180,33 @@ export default function SOSButton() {
               })}
             </div>
             <div>
-              <label className="label" htmlFor="sos-note">Building / room (optional)</label>
+              <label className="label" htmlFor="sos-place">Department / building</label>
+              <select id="sos-place" className="input" value={place} disabled={busy} onChange={(e) => setPlace(e.target.value)}>
+                <option value="">Choose where you are</option>
+                {DEPARTMENTS.map((d) => <option key={d}>{d}</option>)}
+                <option>Library</option><option>Cafeteria</option><option>Hostel</option><option>Ground / open area</option><option>Parking / gate</option>
+              </select>
+            </div>
+            <div>
+              <label className="label" htmlFor="sos-note">Room / exact spot</label>
               <input
                 id="sos-note"
                 className="input"
-                maxLength={200}
-                placeholder="e.g. CS Block, Room 104"
+                maxLength={150}
+                placeholder="e.g. Room 104, first floor, near the stairs"
                 value={note}
                 disabled={busy}
                 onChange={(e) => setNote(e.target.value)}
               />
             </div>
-            <button type="button" className="btn btn-danger min-h-12 w-full text-base" disabled={!type || busy} onClick={send}>
+            <div>
+              <label className="label" htmlFor="sos-phone">Phone number security can call</label>
+              <input id="sos-phone" type="tel" className="input" pattern="(\+92|0)3[0-9]{9}" title="Pakistani mobile number, e.g. 03001234567"
+                placeholder="03001234567" autoComplete="tel" value={phone} disabled={busy} onChange={(e) => setPhone(e.target.value)} />
+            </div>
+            <button type="button" className="btn btn-danger min-h-12 w-full text-base" disabled={!type || !place || !note.trim() || busy} onClick={send}>
               {busy ? <Spinner className="h-5 w-5" /> : <MapPin className="h-5 w-5" />}
-              {phase === 'locating' ? 'Getting your location…' : phase === 'sending' ? 'Sending…' : type ? `Send ${ALERT_TYPES[type].label} SOS now` : 'Choose what is happening'}
+              {phase === 'locating' ? 'Getting your location…' : phase === 'sending' ? 'Sending…' : !type ? 'Choose what is happening' : !place || !note.trim() ? 'Tell us where you are' : `Send ${ALERT_TYPES[type].label} SOS now`}
             </button>
           </div>
         )}

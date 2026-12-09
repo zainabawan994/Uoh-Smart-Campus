@@ -34,10 +34,10 @@ def main():
         reg = f"T{uuid.uuid4().int % 90 + 10}-{uuid.uuid4().int % 9000 + 1000}"
         new = ok(c.post("/api/auth/register", json={
             "reg_no": reg, "full_name": "E2E Test", "email": f"{reg.lower()}@example.com",
-            "department": "Computer Science", "semester": 1, "section": "A", "password": "Testpass123"}), 201)
+            "department": "Computer Science", "semester": 1, "section": "A", "phone": "03001234567", "password": "Testpass123"}), 201)
         ok(c.post("/api/auth/register", json={
             "reg_no": reg, "full_name": "Dup", "email": f"x{reg.lower()}@example.com",
-            "department": "Computer Science", "semester": 1, "section": "A", "password": "Testpass123"}), 409)
+            "department": "Computer Science", "semester": 1, "section": "A", "phone": "03001234567", "password": "Testpass123"}), 409)
         ok(c.delete(f"/api/users/{new['user']['id']}", headers=H["admin"][0]))
         print("register / duplicate / delete user: ok")
 

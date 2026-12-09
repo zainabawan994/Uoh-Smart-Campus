@@ -77,6 +77,8 @@ class User(Base):
         _enum(UserRole, "user_role"), nullable=False, default=UserRole.student, index=True
     )
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    phone: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)  # null only for accounts made before phone was required
+    sos_blocked: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")  # admin blocks spam SOS
     society: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)  # set = this user is that society's rep
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
@@ -105,6 +107,9 @@ class EmergencyAlert(Base):
     latitude: Mapped[float] = mapped_column(Float, nullable=False)
     longitude: Mapped[float] = mapped_column(Float, nullable=False)
     location_note: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    contact_phone: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+    accuracy_m: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)  # GPS accuracy radius reported by the phone
+    closed_by_reporter: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default="false")
     status: Mapped[AlertStatus] = mapped_column(
         _enum(AlertStatus, "alert_status"), nullable=False, default=AlertStatus.active
     )
@@ -112,6 +117,8 @@ class EmergencyAlert(Base):
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
     resolved_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    dispatched_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    closed_by: Mapped[Optional[str]] = mapped_column(String(160), nullable=True)  # "Name (reg no, role)" of whoever resolved it
 
     user: Mapped["User"] = relationship(back_populates="alerts")
 

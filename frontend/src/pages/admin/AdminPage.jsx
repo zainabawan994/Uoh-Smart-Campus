@@ -5,6 +5,7 @@ import { Avatar, ErrorBanner, PageHeader, PageLoader, RoleBadge } from '../../co
 import { useAuth } from '../../context/AuthContext'
 import { ROLES } from '../../lib/constants'
 import { formatDateTime } from '../../lib/format'
+import ReportsPanel from './ReportsPanel'
 
 const roleOrder = ['student', 'security', 'cafe_manager', 'admin']
 
@@ -54,6 +55,15 @@ export default function AdminPage() {
       setUsers((prev) => prev.map((u) => u.id === account.id ? res.data : u))
     } catch (err) { setError(errorMessage(err)) } finally { setBusyId(null) }
   }
+  const toggleSosBlock = async (account) => {
+    const blocked = !account.sos_blocked
+    if (!window.confirm(blocked ? `Block ${account.full_name} from sending SOS alerts (spam)?` : `Allow ${account.full_name} to send SOS alerts again?`)) return
+    setBusyId(account.id)
+    try {
+      const res = await api.patch(`/api/users/${account.id}/sos-block`, { blocked })
+      setUsers((prev) => prev.map((u) => u.id === account.id ? res.data : u))
+    } catch (err) { setError(errorMessage(err)) } finally { setBusyId(null) }
+  }
   const remove = async (account) => {
     if (!window.confirm(`Permanently delete ${account.full_name} and their posts, comments and alerts?`)) return
     setBusyId(account.id)
@@ -83,17 +93,18 @@ export default function AdminPage() {
           <tbody className="divide-y divide-rule">{users.map((account) => {
             const self = account.id === currentUser.id
             return <tr key={account.id} className="hover:bg-paper-2">
-              <td className="px-4 py-3"><div className="flex items-center gap-3"><Avatar name={account.full_name} /><div><p className="font-medium text-ink">{account.full_name}</p><p className="text-xs text-muted">{account.reg_no}, {account.email}</p></div></div></td>
+              <td className="px-4 py-3"><div className="flex items-center gap-3"><Avatar name={account.full_name} /><div><p className="font-medium text-ink">{account.full_name}</p><p className="text-xs text-muted">{account.reg_no}, {account.email}{account.phone ? `, ${account.phone}` : ''}</p></div></div></td>
               <td className="px-4 py-3 text-ink">{account.department}</td>
               <td className="px-4 py-3 text-muted">Sem {account.semester}{account.section}</td>
               <td className="px-4 py-3 text-muted">{formatDateTime(account.created_at)}</td>
               <td className="px-4 py-3">{self ? <RoleBadge role={account.role} /> : <select className="input min-w-36 py-1.5" value={account.role} disabled={busyId === account.id} onChange={(e) => changeRole(account, e.target.value)}>{roleOrder.map((r) => <option key={r} value={r}>{ROLES[r].label}</option>)}</select>}</td>
               <td className="px-4 py-3"><button type="button" className="rounded-sm text-sm text-accent underline-offset-4 hover:underline disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-focus" disabled={busyId === account.id} onClick={() => setSociety(account)}>{account.society || 'Make rep'}</button></td>
-              <td className="px-4 py-3 text-right"><button className="rounded-lg p-2 text-muted hover:bg-signal-wash hover:text-signal disabled:opacity-30" disabled={self || busyId === account.id} onClick={() => remove(account)} title={self ? 'You cannot delete your own account' : 'Delete user'}><Trash2 className="h-4 w-4" /></button></td>
+              <td className="px-4 py-3 text-right whitespace-nowrap"><button type="button" className={`mr-2 rounded-sm text-sm underline-offset-4 hover:underline disabled:opacity-30 ${account.sos_blocked ? 'font-semibold text-signal' : 'text-accent'}`} disabled={self || busyId === account.id} onClick={() => toggleSosBlock(account)}>{account.sos_blocked ? 'SOS blocked: unblock' : 'Block SOS'}</button><button className="rounded-lg p-2 text-muted hover:bg-signal-wash hover:text-signal disabled:opacity-30" disabled={self || busyId === account.id} onClick={() => remove(account)} title={self ? 'You cannot delete your own account' : 'Delete user'}><Trash2 className="h-4 w-4" /></button></td>
             </tr>
           })}</tbody>
         </table>
       </div>
     )}
+    <ReportsPanel />
   </div>
 }

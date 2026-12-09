@@ -56,6 +56,7 @@ async def register(response: Response, data: UserCreate, db: AsyncSession = Depe
         department=data.department.strip(),
         semester=data.semester,
         section=data.section,
+        phone=data.phone,
         role=UserRole.student,  # elevated roles are assigned by an admin only
         password_hash=hash_password(data.password),
     )

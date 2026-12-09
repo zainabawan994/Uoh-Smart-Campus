@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { CalendarClock, Coffee, House, KeyRound, LogOut, Megaphone, Menu, Newspaper, ShieldCheck, Siren, X } from 'lucide-react'
+import { Bell, CalendarClock, Coffee, House, KeyRound, LogOut, Megaphone, Menu, Newspaper, ShieldCheck, Siren, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useRealtime } from '../context/WebSocketContext'
 import { ALERT_TYPES, APP_NAME } from '../lib/constants'
+import { formatDateTime } from '../lib/format'
 import ChangePassword from './ChangePassword'
 import ClassReminders from './ClassReminders'
 import SOSButton from './SOSButton'
@@ -50,15 +51,36 @@ function NewAlertBanner() {
 }
 
 // Open SOS alerts for everyone who is not security staff, so people nearby can go and help.
+// Dismissed ids are kept in localStorage so they stay hidden after a refresh; alerts older than a day are not shown.
+const DISMISSED_KEY = 'dismissed-help-alerts'
+const MAX_BANNERS = 3
+const MAX_AGE_MS = 24 * 60 * 60 * 1000
+
 function HelpBanner() {
-  const { help } = useRealtime(); const [hidden, setHidden] = useState([])
-  const shown = help.filter((a) => !hidden.includes(a.id))
-  if (!shown.length) return null
-  return <div className="mb-6 space-y-2">{shown.map((a) => <div key={a.id} role="alert" className="flex flex-wrap items-center gap-3 rounded-md border border-signal-rule border-l-4 border-l-signal bg-signal-wash px-4 py-3 text-signal-2">
-    <Siren className="h-5 w-5 shrink-0" aria-hidden /><span className="flex-1 text-sm"><b>Someone needs help: {ALERT_TYPES[a.alert_type]?.label || 'Emergency'}</b>{a.location_note ? `, ${a.location_note}` : ''}{a.status === 'dispatched' ? '. Security is on the way.' : ''}</span>
-    <a href={`https://www.google.com/maps?q=${a.latitude},${a.longitude}`} target="_blank" rel="noopener noreferrer" className="btn btn-danger">Show location</a>
-    <button type="button" onClick={() => setHidden((h) => [...h, a.id])} className="rounded p-1 hover:bg-signal-rule focus-visible:outline-2 focus-visible:outline-signal" aria-label="Dismiss"><X className="h-4 w-4" /></button>
-  </div>)}</div>
+  const { help } = useRealtime()
+  const [hidden, setHidden] = useState(() => { try { return JSON.parse(localStorage.getItem(DISMISSED_KEY)) || [] } catch { return [] } })
+  const dismiss = (id) => setHidden((h) => {
+    const next = [...h, id].slice(-200) // shortcut: keeps the last 200 ids, plenty for open alerts
+    localStorage.setItem(DISMISSED_KEY, JSON.stringify(next))
+    return next
+  })
+  const recent = help.filter((a) => Date.now() - new Date(a.created_at) < MAX_AGE_MS)
+  const banners = recent.filter((a) => !hidden.includes(a.id)).slice(0, MAX_BANNERS)
+  const inBox = recent.filter((a) => !banners.includes(a))
+  if (!recent.length) return null
+  const text = (a) => <><b>Someone needs help: {ALERT_TYPES[a.alert_type]?.label || 'Emergency'}</b>{a.location_note ? `, ${a.location_note}` : ''}{a.status === 'dispatched' ? '. Security is on the way.' : ''} <time dateTime={a.created_at} className="whitespace-nowrap opacity-80">({formatDateTime(a.created_at)})</time></>
+  const mapLink = (a) => <a href={`https://www.google.com/maps?q=${a.latitude},${a.longitude}`} target="_blank" rel="noopener noreferrer" className="btn btn-danger">Show location</a>
+  return <div className="mb-6 space-y-2">
+    {banners.map((a) => <div key={a.id} role="alert" className="flex flex-wrap items-center gap-3 rounded-md border border-signal-rule border-l-4 border-l-signal bg-signal-wash px-4 py-3 text-signal-2">
+      <Siren className="h-5 w-5 shrink-0" aria-hidden /><span className="flex-1 text-sm">{text(a)}</span>
+      {mapLink(a)}
+      <button type="button" onClick={() => dismiss(a.id)} className="rounded p-1 hover:bg-signal-rule focus-visible:outline-2 focus-visible:outline-signal" aria-label="Dismiss"><X className="h-4 w-4" /></button>
+    </div>)}
+    {inBox.length > 0 && <details className="rounded-md border border-rule bg-paper px-4 py-2">
+      <summary className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-ink"><Bell className="h-4 w-4" aria-hidden /> Notifications ({inBox.length})</summary>
+      <ul className="mt-2 divide-y divide-rule">{inBox.map((a) => <li key={a.id} className="flex flex-wrap items-center gap-3 py-2 text-sm text-ink"><span className="flex-1">{text(a)}</span>{mapLink(a)}</li>)}</ul>
+    </details>}
+  </div>
 }
 
 export default function Layout() {

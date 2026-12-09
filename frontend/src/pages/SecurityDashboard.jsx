@@ -53,10 +53,18 @@ function AlertCard({ alert, selected, onSelect, onStatus, busy }) {
             <span className="ml-auto text-xs text-muted" title={formatDateTime(alert.created_at)}>{timeAgo(alert.created_at)}</span>
           </div>
           <p className="mt-1 text-sm text-ink">{alert.user.full_name}, <span className="tabular-nums">{alert.user.reg_no}</span></p>
-          <p className="text-xs text-muted">{alert.user.department}</p>
+          <p className="text-xs text-muted">{alert.user.department}, semester {alert.user.semester} {alert.user.section}</p>
+          <p className="text-xs text-muted">
+            {alert.contact_phone && <a href={`tel:${alert.contact_phone}`} onClick={(e) => e.stopPropagation()} className="link tabular-nums">{alert.contact_phone}</a>}
+            {alert.user.phone && alert.user.phone !== alert.contact_phone && <> · account <span className="tabular-nums">{alert.user.phone}</span></>}
+            {' · '}{alert.user.email}
+          </p>
+          {alert.user.sos_blocked && <p className="mt-1 text-xs font-semibold text-signal">Reporter is now blocked from SOS</p>}
+          {alert.closed_by_reporter && <p className="mt-1 text-xs font-semibold text-muted">Closed by the reporter</p>}
           {alert.location_note && <p className="mt-2 flex items-start gap-1 text-sm text-ink"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />{alert.location_note}</p>}
           <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted">
             <span className="font-mono tabular-nums">{alert.latitude.toFixed(5)}, {alert.longitude.toFixed(5)}</span>
+            {alert.accuracy_m != null && <span className={alert.accuracy_m > 100 ? 'font-semibold text-signal' : ''}>GPS ±{alert.accuracy_m} m{alert.accuracy_m > 100 ? ', go by the room above' : ''}</span>}
             <a href={mapsUrl} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}
               className="link flex items-center gap-1">Directions <ExternalLink className="h-3 w-3" /></a>
             {alert.resolved_at && <span>Resolved {timeAgo(alert.resolved_at)}</span>}
